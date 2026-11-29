@@ -1,0 +1,35 @@
+# Article 6 emission groups (es); English is sisepuede_a6 ref/emission_groupings_example.csv.
+# Key = slug of the group name.
+
+"data":
+  "article6":
+    "agriculture":
+      "name": "Agricultura"
+    "carbon_capture_and_sequestration":
+      "name": "Captura y almacenamiento de carbono"
+    "energy_technology":
+      "name": "Tecnologías energéticas"
+    "fugitive_emissions":
+      "name": "Emisiones fugitivas"
+    "forest":
+      "name": "Bosques"
+    "industrial_energy":
+      "name": "Energía industrial"
+    "ippu":
+      "name": "IPPU"
+    "land_use":
+      "name": "Uso del suelo"
+    "livestock_manure_management":
+      "name": "Manejo del estiércol del ganado"
+    "livestock":
+      "name": "Ganadería"
+    "stationary_combustion_and_other_energy":
+      "name": "Combustión estacionaria y otros usos de la energía"
+    "soil_management":
+      "name": "Manejo de suelos"
+    "transportation":
+      "name": "Transporte"
+    "wastewater_treatment":
+      "name": "Tratamiento de aguas residuales"
+    "solid_waste":
+      "name": "Residuos sólidos"

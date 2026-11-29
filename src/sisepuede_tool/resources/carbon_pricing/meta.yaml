@@ -1,0 +1,8 @@
+source: World Bank, Carbon Pricing Dashboard
+url: https://carbonpricingdashboard.worldbank.org/about-us#download-data
+file: data/world_bank_carbon_pricing/Download_data_May_2026.xlsx
+citation: 'World Bank. 2026. Carbon Pricing Dashboard, "Download data" (data last
+  updated 1 April 2026). Washington, DC: World Bank.'
+prices_updated: Data last updated April 1, 2026
+units: US$/tCO2e, nominal, price on 1 April
+note: Prices as published; medians shown in the tool are computed from them.

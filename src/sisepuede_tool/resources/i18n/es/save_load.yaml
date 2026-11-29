@@ -1,0 +1,15 @@
+# Project files page (es; hidden in the NDC version). Draft.
+
+save_load:
+  export_title: "Exportar sesión"
+  export_text: "Descargue las transformaciones y estrategias de la sesión actual como un proyecto .zip de sisepuede (config_general.yaml, transformation_*.yaml, strategy_definitions.csv), que la CLI o los notebooks de sisepuede pueden cargar sin cambios."
+  download: "Descargar .zip"
+  import_title: "Importar sesión"
+  import_text: "Cargue un proyecto .zip exportado previamente (o creado con la CLI). Reemplaza las transformaciones y estrategias de la sesión actual; expórtelas primero si desea conservarlas."
+  project_zip: "Proyecto .zip"
+  import_button: "Importar"
+  choose_zip: "Primero elija un archivo .zip de proyecto."
+  add_baseline_first: "Primero agregue una línea base en la página Datos de línea base."
+  import_failed: "La importación falló: {error}"
+  imported: "Importado. Transformaciones: {transformations}. Estrategias: {strategies}."
+  session_imported: "Sesión importada."

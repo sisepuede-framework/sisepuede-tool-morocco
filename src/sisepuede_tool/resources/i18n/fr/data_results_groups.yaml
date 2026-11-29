@@ -1,0 +1,105 @@
+# Driver card text (fr, Morocco). Draft: needs review by a Moroccan reviewer. English is resources/results_groups.yaml.
+
+"data":
+  "results_groups":
+    "population":
+      "title": "Population"
+      "why": "L'essentiel de la demande (alimentation, énergie, déchets) croît avec la population."
+      "unit": "millions d'habitants"
+    "gdp":
+      "title": "PIB"
+      "why": "La production industrielle et la demande d'énergie et de transport croissent avec le PIB."
+      "unit": "milliards USD"
+    "entc_generation":
+      "title": "Production d'électricité par technologie"
+      "why": "Le mix électrique détermine les émissions de chaque kWh consommé dans les bâtiments, l'industrie et le transport."
+    "entc_capacity":
+      "title": "Capacité de production"
+      "why": "Capacité à construire (et à financer) pour atteindre le mix de production."
+    "elec_demand":
+      "title": "Consommation d'électricité par secteur"
+      "why": "L'électrification transfère les émissions des usages finaux vers le secteur électrique."
+    "transmission_loss":
+      "title": "Pertes de transport et de distribution"
+      "why": "L'électricité perdue sur le réseau doit tout de même être produite."
+    "fuel_production":
+      "title": "Production de combustibles"
+      "why": "La production nationale de pétrole et de gaz entraîne des émissions fugitives (fuites, torchage, éventage)."
+    "ippu_production":
+      "title": "Production industrielle"
+      "why": "Les émissions des procédés (ciment, produits chimiques, métaux) augmentent avec la production."
+    "clinker":
+      "title": "Taux de clinker dans le ciment"
+      "why": "Le clinker est la source du CO₂ de procédé du ciment ; moins de clinker par tonne signifie moins de CO₂."
+    "inen_energy":
+      "title": "Énergie industrielle par branche"
+      "why": "Combustible brûlé dans les usines pour produire de la chaleur et de l'électricité."
+    "inen_fuels":
+      "title": "Mix de combustibles industriels"
+      "why": "Passer des combustibles fossiles à l'électricité ou à l'hydrogène réduit les émissions de combustion."
+      "unit": "% de PJ"
+    "scoe_fuels":
+      "title": "Énergie des bâtiments par combustible"
+      "why": "Le gaz, le GPL et les autres combustibles brûlés dans les ménages et les commerces émettent directement ; l'électricité non."
+      "unit": "% de PJ"
+    "scoe_heat":
+      "title": "Demande de chaleur par type de bâtiment"
+      "why": "La cuisson, le chauffage de l'eau et le chauffage des locaux entraînent l'utilisation directe de combustibles."
+    "scoe_energy":
+      "title": "Consommation d'énergie des bâtiments"
+      "why": "Énergie totale consommée dans les ménages, les commerces et les autres bâtiments."
+    "pkm":
+      "title": "Déplacements de passagers"
+      "why": "Demande de déplacements de passagers, avant le choix du mode et du combustible."
+      "unit": "milliards de pkm"
+    "vkm_mode":
+      "title": "Véhicules-km par mode"
+      "why": "Distance parcourue dans chaque mode ; la route domine les émissions du transport."
+      "unit": "milliards de vkm"
+    "vkm_electric":
+      "title": "Véhicules-km électriques"
+      "why": "Kilomètres parcourus à l'électricité au lieu de l'essence ou du gasoil."
+      "unit": "milliards de vkm"
+    "trns_fuels":
+      "title": "Mix de combustibles du transport"
+      "why": "Le gasoil et l'essence émettent à l'échappement ; l'électricité et l'hydrogène non."
+      "unit": "% de PJ"
+    "crop_area":
+      "title": "Superficie cultivée"
+      "why": "Les terres cultivées déterminent l'utilisation d'engrais, le brûlage des résidus et le méthane du riz."
+      "unit": "millions d'ha"
+    "food_loss":
+      "title": "Aliments perdus avant la consommation"
+      "why": "Les aliments perdus dans la chaîne d'approvisionnement ont tout de même été produits, et une partie finit en décharge contrôlée."
+    "fertilizer":
+      "title": "Utilisation d'azote des engrais"
+      "why": "L'azote appliqué aux sols est la principale source de N₂O agricole."
+    "herd":
+      "title": "Effectif du cheptel"
+      "why": "La fermentation entérique et le méthane du fumier augmentent avec le nombre d'animaux."
+      "unit": "millions de têtes"
+    "manure_biogas":
+      "title": "Biogaz récupéré à partir du fumier"
+      "why": "Méthane capté dans des digesteurs au lieu d'être rejeté."
+    "land_area":
+      "title": "Superficie par utilisation des terres"
+      "why": "La conversion des forêts et des prairies libère du carbone ; leur restauration le stocke."
+      "unit": "millions d'ha"
+    "forest_stock":
+      "title": "Stocks de carbone forestier"
+      "why": "Carbone stocké dans la biomasse forestière."
+    "waste_generated":
+      "title": "Déchets solides produits"
+      "why": "Les déchets organiques mis en décharge contrôlée ou en décharge sauvage produisent du méthane."
+    "waste_destination":
+      "title": "Destination des déchets solides"
+      "why": "Les décharges contrôlées et les décharges sauvages émettent du méthane ; le recyclage, le compostage et la digestion anaérobie en évitent la plus grande partie."
+      "unit": "% de Mt"
+    "ww_urban":
+      "title": "Traitement des eaux usées urbaines"
+      "why": "Les eaux usées non traitées et celles des latrines émettent du méthane ; le traitement avancé avec captage du biogaz est celui qui émet le moins."
+      "unit": "% de la population"
+    "ww_rural":
+      "title": "Traitement des eaux usées rurales"
+      "why": "Les mêmes filières de traitement pour la population rurale."
+      "unit": "% de la population"

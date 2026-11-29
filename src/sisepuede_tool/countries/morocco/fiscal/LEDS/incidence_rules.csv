@@ -1,0 +1,32 @@
+rule_id,cost_type,cb_type,cb_sector,item,incidence,who_bears,public_share_column,basis,status
+I01,transformation_cost,technical_cost,*,*,investment cost of a transformation,"the operator of the transformed sector: public part by its ownership, private part by the firms or households that run it",public_share_capex,"A09: an investment is split by who operates the sector; the public part is a budget need, the private part needs a fiscal instrument",proposed
+I02,transformation_cost,technical_savings,*,*,operating saving of a transformation,the operator of the transformed sector (who pays the running costs),public_share_opex,the saving goes to who pays the running cost Power-system transformations (renewable target): the electricity buyer where the country has a single buyer (A35).,proposed
+I03,transformation_cost,gas_recovery_savings,fgtv,*,operating saving of a transformation (gas sold),oil and gas operators,public_share_opex,the recovered gas is sold by the operator,proposed
+I04,transformation_cost,consumer_savings,*,*,consumer saving,farmers (land value of conservation agriculture); households (food savings),-,consumers keep the food saving; the land value goes to farmers (user 2026-11-23),decided (user 2026-11-23)
+I05,transformation_cost,human_health,pflo,*,benefit (health),society: not a payment; part may lower public health spending,-,"A13: benefits are shown, never spent or split",proposed
+F01,system_cost,fuel_cost,enfu,inen,fuel expenditure,industrial firms (state-owned share by ownership),public_share_opex,"the buyer of the fuel bears its cost; valued at resource cost, so the tax is a transfer, not a cost (A02)",proposed
+F02,system_cost,fuel_cost,enfu,scoe,fuel expenditure,households and commercial and public buildings,public_share_opex,the row is all buildings: split into homes and commercial and public buildings by the categories' fuel use in the run (user 2026-11-23),decided (user 2026-11-23)
+F03,system_cost,fuel_cost,enfu,trns,fuel expenditure,"vehicle owners: households, firms, public operators",public_share_opex,the row is all transport: split by the modes' fuel use in the run,proposed
+F04,system_cost,fuel_cost,enfu,entc,fuel expenditure (power and fuel production),power generators and fuel producers,public_share_opex,split by the technologies' fuel use in the run,proposed
+F05,system_cost,fuel_cost,enfu,ccsq,fuel expenditure,the operator of direct air capture,public_share_opex,as F01,proposed
+F06,system_cost,fuel_cost,enfu,X,not used,-,-,"the aggregate of the detailed rows: the module does not compute it, to avoid counting twice",fact
+F07,system_cost,sector_specific,*,*,fuel and electricity expenditure (sector total),as the sector's detailed fuel rows (F01-F05),public_share_opex,the sum of the sector's detailed fuel rows,proposed
+F08,system_cost,fuel_cost,*,waste_to_energy_value,energy sold (waste to energy),the operator of the waste or manure facility,public_share_opex,the operator sells the energy recovered,proposed
+C01,system_cost,technical_cost,entc,electricity,investment and operation of the power system,power generators and the grid,public_share_capex,"NemoMod's discounted capital and operating cost, by technology: split by each technology's owner. The grid's public share is country data (entc:transmission_distribution in ownership.csv): fully public in some countries, not in others (user 2026-11-23)",decided (user 2026-11-23)
+C02,system_cost,technical_cost,waso,*,investment and operation of solid waste management,governorates and their contractors,public_share_capex,municipal service,proposed
+C03,system_cost,technical_cost,trww,*,investment and operation of wastewater treatment,the state water holding company,public_share_capex,municipal service,proposed
+C04,system_cost,technical_cost,wali,*,investment in sanitation,the state and households (on-site sanitation),public_share_capex,municipal service; on-site sanitation is often paid by households,proposed
+C05,system_cost,technical_cost,soil,*,farm input cost (fertilizer),farmers,public_share_opex,"farmers buy the inputs; the subsidized part is public, since the government pays it (user 2026-11-23)",decided (user 2026-11-23)
+C06,system_cost,system_cost,trns,*,vehicle and service cost of transport (per km),"vehicle owners: households, firms, public operators",public_share_opex,the row is per mode: its operator,proposed
+O01,system_cost,crop_value,agrc,*,value of output,farmers,public_share_opex,producers sell the output,proposed
+O02,system_cost,lvst_value,lvst,*,value of output,livestock farmers,public_share_opex,as O01,proposed
+O03,system_cost,ippu_value,ippu,*,value of output,industrial firms,public_share_opex,as O01,proposed
+X01,system_cost,air_pollution,*,*,benefit (health from air pollution),society (benefits): not a payment; part may lower public health spending,-,"A13: benefits are shown beside CPAT's, never spent or split; both models compute air pollution (do not add)",proposed
+X02,system_cost,congestion,trns,*,benefit (time lost),society (benefits),-,as X01,proposed
+X03,system_cost,road_safety,trns,*,benefit (accidents),society (benefits),-,as X01,proposed
+X04,system_cost,water_pollution,*,*,benefit (water),society (benefits),-,as X01,proposed
+X05,system_cost,land_pollution,*,*,benefit (land),society (benefits),-,as X01,proposed
+X06,system_cost,env_pollution,*,*,benefit (open dumping),society (benefits),-,as X01,proposed
+X07,system_cost,ecosystem_services,*,*,benefit (ecosystem services of forests),society (benefits),-,as X01,proposed
+X08,system_cost,human_health,*,*,benefit (health from sanitation),society (benefits),-,as X01,proposed
+X09,system_cost,-,*,*,not a money value (change in emissions),-,-,"change_in_emissions: the change in total CO2e by subsector, multiplier 1 and no unit: a tally the module reports, not a cost; the climate benefit is valued, if at all, at a carbon price both teams agree (beside CPAT's)",fact

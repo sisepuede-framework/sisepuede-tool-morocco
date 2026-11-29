@@ -1,0 +1,1201 @@
+run,sample,decile,part,value
+A1,ove,1,Cost: fuels (direct),-0.7667840432618183
+A1,ove,1,Cost: other goods (indirect),-0.1824334398962379
+A1,ove,1,Gain: labor tax cuts,0.5384752458680152
+A1,ove,1,Gain: public investment,1.427964488900458
+A1,ove,1,Gain: public goods and services,0.0
+A1,ove,1,Gain: transfers,1.0698542469869372
+A1,ove,1,Net effect,2.087076498597354
+A1,ove,1,"Net effect per person, local currency",164.12804482027198
+A1,ove,2,Cost: fuels (direct),-0.6509335976459192
+A1,ove,2,Cost: other goods (indirect),-0.1852964081891313
+A1,ove,2,Gain: labor tax cuts,0.4428267282206937
+A1,ove,2,Gain: public investment,0.8807612049634225
+A1,ove,2,Gain: public goods and services,0.0
+A1,ove,2,Gain: transfers,0.7250547671274393
+A1,ove,2,Net effect,1.212412694476505
+A1,ove,2,"Net effect per person, local currency",140.68529510739288
+A1,ove,3,Cost: fuels (direct),-0.5761512453548643
+A1,ove,3,Cost: other goods (indirect),-0.1883761857039997
+A1,ove,3,Gain: labor tax cuts,0.359306974451613
+A1,ove,3,Gain: public investment,0.6615270631419852
+A1,ove,3,Gain: public goods and services,0.0
+A1,ove,3,Gain: transfers,0.588305127233521
+A1,ove,3,Net effect,0.8446117337682554
+A1,ove,3,"Net effect per person, local currency",120.78792494040972
+A1,ove,4,Cost: fuels (direct),-0.5661791015313098
+A1,ove,4,Cost: other goods (indirect),-0.188381582771098
+A1,ove,4,Gain: labor tax cuts,0.3056790532670273
+A1,ove,4,Gain: public investment,0.5251356567572719
+A1,ove,4,Gain: public goods and services,0.0
+A1,ove,4,Gain: transfers,0.5002302037000271
+A1,ove,4,Net effect,0.5764842294219185
+A1,ove,4,"Net effect per person, local currency",96.90670088314891
+A1,ove,5,Cost: fuels (direct),-0.5241965185622088
+A1,ove,5,Cost: other goods (indirect),-0.1892805237326702
+A1,ove,5,Gain: labor tax cuts,0.2640795502790433
+A1,ove,5,Gain: public investment,0.4257832659118024
+A1,ove,5,Gain: public goods and services,0.0
+A1,ove,5,Gain: transfers,0.0
+A1,ove,5,Net effect,-0.0236142261040332
+A1,ove,5,"Net effect per person, local currency",-4.594846449232805
+A1,ove,6,Cost: fuels (direct),-0.4979964623327492
+A1,ove,6,Cost: other goods (indirect),-0.1880058641685698
+A1,ove,6,Gain: labor tax cuts,0.2288787479122443
+A1,ove,6,Gain: public investment,0.3540596007091021
+A1,ove,6,Gain: public goods and services,0.0
+A1,ove,6,Gain: transfers,0.0
+A1,ove,6,Net effect,-0.1030639778799726
+A1,ove,6,"Net effect per person, local currency",-23.138408747668517
+A1,ove,7,Cost: fuels (direct),-0.4824954777087709
+A1,ove,7,Cost: other goods (indirect),-0.1857567118287013
+A1,ove,7,Gain: labor tax cuts,0.1958250999966625
+A1,ove,7,Gain: public investment,0.2984948517704657
+A1,ove,7,Gain: public goods and services,0.0
+A1,ove,7,Gain: transfers,0.0
+A1,ove,7,Net effect,-0.1739322377703439
+A1,ove,7,"Net effect per person, local currency",-45.63980547497557
+A1,ove,8,Cost: fuels (direct),-0.4538056494635801
+A1,ove,8,Cost: other goods (indirect),-0.184900417184298
+A1,ove,8,Gain: labor tax cuts,0.1635160848405414
+A1,ove,8,Gain: public investment,0.2348016428493681
+A1,ove,8,Gain: public goods and services,0.0
+A1,ove,8,Gain: transfers,0.0
+A1,ove,8,Net effect,-0.2403883389579685
+A1,ove,8,"Net effect per person, local currency",-75.54139033400448
+A1,ove,9,Cost: fuels (direct),-0.4163840637124958
+A1,ove,9,Cost: other goods (indirect),-0.1828372848597246
+A1,ove,9,Gain: labor tax cuts,0.1305903632957724
+A1,ove,9,Gain: public investment,0.1714936178409799
+A1,ove,9,Gain: public goods and services,0.0
+A1,ove,9,Gain: transfers,0.0
+A1,ove,9,Net effect,-0.297137367435468
+A1,ove,9,"Net effect per person, local currency",-116.9171440910402
+A1,ove,10,Cost: fuels (direct),-0.3674922224582634
+A1,ove,10,Cost: other goods (indirect),-0.1785384639918591
+A1,ove,10,Gain: labor tax cuts,0.0792510370833856
+A1,ove,10,Gain: public investment,0.0956266128535914
+A1,ove,10,Gain: public goods and services,0.0
+A1,ove,10,Gain: transfers,0.0
+A1,ove,10,Net effect,-0.3711530365131454
+A1,ove,10,"Net effect per person, local currency",-240.64681663184447
+A1,urb,1,Cost: fuels (direct),-0.7737172633060532
+A1,urb,1,Cost: other goods (indirect),-0.1776788608580092
+A1,urb,1,Gain: labor tax cuts,0.4060477413770331
+A1,urb,1,Gain: public investment,0.9009628871803268
+A1,urb,1,Gain: public goods and services,0.0
+A1,urb,1,Gain: transfers,0.8067444212619395
+A1,urb,1,Net effect,1.162358925655237
+A1,urb,1,"Net effect per person, local currency",121.21973415808284
+A1,urb,2,Cost: fuels (direct),-0.6297762321095935
+A1,urb,2,Cost: other goods (indirect),-0.1836247395005394
+A1,urb,2,Gain: labor tax cuts,0.3483389467189131
+A1,urb,2,Gain: public investment,0.5748785569664997
+A1,urb,2,Gain: public goods and services,0.0
+A1,urb,2,Gain: transfers,0.5703468146774264
+A1,urb,2,Net effect,0.6801633467527063
+A1,urb,2,"Net effect per person, local currency",100.33287279728562
+A1,urb,3,Cost: fuels (direct),-0.5824550624728484
+A1,urb,3,Cost: other goods (indirect),-0.1853655974548002
+A1,urb,3,Gain: labor tax cuts,0.290018411693372
+A1,urb,3,Gain: public investment,0.4448819223674354
+A1,urb,3,Gain: public goods and services,0.0
+A1,urb,3,Gain: transfers,0.4748566844596829
+A1,urb,3,Net effect,0.4419363585928419
+A1,urb,3,"Net effect per person, local currency",78.30080379470718
+A1,urb,4,Cost: fuels (direct),-0.5330954795731675
+A1,urb,4,Cost: other goods (indirect),-0.186135198088427
+A1,urb,4,Gain: labor tax cuts,0.2499766711366693
+A1,urb,4,Gain: public investment,0.3474471754351421
+A1,urb,4,Gain: public goods and services,0.0
+A1,urb,4,Gain: transfers,0.4090757275858102
+A1,urb,4,Net effect,0.2872688964960272
+A1,urb,4,"Net effect per person, local currency",59.0501741665215
+A1,urb,5,Cost: fuels (direct),-0.5085670071422167
+A1,urb,5,Cost: other goods (indirect),-0.1859160279450234
+A1,urb,5,Gain: labor tax cuts,0.2181113769739753
+A1,urb,5,Gain: public investment,0.3091117169205308
+A1,urb,5,Gain: public goods and services,0.0
+A1,urb,5,Gain: transfers,0.0
+A1,urb,5,Net effect,-0.1672599411927341
+A1,urb,5,"Net effect per person, local currency",-39.40448695578839
+A1,urb,6,Cost: fuels (direct),-0.4782309804479546
+A1,urb,6,Cost: other goods (indirect),-0.185272478215418
+A1,urb,6,Gain: labor tax cuts,0.1900156589810716
+A1,urb,6,Gain: public investment,0.2589748694583987
+A1,urb,6,Gain: public goods and services,0.0
+A1,urb,6,Gain: transfers,0.0
+A1,urb,6,Net effect,-0.2145129302239022
+A1,urb,6,"Net effect per person, local currency",-58.00910171286582
+A1,urb,7,Cost: fuels (direct),-0.4641347802773556
+A1,urb,7,Cost: other goods (indirect),-0.1833459977910513
+A1,urb,7,Gain: labor tax cuts,0.1636115711287233
+A1,urb,7,Gain: public investment,0.2157757187800034
+A1,urb,7,Gain: public goods and services,0.0
+A1,urb,7,Gain: transfers,0.0
+A1,urb,7,Net effect,-0.2680934881596802
+A1,urb,7,"Net effect per person, local currency",-84.19849085225567
+A1,urb,8,Cost: fuels (direct),-0.4280145848792712
+A1,urb,8,Cost: other goods (indirect),-0.1821018652593398
+A1,urb,8,Gain: labor tax cuts,0.1388635051148267
+A1,urb,8,Gain: public investment,0.1733307136690128
+A1,urb,8,Gain: public goods and services,0.0
+A1,urb,8,Gain: transfers,0.0
+A1,urb,8,Net effect,-0.2979222313547713
+A1,urb,8,"Net effect per person, local currency",-110.24193968409855
+A1,urb,9,Cost: fuels (direct),-0.3983555224998955
+A1,urb,9,Cost: other goods (indirect),-0.1802389141487835
+A1,urb,9,Gain: labor tax cuts,0.1118283774141334
+A1,urb,9,Gain: public investment,0.133046110823932
+A1,urb,9,Gain: public goods and services,0.0
+A1,urb,9,Gain: transfers,0.0
+A1,urb,9,Net effect,-0.3337199484106133
+A1,urb,9,"Net effect per person, local currency",-153.3423806578805
+A1,urb,10,Cost: fuels (direct),-0.3542709941767925
+A1,urb,10,Cost: other goods (indirect),-0.1777279665318603
+A1,urb,10,Gain: labor tax cuts,0.0704492099416364
+A1,urb,10,Gain: public investment,0.0788475545483216
+A1,urb,10,Gain: public goods and services,0.0
+A1,urb,10,Gain: transfers,0.0
+A1,urb,10,Net effect,-0.3827021962186947
+A1,urb,10,"Net effect per person, local currency",-279.1366644960281
+A1,rur,1,Cost: fuels (direct),-0.7934334023206457
+A1,rur,1,Cost: other goods (indirect),-0.1804991172622378
+A1,rur,1,Gain: labor tax cuts,0.6620674554363012
+A1,rur,1,Gain: public investment,1.3429592759750175
+A1,rur,1,Gain: public goods and services,0.0
+A1,rur,1,Gain: transfers,1.3154099179593035
+A1,rur,1,Net effect,2.346504129787739
+A1,rur,1,"Net effect per person, local currency",150.08222310792587
+A1,rur,2,Cost: fuels (direct),-0.6883474156012741
+A1,rur,2,Cost: other goods (indirect),-0.1880179647170736
+A1,rur,2,Gain: labor tax cuts,0.5664744255026726
+A1,rur,2,Gain: public investment,1.2345916291737198
+A1,rur,2,Gain: public goods and services,0.0
+A1,rur,2,Gain: transfers,0.9275072087830146
+A1,rur,2,Net effect,1.852207883141059
+A1,rur,2,"Net effect per person, local currency",168.01245500260987
+A1,rur,3,Cost: fuels (direct),-0.6155202120739376
+A1,rur,3,Cost: other goods (indirect),-0.1888532132610738
+A1,rur,3,Gain: labor tax cuts,0.4651877397289616
+A1,rur,3,Gain: public investment,0.994481290350628
+A1,rur,3,Gain: public goods and services,0.0
+A1,rur,3,Gain: transfers,0.7616671867458438
+A1,rur,3,Net effect,1.416962791490422
+A1,rur,3,"Net effect per person, local currency",156.51726238759878
+A1,rur,4,Cost: fuels (direct),-0.5632476100344697
+A1,rur,4,Cost: other goods (indirect),-0.1918596139343904
+A1,rur,4,Gain: labor tax cuts,0.3997339750607042
+A1,rur,4,Gain: public investment,0.8356995436403521
+A1,rur,4,Gain: public goods and services,0.0
+A1,rur,4,Gain: transfers,0.6541469087702341
+A1,rur,4,Net effect,1.13447320350243
+A1,rur,4,"Net effect per person, local currency",145.83280762076208
+A1,rur,5,Cost: fuels (direct),-0.5229854182225702
+A1,rur,5,Cost: other goods (indirect),-0.1929228337868059
+A1,rur,5,Gain: labor tax cuts,0.3510520569028701
+A1,rur,5,Gain: public investment,0.6735390544295716
+A1,rur,5,Gain: public goods and services,0.0
+A1,rur,5,Gain: transfers,0.0
+A1,rur,5,Net effect,0.3086828593230656
+A1,rur,5,"Net effect per person, local currency",45.18279050671882
+A1,rur,6,Cost: fuels (direct),-0.5242685221014625
+A1,rur,6,Cost: other goods (indirect),-0.1920370057994846
+A1,rur,6,Gain: labor tax cuts,0.3098890213835291
+A1,rur,6,Gain: public investment,0.5982488783915859
+A1,rur,6,Gain: public goods and services,0.0
+A1,rur,6,Gain: transfers,0.0
+A1,rur,6,Net effect,0.1918323718741678
+A1,rur,6,"Net effect per person, local currency",31.808834992201653
+A1,rur,7,Cost: fuels (direct),-0.490287965832591
+A1,rur,7,Cost: other goods (indirect),-0.1946263581267263
+A1,rur,7,Gain: labor tax cuts,0.2711200506582435
+A1,rur,7,Gain: public investment,0.5052554813363077
+A1,rur,7,Gain: public goods and services,0.0
+A1,rur,7,Gain: transfers,0.0
+A1,rur,7,Net effect,0.0914612080352338
+A1,rur,7,"Net effect per person, local currency",17.334341710007376
+A1,rur,8,Cost: fuels (direct),-0.4832198057740575
+A1,rur,8,Cost: other goods (indirect),-0.1904916876379354
+A1,rur,8,Gain: labor tax cuts,0.2338437601422878
+A1,rur,8,Gain: public investment,0.4288917243772169
+A1,rur,8,Gain: public goods and services,0.0
+A1,rur,8,Gain: transfers,0.0
+A1,rur,8,Net effect,-0.0109760088924882
+A1,rur,8,"Net effect per person, local currency",-2.411852373472529
+A1,rur,9,Cost: fuels (direct),-0.4595776384862001
+A1,rur,9,Cost: other goods (indirect),-0.1891086994942031
+A1,rur,9,Gain: labor tax cuts,0.1924449669851739
+A1,rur,9,Gain: public investment,0.3631624635282764
+A1,rur,9,Gain: public goods and services,0.0
+A1,rur,9,Gain: transfers,0.0
+A1,rur,9,Net effect,-0.0930789074669529
+A1,rur,9,"Net effect per person, local currency",-24.852883081499463
+A1,rur,10,Cost: fuels (direct),-0.4015141720659202
+A1,rur,10,Cost: other goods (indirect),-0.1872290919659309
+A1,rur,10,Gain: labor tax cuts,0.1231835020193305
+A1,rur,10,Gain: public investment,0.2268517186165849
+A1,rur,10,Gain: public goods and services,0.0
+A1,rur,10,Gain: transfers,0.0
+A1,rur,10,Net effect,-0.2387080433959355
+A1,rur,10,"Net effect per person, local currency",-99.5741398637915
+B1,ove,1,Cost: fuels (direct),-2.1119569301193826
+B1,ove,1,Cost: other goods (indirect),-0.3089566399269635
+B1,ove,1,Gain: labor tax cuts,0.0
+B1,ove,1,Gain: public investment,0.0
+B1,ove,1,Gain: public goods and services,0.0
+B1,ove,1,Gain: transfers,0.0
+B1,ove,1,Net effect,-2.420913570046346
+B1,ove,1,"Net effect per person, local currency",-190.38104793840023
+B1,ove,2,Cost: fuels (direct),-1.6337100374503446
+B1,ove,2,Cost: other goods (indirect),-0.312413155737003
+B1,ove,2,Gain: labor tax cuts,0.0
+B1,ove,2,Gain: public investment,0.0
+B1,ove,2,Gain: public goods and services,0.0
+B1,ove,2,Gain: transfers,0.0
+B1,ove,2,Net effect,-1.9461231931873475
+B1,ove,2,"Net effect per person, local currency",-225.8232011230475
+B1,ove,3,Cost: fuels (direct),-1.46191250363215
+B1,ove,3,Cost: other goods (indirect),-0.3178979667290824
+B1,ove,3,Gain: labor tax cuts,0.0
+B1,ove,3,Gain: public investment,0.0
+B1,ove,3,Gain: public goods and services,0.0
+B1,ove,3,Gain: transfers,0.0
+B1,ove,3,Net effect,-1.7798104703612323
+B1,ove,3,"Net effect per person, local currency",-254.5306972506896
+B1,ove,4,Cost: fuels (direct),-1.3416095113455744
+B1,ove,4,Cost: other goods (indirect),-0.3176293278663802
+B1,ove,4,Gain: labor tax cuts,0.0
+B1,ove,4,Gain: public investment,0.0
+B1,ove,4,Gain: public goods and services,0.0
+B1,ove,4,Gain: transfers,0.0
+B1,ove,4,Net effect,-1.6592388392119546
+B1,ove,4,"Net effect per person, local currency",-278.9171909289747
+B1,ove,5,Cost: fuels (direct),-1.2186063426811542
+B1,ove,5,Cost: other goods (indirect),-0.3192725432551222
+B1,ove,5,Gain: labor tax cuts,0.0
+B1,ove,5,Gain: public investment,0.0
+B1,ove,5,Gain: public goods and services,0.0
+B1,ove,5,Gain: transfers,0.0
+B1,ove,5,Net effect,-1.5378788859362764
+B1,ove,5,"Net effect per person, local currency",-299.23984412038294
+B1,ove,6,Cost: fuels (direct),-1.1062176975964593
+B1,ove,6,Cost: other goods (indirect),-0.3162954053452539
+B1,ove,6,Gain: labor tax cuts,0.0
+B1,ove,6,Gain: public investment,0.0
+B1,ove,6,Gain: public goods and services,0.0
+B1,ove,6,Gain: transfers,0.0
+B1,ove,6,Net effect,-1.4225131029417133
+B1,ove,6,"Net effect per person, local currency",-319.36172367722656
+B1,ove,7,Cost: fuels (direct),-1.0235880513634923
+B1,ove,7,Cost: other goods (indirect),-0.3104165928073117
+B1,ove,7,Gain: labor tax cuts,0.0
+B1,ove,7,Gain: public investment,0.0
+B1,ove,7,Gain: public goods and services,0.0
+B1,ove,7,Gain: transfers,0.0
+B1,ove,7,Net effect,-1.334004644170804
+B1,ove,7,"Net effect per person, local currency",-350.04271343337115
+B1,ove,8,Cost: fuels (direct),-0.911750378325537
+B1,ove,8,Cost: other goods (indirect),-0.308240964679984
+B1,ove,8,Gain: labor tax cuts,0.0
+B1,ove,8,Gain: public investment,0.0
+B1,ove,8,Gain: public goods and services,0.0
+B1,ove,8,Gain: transfers,0.0
+B1,ove,8,Net effect,-1.219991343005521
+B1,ove,8,"Net effect per person, local currency",-383.3790051779524
+B1,ove,9,Cost: fuels (direct),-0.7989826731132995
+B1,ove,9,Cost: other goods (indirect),-0.3036486332740568
+B1,ove,9,Gain: labor tax cuts,0.0
+B1,ove,9,Gain: public investment,0.0
+B1,ove,9,Gain: public goods and services,0.0
+B1,ove,9,Gain: transfers,0.0
+B1,ove,9,Net effect,-1.1026313063873563
+B1,ove,9,"Net effect per person, local currency",-433.8616325534364
+B1,ove,10,Cost: fuels (direct),-0.6093821876140498
+B1,ove,10,Cost: other goods (indirect),-0.2933389429118124
+B1,ove,10,Gain: labor tax cuts,0.0
+B1,ove,10,Gain: public investment,0.0
+B1,ove,10,Gain: public goods and services,0.0
+B1,ove,10,Gain: transfers,0.0
+B1,ove,10,Net effect,-0.9027211305258622
+B1,ove,10,"Net effect per person, local currency",-585.3029478304011
+B1,urb,1,Cost: fuels (direct),-1.800071079063764
+B1,urb,1,Cost: other goods (indirect),-0.2949499792782005
+B1,urb,1,Gain: labor tax cuts,0.0
+B1,urb,1,Gain: public investment,0.0
+B1,urb,1,Gain: public goods and services,0.0
+B1,urb,1,Gain: transfers,0.0
+B1,urb,1,Net effect,-2.0950210583419646
+B1,urb,1,"Net effect per person, local currency",-218.48491902330335
+B1,urb,2,Cost: fuels (direct),-1.4299895535440987
+B1,urb,2,Cost: other goods (indirect),-0.3062286335014604
+B1,urb,2,Gain: labor tax cuts,0.0
+B1,urb,2,Gain: public investment,0.0
+B1,urb,2,Gain: public goods and services,0.0
+B1,urb,2,Gain: transfers,0.0
+B1,urb,2,Net effect,-1.7362181870455595
+B1,urb,2,"Net effect per person, local currency",-256.11459267961925
+B1,urb,3,Cost: fuels (direct),-1.261003431420208
+B1,urb,3,Cost: other goods (indirect),-0.3103044854802347
+B1,urb,3,Gain: labor tax cuts,0.0
+B1,urb,3,Gain: public investment,0.0
+B1,urb,3,Gain: public goods and services,0.0
+B1,urb,3,Gain: transfers,0.0
+B1,urb,3,Net effect,-1.5713079169004431
+B1,urb,3,"Net effect per person, local currency",-278.3990737807659
+B1,urb,4,Cost: fuels (direct),-1.1481264937940958
+B1,urb,4,Cost: other goods (indirect),-0.3117840660813862
+B1,urb,4,Gain: labor tax cuts,0.0
+B1,urb,4,Gain: public investment,0.0
+B1,urb,4,Gain: public goods and services,0.0
+B1,urb,4,Gain: transfers,0.0
+B1,urb,4,Net effect,-1.4599105598754818
+B1,urb,4,"Net effect per person, local currency",-300.09504641719303
+B1,urb,5,Cost: fuels (direct),-1.0624483110749336
+B1,urb,5,Cost: other goods (indirect),-0.3105698412408256
+B1,urb,5,Gain: labor tax cuts,0.0
+B1,urb,5,Gain: public investment,0.0
+B1,urb,5,Gain: public goods and services,0.0
+B1,urb,5,Gain: transfers,0.0
+B1,urb,5,Net effect,-1.373018152315759
+B1,urb,5,"Net effect per person, local currency",-323.46702675593957
+B1,urb,6,Cost: fuels (direct),-0.943324597684962
+B1,urb,6,Cost: other goods (indirect),-0.3086670469820241
+B1,urb,6,Gain: labor tax cuts,0.0
+B1,urb,6,Gain: public investment,0.0
+B1,urb,6,Gain: public goods and services,0.0
+B1,urb,6,Gain: transfers,0.0
+B1,urb,6,Net effect,-1.251991644666986
+B1,urb,6,"Net effect per person, local currency",-338.56658702736246
+B1,urb,7,Cost: fuels (direct),-0.8861342731533909
+B1,urb,7,Cost: other goods (indirect),-0.3050178703473649
+B1,urb,7,Gain: labor tax cuts,0.0
+B1,urb,7,Gain: public investment,0.0
+B1,urb,7,Gain: public goods and services,0.0
+B1,urb,7,Gain: transfers,0.0
+B1,urb,7,Net effect,-1.191152143500756
+B1,urb,7,"Net effect per person, local currency",-374.0979072138339
+B1,urb,8,Cost: fuels (direct),-0.7921554154362376
+B1,urb,8,Cost: other goods (indirect),-0.3020118047214526
+B1,urb,8,Gain: labor tax cuts,0.0
+B1,urb,8,Gain: public investment,0.0
+B1,urb,8,Gain: public goods and services,0.0
+B1,urb,8,Gain: transfers,0.0
+B1,urb,8,Net effect,-1.0941672201576904
+B1,urb,8,"Net effect per person, local currency",-404.8812206474838
+B1,urb,9,Cost: fuels (direct),-0.6994455477115069
+B1,urb,9,Cost: other goods (indirect),-0.297494428308156
+B1,urb,9,Gain: labor tax cuts,0.0
+B1,urb,9,Gain: public investment,0.0
+B1,urb,9,Gain: public goods and services,0.0
+B1,urb,9,Gain: transfers,0.0
+B1,urb,9,Net effect,-0.9969399760196628
+B1,urb,9,"Net effect per person, local currency",-458.08813654666005
+B1,urb,10,Cost: fuels (direct),-0.554951174586392
+B1,urb,10,Cost: other goods (indirect),-0.2911935466335483
+B1,urb,10,Gain: labor tax cuts,0.0
+B1,urb,10,Gain: public investment,0.0
+B1,urb,10,Gain: public goods and services,0.0
+B1,urb,10,Gain: transfers,0.0
+B1,urb,10,Net effect,-0.8461447212199402
+B1,urb,10,"Net effect per person, local currency",-617.1639919915306
+B1,rur,1,Cost: fuels (direct),-2.2773643937088237
+B1,rur,1,Cost: other goods (indirect),-0.3070241097916609
+B1,rur,1,Gain: labor tax cuts,0.0
+B1,rur,1,Gain: public investment,0.0
+B1,rur,1,Gain: public goods and services,0.0
+B1,rur,1,Gain: transfers,0.0
+B1,rur,1,Net effect,-2.584388503500484
+B1,rur,1,"Net effect per person, local currency",-165.29728929776246
+B1,rur,2,Cost: fuels (direct),-1.978434054262588
+B1,rur,2,Cost: other goods (indirect),-0.3202774479558331
+B1,rur,2,Gain: labor tax cuts,0.0
+B1,rur,2,Gain: public investment,0.0
+B1,rur,2,Gain: public goods and services,0.0
+B1,rur,2,Gain: transfers,0.0
+B1,rur,2,Net effect,-2.298711502218421
+B1,rur,2,"Net effect per person, local currency",-208.51447958179384
+B1,rur,3,Cost: fuels (direct),-1.639426026675199
+B1,rur,3,Cost: other goods (indirect),-0.3211065768394323
+B1,rur,3,Gain: labor tax cuts,0.0
+B1,rur,3,Gain: public investment,0.0
+B1,rur,3,Gain: public goods and services,0.0
+B1,rur,3,Gain: transfers,0.0
+B1,rur,3,Net effect,-1.960532603514631
+B1,rur,3,"Net effect per person, local currency",-216.55981213238223
+B1,rur,4,Cost: fuels (direct),-1.5724291732984534
+B1,rur,4,Cost: other goods (indirect),-0.3272525144136925
+B1,rur,4,Gain: labor tax cuts,0.0
+B1,rur,4,Gain: public investment,0.0
+B1,rur,4,Gain: public goods and services,0.0
+B1,rur,4,Gain: transfers,0.0
+B1,rur,4,Net effect,-1.8996816877121456
+B1,rur,4,"Net effect per person, local currency",-244.19784729116924
+B1,rur,5,Cost: fuels (direct),-1.452303302357439
+B1,rur,5,Cost: other goods (indirect),-0.3289559507702297
+B1,rur,5,Gain: labor tax cuts,0.0
+B1,rur,5,Gain: public investment,0.0
+B1,rur,5,Gain: public goods and services,0.0
+B1,rur,5,Gain: transfers,0.0
+B1,rur,5,Net effect,-1.781259253127669
+B1,rur,5,"Net effect per person, local currency",-260.72799717068074
+B1,rur,6,Cost: fuels (direct),-1.3673573148538325
+B1,rur,6,Cost: other goods (indirect),-0.3263596077995209
+B1,rur,6,Gain: labor tax cuts,0.0
+B1,rur,6,Gain: public investment,0.0
+B1,rur,6,Gain: public goods and services,0.0
+B1,rur,6,Gain: transfers,0.0
+B1,rur,6,Net effect,-1.6937169226533533
+B1,rur,6,"Net effect per person, local currency",-280.8449981086583
+B1,rur,7,Cost: fuels (direct),-1.2832364170464126
+B1,rur,7,Cost: other goods (indirect),-0.3323166950584275
+B1,rur,7,Gain: labor tax cuts,0.0
+B1,rur,7,Gain: public investment,0.0
+B1,rur,7,Gain: public goods and services,0.0
+B1,rur,7,Gain: transfers,0.0
+B1,rur,7,Net effect,-1.6155531121048403
+B1,rur,7,"Net effect per person, local currency",-306.190463667426
+B1,rur,8,Cost: fuels (direct),-1.1744540103122916
+B1,rur,8,Cost: other goods (indirect),-0.3228077663754942
+B1,rur,8,Gain: labor tax cuts,0.0
+B1,rur,8,Gain: public investment,0.0
+B1,rur,8,Gain: public goods and services,0.0
+B1,rur,8,Gain: transfers,0.0
+B1,rur,8,Net effect,-1.4972617766877856
+B1,rur,8,"Net effect per person, local currency",-329.00614469122115
+B1,rur,9,Cost: fuels (direct),-1.129793839082298
+B1,rur,9,Cost: other goods (indirect),-0.3194109572417599
+B1,rur,9,Gain: labor tax cuts,0.0
+B1,rur,9,Gain: public investment,0.0
+B1,rur,9,Gain: public goods and services,0.0
+B1,rur,9,Gain: transfers,0.0
+B1,rur,9,Net effect,-1.4492047963240582
+B1,rur,9,"Net effect per person, local currency",-386.9503665691139
+B1,rur,10,Cost: fuels (direct),-0.9423382531831052
+B1,rur,10,Cost: other goods (indirect),-0.3133724280569466
+B1,rur,10,Gain: labor tax cuts,0.0
+B1,rur,10,Gain: public investment,0.0
+B1,rur,10,Gain: public goods and services,0.0
+B1,rur,10,Gain: transfers,0.0
+B1,rur,10,Net effect,-1.2557106812400514
+B1,rur,10,"Net effect per person, local currency",-523.8043478696736
+B4,ove,1,Cost: fuels (direct),-0.6919152764139842
+B4,ove,1,Cost: other goods (indirect),-0.4801051421721865
+B4,ove,1,Gain: labor tax cuts,0.6084049315502369
+B4,ove,1,Gain: public investment,2.9827059243926177
+B4,ove,1,Gain: public goods and services,0.0
+B4,ove,1,Gain: transfers,2.234691846701089
+B4,ove,1,Net effect,4.653782284057773
+B4,ove,1,"Net effect per person, local currency",365.9742169560887
+B4,ove,2,Cost: fuels (direct),-0.5843209529189699
+B4,ove,2,Cost: other goods (indirect),-0.4867690673524971
+B4,ove,2,Gain: labor tax cuts,0.9638747927573224
+B4,ove,2,Gain: public investment,1.8397177832079197
+B4,ove,2,Gain: public goods and services,0.0
+B4,ove,2,Gain: transfers,1.5144810436325056
+B4,ove,2,Net effect,3.2469835993262803
+B4,ove,2,"Net effect per person, local currency",376.7717444407992
+B4,ove,3,Cost: fuels (direct),-0.5162155090576217
+B4,ove,3,Cost: other goods (indirect),-0.494995644608292
+B4,ove,3,Gain: labor tax cuts,0.7820822761249598
+B4,ove,3,Gain: public investment,1.3817855455908288
+B4,ove,3,Gain: public goods and services,0.0
+B4,ove,3,Gain: transfers,1.2288409144551895
+B4,ove,3,Net effect,2.3814975825050646
+B4,ove,3,"Net effect per person, local currency",340.57797179540023
+B4,ove,4,Cost: fuels (direct),-0.5044658301569988
+B4,ove,4,Cost: other goods (indirect),-0.4950901011640498
+B4,ove,4,Gain: labor tax cuts,0.6653535465256993
+B4,ove,4,Gain: public investment,1.0968936879696527
+B4,ove,4,Gain: public goods and services,0.0
+B4,ove,4,Gain: transfers,1.0448716363283497
+B4,ove,4,Net effect,1.807562939502653
+B4,ove,4,"Net effect per person, local currency",303.85039549390495
+B4,ove,5,Cost: fuels (direct),-0.4742612976975001
+B4,ove,5,Cost: other goods (indirect),-0.4974985934845199
+B4,ove,5,Gain: labor tax cuts,0.5748063646009273
+B4,ove,5,Gain: public investment,0.8893682438281558
+B4,ove,5,Gain: public goods and services,0.0
+B4,ove,5,Gain: transfers,0.0
+B4,ove,5,Net effect,0.4924147172470628
+B4,ove,5,"Net effect per person, local currency",95.81385412017362
+B4,ove,6,Cost: fuels (direct),-0.4472351942968342
+B4,ove,6,Cost: other goods (indirect),-0.4936253101262363
+B4,ove,6,Gain: labor tax cuts,0.4981868565090842
+B4,ove,6,Gain: public investment,0.7395531729478043
+B4,ove,6,Gain: public goods and services,0.0
+B4,ove,6,Gain: transfers,0.0
+B4,ove,6,Net effect,0.2968795250338181
+B4,ove,6,"Net effect per person, local currency",66.6510253179449
+B4,ove,7,Cost: fuels (direct),-0.4355140347891293
+B4,ove,7,Cost: other goods (indirect),-0.4864558535639459
+B4,ove,7,Gain: labor tax cuts,0.4262409327331669
+B4,ove,7,Gain: public investment,0.623490548747482
+B4,ove,7,Gain: public goods and services,0.0
+B4,ove,7,Gain: transfers,0.0
+B4,ove,7,Net effect,0.1277615931275736
+B4,ove,7,"Net effect per person, local currency",33.52463196164112
+B4,ove,8,Cost: fuels (direct),-0.4156470807640971
+B4,ove,8,Cost: other goods (indirect),-0.4837385502892884
+B4,ove,8,Gain: labor tax cuts,0.3559158071181675
+B4,ove,8,Gain: public investment,0.4904493470444769
+B4,ove,8,Gain: public goods and services,0.0
+B4,ove,8,Gain: transfers,0.0
+B4,ove,8,Net effect,-0.0530204768907411
+B4,ove,8,"Net effect per person, local currency",-16.6615425600942
+B4,ove,9,Cost: fuels (direct),-0.4143559733859048
+B4,ove,9,Cost: other goods (indirect),-0.4776215536987502
+B4,ove,9,Gain: labor tax cuts,0.2842483331202273
+B4,ove,9,Gain: public investment,0.3582127104040832
+B4,ove,9,Gain: public goods and services,0.0
+B4,ove,9,Gain: transfers,0.0
+B4,ove,9,Net effect,-0.2495164835603445
+B4,ove,9,"Net effect per person, local currency",-98.1793535875294
+B4,ove,10,Cost: fuels (direct),-0.3859262168724394
+B4,ove,10,Cost: other goods (indirect),-0.4644717533684341
+B4,ove,10,Gain: labor tax cuts,0.1725010530676038
+B4,ove,10,Gain: public investment,0.1997431076928477
+B4,ove,10,Gain: public goods and services,0.0
+B4,ove,10,Gain: transfers,0.0
+B4,ove,10,Net effect,-0.4781538094804219
+B4,ove,10,"Net effect per person, local currency",-310.0235773169476
+B4,urb,1,Cost: fuels (direct),-0.6374188444738419
+B4,urb,1,Cost: other goods (indirect),-0.4639386090438137
+B4,urb,1,Gain: labor tax cuts,0.4587795821521832
+B4,urb,1,Gain: public investment,1.8819146849512225
+B4,urb,1,Gain: public goods and services,0.0
+B4,urb,1,Gain: transfers,1.6851128886416027
+B4,urb,1,Net effect,2.924449702227353
+B4,urb,1,"Net effect per person, local currency",304.98412120236213
+B4,urb,2,Cost: fuels (direct),-0.5145822878970955
+B4,urb,2,Cost: other goods (indirect),-0.4802740880876621
+B4,urb,2,Gain: labor tax cuts,0.7582088177628351
+B4,urb,2,Gain: public investment,1.2007957417698691
+B4,urb,2,Gain: public goods and services,0.0
+B4,urb,2,Gain: transfers,1.1913299219413611
+B4,urb,2,Net effect,2.1554781054893084
+B4,urb,2,"Net effect per person, local currency",317.96084221224976
+B4,urb,3,Cost: fuels (direct),-0.4905446113321874
+B4,urb,3,Cost: other goods (indirect),-0.4855018958124111
+B4,urb,3,Gain: labor tax cuts,0.6312659526898305
+B4,urb,3,Gain: public investment,0.9292611656766676
+B4,urb,3,Gain: public goods and services,0.0
+B4,urb,3,Gain: transfers,0.9918718966645572
+B4,urb,3,Net effect,1.5763525078864562
+B4,urb,3,"Net effect per person, local currency",279.29285751532456
+B4,urb,4,Cost: fuels (direct),-0.4538688724990198
+B4,urb,4,Cost: other goods (indirect),-0.487870797679408
+B4,urb,4,Gain: labor tax cuts,0.5441094602716506
+B4,urb,4,Gain: public investment,0.725741260822153
+B4,urb,4,Gain: public goods and services,0.0
+B4,urb,4,Gain: transfers,0.8544698454896046
+B4,urb,4,Net effect,1.1825808964049804
+B4,urb,4,"Net effect per person, local currency",243.08795261334856
+B4,urb,5,Cost: fuels (direct),-0.4253258176162561
+B4,urb,5,Cost: other goods (indirect),-0.4867789821933651
+B4,urb,5,Gain: labor tax cuts,0.4747501559436817
+B4,urb,5,Gain: public investment,0.6456668611332056
+B4,urb,5,Gain: public goods and services,0.0
+B4,urb,5,Gain: transfers,0.0
+B4,urb,5,Net effect,0.2083122172672659
+B4,urb,5,"Net effect per person, local currency",49.075923317351474
+B4,urb,6,Cost: fuels (direct),-0.4152346521351917
+B4,urb,6,Cost: other goods (indirect),-0.4845833244426012
+B4,urb,6,Gain: labor tax cuts,0.4135958654910923
+B4,urb,6,Gain: public investment,0.54094193756678
+B4,urb,6,Gain: public goods and services,0.0
+B4,urb,6,Gain: transfers,0.0
+B4,urb,6,Net effect,0.0547198264800794
+B4,urb,6,"Net effect per person, local currency",14.79746687847726
+B4,urb,7,Cost: fuels (direct),-0.4082185607323759
+B4,urb,7,Cost: other goods (indirect),-0.47929190632365
+B4,urb,7,Gain: labor tax cuts,0.3561236464836961
+B4,urb,7,Gain: public investment,0.4507083472648289
+B4,urb,7,Gain: public goods and services,0.0
+B4,urb,7,Gain: transfers,0.0
+B4,urb,7,Net effect,-0.0806784733075011
+B4,urb,7,"Net effect per person, local currency",-25.33819729597302
+B4,urb,8,Cost: fuels (direct),-0.4165660855174073
+B4,urb,8,Cost: other goods (indirect),-0.4754399791617695
+B4,urb,8,Gain: labor tax cuts,0.3022559924327851
+B4,urb,8,Gain: public investment,0.3620500023343397
+B4,urb,8,Gain: public goods and services,0.0
+B4,urb,8,Gain: transfers,0.0
+B4,urb,8,Net effect,-0.2277000699120519
+B4,urb,8,"Net effect per person, local currency",-84.25721457294475
+B4,urb,9,Cost: fuels (direct),-0.4067240091098918
+B4,urb,9,Cost: other goods (indirect),-0.4696977420598939
+B4,urb,9,Gain: labor tax cuts,0.24341022624704
+B4,urb,9,Gain: public investment,0.2779042658669378
+B4,urb,9,Gain: public goods and services,0.0
+B4,urb,9,Gain: transfers,0.0
+B4,urb,9,Net effect,-0.355107259055808
+B4,urb,9,"Net effect per person, local currency",-163.1697258490302
+B4,urb,10,Cost: fuels (direct),-0.3712365326934648
+B4,urb,10,Cost: other goods (indirect),-0.4618633523174404
+B4,urb,10,Gain: labor tax cuts,0.1533426356291893
+B4,urb,10,Gain: public investment,0.1646953197388252
+B4,urb,10,Gain: public goods and services,0.0
+B4,urb,10,Gain: transfers,0.0
+B4,urb,10,Net effect,-0.5150619296428907
+B4,urb,10,"Net effect per person, local currency",-375.67766913792593
+B4,rur,1,Cost: fuels (direct),-0.7329850829373392
+B4,rur,1,Cost: other goods (indirect),-0.4758791319404592
+B4,rur,1,Gain: labor tax cuts,0.7480475806404911
+B4,rur,1,Gain: public investment,2.805148601246439
+B4,rur,1,Gain: public goods and services,0.0
+B4,rur,1,Gain: transfers,2.747604009622906
+B4,rur,1,Net effect,5.091935976632038
+B4,rur,1,"Net effect per person, local currency",325.67983222143016
+B4,rur,2,Cost: fuels (direct),-0.6413823269393789
+B4,rur,2,Cost: other goods (indirect),-0.4959000135590884
+B4,rur,2,Gain: labor tax cuts,1.2330114346927905
+B4,rur,2,Gain: public investment,2.578792256505957
+B4,rur,2,Gain: public goods and services,0.0
+B4,rur,2,Gain: transfers,1.9373599750258264
+B4,rur,2,Net effect,4.611881325726106
+B4,rur,2,"Net effect per person, local currency",418.3404631676126
+B4,rur,3,Cost: fuels (direct),-0.5672375244617872
+B4,rur,3,Cost: other goods (indirect),-0.4977794474604707
+B4,rur,3,Gain: labor tax cuts,1.0125466862086914
+B4,rur,3,Gain: public investment,2.0772542030862833
+B4,rur,3,Gain: public goods and services,0.0
+B4,rur,3,Gain: transfers,1.5909563914097122
+B4,rur,3,Net effect,3.6157403087824287
+B4,rur,3,"Net effect per person, local currency",399.3935324440326
+B4,rur,4,Cost: fuels (direct),-0.5657260323734464
+B4,rur,4,Cost: other goods (indirect),-0.5065319104163865
+B4,rur,4,Gain: labor tax cuts,0.8700773413516188
+B4,rur,4,Gain: public investment,1.745593814974796
+B4,rur,4,Gain: public goods and services,0.0
+B4,rur,4,Gain: transfers,1.3663700150656235
+B4,rur,4,Net effect,2.9097832286022056
+B4,rur,4,"Net effect per person, local currency",374.0430857994756
+B4,rur,5,Cost: fuels (direct),-0.5101104563285471
+B4,rur,5,Cost: other goods (indirect),-0.5092617116043336
+B4,rur,5,Gain: labor tax cuts,0.7641142845055428
+B4,rur,5,Gain: public investment,1.4068759717573958
+B4,rur,5,Gain: public goods and services,0.0
+B4,rur,5,Gain: transfers,0.0
+B4,rur,5,Net effect,1.1516180883300575
+B4,rur,5,"Net effect per person, local currency",168.5656240935207
+B4,rur,6,Cost: fuels (direct),-0.511522899431155
+B4,rur,6,Cost: other goods (indirect),-0.5062925074689283
+B4,rur,6,Gain: labor tax cuts,0.6745171355486858
+B4,rur,6,Gain: public investment,1.2496112387317293
+B4,rur,6,Gain: public goods and services,0.0
+B4,rur,6,Gain: transfers,0.0
+B4,rur,6,Net effect,0.9063129673803316
+B4,rur,6,"Net effect per person, local currency",150.2809945424842
+B4,rur,7,Cost: fuels (direct),-0.4830840345200322
+B4,rur,7,Cost: other goods (indirect),-0.5140241522872524
+B4,rur,7,Gain: labor tax cuts,0.5901310060722692
+B4,rur,7,Gain: public investment,1.055368343700249
+B4,rur,7,Gain: public goods and services,0.0
+B4,rur,7,Gain: transfers,0.0
+B4,rur,7,Net effect,0.6483911629652334
+B4,rur,7,"Net effect per person, local currency",122.88744290649034
+B4,rur,8,Cost: fuels (direct),-0.4806267744965705
+B4,rur,8,Cost: other goods (indirect),-0.5016233027550675
+B4,rur,8,Gain: labor tax cuts,0.5089939054726819
+B4,rur,8,Gain: public investment,0.8958611346196201
+B4,rur,8,Gain: public goods and services,0.0
+B4,rur,8,Gain: transfers,0.0
+B4,rur,8,Net effect,0.4226049628406638
+B4,rur,8,"Net effect per person, local currency",92.86260540168496
+B4,rur,9,Cost: fuels (direct),-0.4788975560950467
+B4,rur,9,Cost: other goods (indirect),-0.4973319107958076
+B4,rur,9,Gain: labor tax cuts,0.4188835967859179
+B4,rur,9,Gain: public investment,0.7585670651494173
+B4,rur,9,Gain: public goods and services,0.0
+B4,rur,9,Gain: transfers,0.0
+B4,rur,9,Net effect,0.2012211950444812
+B4,rur,9,"Net effect per person, local currency",53.727820513317035
+B4,rur,10,Cost: fuels (direct),-0.4212837667242191
+B4,rur,10,Cost: other goods (indirect),-0.4906510579564249
+B4,rur,10,Gain: labor tax cuts,0.2681262555155199
+B4,rur,10,Gain: public investment,0.4738436917274786
+B4,rur,10,Gain: public goods and services,0.0
+B4,rur,10,Gain: transfers,0.0
+B4,rur,10,Net effect,-0.1699648774376453
+B4,rur,10,"Net effect per person, local currency",-70.89876921255197
+C1,ove,1,Cost: fuels (direct),0.0
+C1,ove,1,Cost: other goods (indirect),-2.2977964662648093e-16
+C1,ove,1,Gain: labor tax cuts,0.0
+C1,ove,1,Gain: public investment,0.0
+C1,ove,1,Gain: public goods and services,0.0
+C1,ove,1,Gain: transfers,0.0
+C1,ove,1,Net effect,-2.2977964662648093e-16
+C1,ove,1,"Net effect per person, local currency",-1.8069909831116883e-14
+C1,ove,2,Cost: fuels (direct),0.0
+C1,ove,2,Cost: other goods (indirect),-2.3206047667071227e-16
+C1,ove,2,Gain: labor tax cuts,0.0
+C1,ove,2,Gain: public investment,0.0
+C1,ove,2,Gain: public goods and services,0.0
+C1,ove,2,Gain: transfers,0.0
+C1,ove,2,Net effect,-2.3206047667071227e-16
+C1,ove,2,"Net effect per person, local currency",-2.692770934510706e-14
+C1,ove,3,Cost: fuels (direct),0.0
+C1,ove,3,Cost: other goods (indirect),-2.362841540334142e-16
+C1,ove,3,Gain: labor tax cuts,0.0
+C1,ove,3,Gain: public investment,0.0
+C1,ove,3,Gain: public goods and services,0.0
+C1,ove,3,Gain: transfers,0.0
+C1,ove,3,Net effect,-2.362841540334142e-16
+C1,ove,3,"Net effect per person, local currency",-3.3790997118478506e-14
+C1,ove,4,Cost: fuels (direct),0.0
+C1,ove,4,Cost: other goods (indirect),-2.358557626865064e-16
+C1,ove,4,Gain: labor tax cuts,0.0
+C1,ove,4,Gain: public investment,0.0
+C1,ove,4,Gain: public goods and services,0.0
+C1,ove,4,Gain: transfers,0.0
+C1,ove,4,Net effect,-2.358557626865064e-16
+C1,ove,4,"Net effect per person, local currency",-3.964723175367271e-14
+C1,ove,5,Cost: fuels (direct),0.0
+C1,ove,5,Cost: other goods (indirect),-2.371782855647159e-16
+C1,ove,5,Gain: labor tax cuts,0.0
+C1,ove,5,Gain: public investment,0.0
+C1,ove,5,Gain: public goods and services,0.0
+C1,ove,5,Gain: transfers,0.0
+C1,ove,5,Net effect,-2.371782855647159e-16
+C1,ove,5,"Net effect per person, local currency",-4.6150053720203104e-14
+C1,ove,6,Cost: fuels (direct),0.0
+C1,ove,6,Cost: other goods (indirect),-2.3485747022304864e-16
+C1,ove,6,Gain: labor tax cuts,0.0
+C1,ove,6,Gain: public investment,0.0
+C1,ove,6,Gain: public goods and services,0.0
+C1,ove,6,Gain: transfers,0.0
+C1,ove,6,Net effect,-2.3485747022304864e-16
+C1,ove,6,"Net effect per person, local currency",-5.2726745612253943e-14
+C1,ove,7,Cost: fuels (direct),0.0
+C1,ove,7,Cost: other goods (indirect),-2.3003509578380907e-16
+C1,ove,7,Gain: labor tax cuts,0.0
+C1,ove,7,Gain: public investment,0.0
+C1,ove,7,Gain: public goods and services,0.0
+C1,ove,7,Gain: transfers,0.0
+C1,ove,7,Net effect,-2.3003509578380907e-16
+C1,ove,7,"Net effect per person, local currency",-6.036119099354502e-14
+C1,ove,8,Cost: fuels (direct),0.0
+C1,ove,8,Cost: other goods (indirect),-2.282991762655078e-16
+C1,ove,8,Gain: labor tax cuts,0.0
+C1,ove,8,Gain: public investment,0.0
+C1,ove,8,Gain: public goods and services,0.0
+C1,ove,8,Gain: transfers,0.0
+C1,ove,8,Net effect,-2.282991762655078e-16
+C1,ove,8,"Net effect per person, local currency",-7.174240340426768e-14
+C1,ove,9,Cost: fuels (direct),0.0
+C1,ove,9,Cost: other goods (indirect),-2.247162293657199e-16
+C1,ove,9,Gain: labor tax cuts,0.0
+C1,ove,9,Gain: public investment,0.0
+C1,ove,9,Gain: public goods and services,0.0
+C1,ove,9,Gain: transfers,0.0
+C1,ove,9,Net effect,-2.247162293657199e-16
+C1,ove,9,"Net effect per person, local currency",-8.842098856534123e-14
+C1,ove,10,Cost: fuels (direct),0.0
+C1,ove,10,Cost: other goods (indirect),-2.164181294942923e-16
+C1,ove,10,Gain: labor tax cuts,0.0
+C1,ove,10,Gain: public investment,0.0
+C1,ove,10,Gain: public goods and services,0.0
+C1,ove,10,Gain: transfers,0.0
+C1,ove,10,Net effect,-2.164181294942923e-16
+C1,ove,10,"Net effect per person, local currency",-1.4032037677367934e-13
+C1,urb,1,Cost: fuels (direct),0.0
+C1,urb,1,Cost: other goods (indirect),-2.1808991782338206e-16
+C1,urb,1,Gain: labor tax cuts,0.0
+C1,urb,1,Gain: public investment,0.0
+C1,urb,1,Gain: public goods and services,0.0
+C1,urb,1,Gain: transfers,0.0
+C1,urb,1,Net effect,-2.1808991782338206e-16
+C1,urb,1,"Net effect per person, local currency",-2.2744095027450953e-14
+C1,urb,2,Cost: fuels (direct),0.0
+C1,urb,2,Cost: other goods (indirect),-2.268192586633056e-16
+C1,urb,2,Gain: labor tax cuts,0.0
+C1,urb,2,Gain: public investment,0.0
+C1,urb,2,Gain: public goods and services,0.0
+C1,urb,2,Gain: transfers,0.0
+C1,urb,2,Net effect,-2.268192586633056e-16
+C1,urb,2,"Net effect per person, local currency",-3.345876830336494e-14
+C1,urb,3,Cost: fuels (direct),0.0
+C1,urb,3,Cost: other goods (indirect),-2.301746346267749e-16
+C1,urb,3,Gain: labor tax cuts,0.0
+C1,urb,3,Gain: public investment,0.0
+C1,urb,3,Gain: public goods and services,0.0
+C1,urb,3,Gain: transfers,0.0
+C1,urb,3,Net effect,-2.301746346267749e-16
+C1,urb,3,"Net effect per person, local currency",-4.078157081670227e-14
+C1,urb,4,Cost: fuels (direct),0.0
+C1,urb,4,Cost: other goods (indirect),-2.3121618520321356e-16
+C1,urb,4,Gain: labor tax cuts,0.0
+C1,urb,4,Gain: public investment,0.0
+C1,urb,4,Gain: public goods and services,0.0
+C1,urb,4,Gain: transfers,0.0
+C1,urb,4,Net effect,-2.3121618520321356e-16
+C1,urb,4,"Net effect per person, local currency",-4.752813887234488e-14
+C1,urb,5,Cost: fuels (direct),0.0
+C1,urb,5,Cost: other goods (indirect),-2.3015326871474246e-16
+C1,urb,5,Gain: labor tax cuts,0.0
+C1,urb,5,Gain: public investment,0.0
+C1,urb,5,Gain: public goods and services,0.0
+C1,urb,5,Gain: transfers,0.0
+C1,urb,5,Net effect,-2.3015326871474246e-16
+C1,urb,5,"Net effect per person, local currency",-5.4221419726865814e-14
+C1,urb,6,Cost: fuels (direct),0.0
+C1,urb,6,Cost: other goods (indirect),-2.285785099529134e-16
+C1,urb,6,Gain: labor tax cuts,0.0
+C1,urb,6,Gain: public investment,0.0
+C1,urb,6,Gain: public goods and services,0.0
+C1,urb,6,Gain: transfers,0.0
+C1,urb,6,Net effect,-2.285785099529134e-16
+C1,urb,6,"Net effect per person, local currency",-6.181274955963659e-14
+C1,urb,7,Cost: fuels (direct),0.0
+C1,urb,7,Cost: other goods (indirect),-2.257880213276138e-16
+C1,urb,7,Gain: labor tax cuts,0.0
+C1,urb,7,Gain: public investment,0.0
+C1,urb,7,Gain: public goods and services,0.0
+C1,urb,7,Gain: transfers,0.0
+C1,urb,7,Net effect,-2.257880213276138e-16
+C1,urb,7,"Net effect per person, local currency",-7.091187025392713e-14
+C1,urb,8,Cost: fuels (direct),0.0
+C1,urb,8,Cost: other goods (indirect),-2.2342370856425157e-16
+C1,urb,8,Gain: labor tax cuts,0.0
+C1,urb,8,Gain: public investment,0.0
+C1,urb,8,Gain: public goods and services,0.0
+C1,urb,8,Gain: transfers,0.0
+C1,urb,8,Net effect,-2.2342370856425157e-16
+C1,urb,8,"Net effect per person, local currency",-8.267480708483009e-14
+C1,urb,9,Cost: fuels (direct),0.0
+C1,urb,9,Cost: other goods (indirect),-2.198060169660784e-16
+C1,urb,9,Gain: labor tax cuts,0.0
+C1,urb,9,Gain: public investment,0.0
+C1,urb,9,Gain: public goods and services,0.0
+C1,urb,9,Gain: transfers,0.0
+C1,urb,9,Net effect,-2.198060169660784e-16
+C1,urb,9,"Net effect per person, local currency",-1.0099958988077381e-13
+C1,urb,10,Cost: fuels (direct),0.0
+C1,urb,10,Cost: other goods (indirect),-2.1467999284737852e-16
+C1,urb,10,Gain: labor tax cuts,0.0
+C1,urb,10,Gain: public investment,0.0
+C1,urb,10,Gain: public goods and services,0.0
+C1,urb,10,Gain: transfers,0.0
+C1,urb,10,Net effect,-2.1467999284737852e-16
+C1,urb,10,"Net effect per person, local currency",-1.565840429700704e-13
+C1,rur,1,Cost: fuels (direct),0.0
+C1,rur,1,Cost: other goods (indirect),-2.2856273894052525e-16
+C1,rur,1,Gain: labor tax cuts,0.0
+C1,rur,1,Gain: public investment,0.0
+C1,rur,1,Gain: public goods and services,0.0
+C1,rur,1,Gain: transfers,0.0
+C1,rur,1,Net effect,-2.2856273894052525e-16
+C1,rur,1,"Net effect per person, local currency",-1.461885514897156e-14
+C1,rur,2,Cost: fuels (direct),0.0
+C1,rur,2,Cost: other goods (indirect),-2.38669594292584e-16
+C1,rur,2,Gain: labor tax cuts,0.0
+C1,rur,2,Gain: public investment,0.0
+C1,rur,2,Gain: public goods and services,0.0
+C1,rur,2,Gain: transfers,0.0
+C1,rur,2,Net effect,-2.38669594292584e-16
+C1,rur,2,"Net effect per person, local currency",-2.164954853964416e-14
+C1,rur,3,Cost: fuels (direct),0.0
+C1,rur,3,Cost: other goods (indirect),-2.390750918181226e-16
+C1,rur,3,Gain: labor tax cuts,0.0
+C1,rur,3,Gain: public investment,0.0
+C1,rur,3,Gain: public goods and services,0.0
+C1,rur,3,Gain: transfers,0.0
+C1,rur,3,Net effect,-2.390750918181226e-16
+C1,rur,3,"Net effect per person, local currency",-2.6408159128213293e-14
+C1,rur,4,Cost: fuels (direct),0.0
+C1,rur,4,Cost: other goods (indirect),-2.4378550889275487e-16
+C1,rur,4,Gain: labor tax cuts,0.0
+C1,rur,4,Gain: public investment,0.0
+C1,rur,4,Gain: public goods and services,0.0
+C1,rur,4,Gain: transfers,0.0
+C1,rur,4,Net effect,-2.4378550889275487e-16
+C1,rur,4,"Net effect per person, local currency",-3.1337827204140354e-14
+C1,rur,5,Cost: fuels (direct),0.0
+C1,rur,5,Cost: other goods (indirect),-2.450828846528761e-16
+C1,rur,5,Gain: labor tax cuts,0.0
+C1,rur,5,Gain: public investment,0.0
+C1,rur,5,Gain: public goods and services,0.0
+C1,rur,5,Gain: transfers,0.0
+C1,rur,5,Net effect,-2.450828846528761e-16
+C1,rur,5,"Net effect per person, local currency",-3.587348082215264e-14
+C1,rur,6,Cost: fuels (direct),0.0
+C1,rur,6,Cost: other goods (indirect),-2.4282910989649687e-16
+C1,rur,6,Gain: labor tax cuts,0.0
+C1,rur,6,Gain: public investment,0.0
+C1,rur,6,Gain: public goods and services,0.0
+C1,rur,6,Gain: transfers,0.0
+C1,rur,6,Net effect,-2.4282910989649687e-16
+C1,rur,6,"Net effect per person, local currency",-4.026489904981987e-14
+C1,rur,7,Cost: fuels (direct),0.0
+C1,rur,7,Cost: other goods (indirect),-2.4768841733876016e-16
+C1,rur,7,Gain: labor tax cuts,0.0
+C1,rur,7,Gain: public investment,0.0
+C1,rur,7,Gain: public goods and services,0.0
+C1,rur,7,Gain: transfers,0.0
+C1,rur,7,Net effect,-2.4768841733876016e-16
+C1,rur,7,"Net effect per person, local currency",-4.6943570460024787e-14
+C1,rur,8,Cost: fuels (direct),0.0
+C1,rur,8,Cost: other goods (indirect),-2.4009666756146755e-16
+C1,rur,8,Gain: labor tax cuts,0.0
+C1,rur,8,Gain: public investment,0.0
+C1,rur,8,Gain: public goods and services,0.0
+C1,rur,8,Gain: transfers,0.0
+C1,rur,8,Net effect,-2.4009666756146755e-16
+C1,rur,8,"Net effect per person, local currency",-5.275849566022829e-14
+C1,rur,9,Cost: fuels (direct),0.0
+C1,rur,9,Cost: other goods (indirect),-2.3737058555127384e-16
+C1,rur,9,Gain: labor tax cuts,0.0
+C1,rur,9,Gain: public investment,0.0
+C1,rur,9,Gain: public goods and services,0.0
+C1,rur,9,Gain: transfers,0.0
+C1,rur,9,Net effect,-2.3737058555127384e-16
+C1,rur,9,"Net effect per person, local currency",-6.338002422071187e-14
+C1,rur,10,Cost: fuels (direct),0.0
+C1,rur,10,Cost: other goods (indirect),-2.3228042170441176e-16
+C1,rur,10,Gain: labor tax cuts,0.0
+C1,rur,10,Gain: public investment,0.0
+C1,rur,10,Gain: public goods and services,0.0
+C1,rur,10,Gain: transfers,0.0
+C1,rur,10,Net effect,-2.3228042170441176e-16
+C1,rur,10,"Net effect per person, local currency",-9.68929361129747e-14
+all,ove,1,Cost: fuels (direct),-2.781205998361831
+all,ove,1,Cost: other goods (indirect),-0.9500407094923328
+all,ove,1,Gain: labor tax cuts,0.6587494048310863
+all,ove,1,Gain: public investment,3.558580343496894
+all,ove,1,Gain: public goods and services,0.0
+all,ove,1,Gain: transfers,2.666146338601128
+all,ove,1,Net effect,3.152229379074945
+all,ove,1,"Net effect per person, local currency",247.891845440402
+all,ove,2,Cost: fuels (direct),-2.2101548270980924
+all,ove,2,Cost: other goods (indirect),-0.9621801186149584
+all,ove,2,Gain: labor tax cuts,1.0078033805540243
+all,ove,2,Gain: public investment,2.1949141842531916
+all,ove,2,Gain: public goods and services,0.0
+all,ove,2,Gain: transfers,1.8068836181249637
+all,ove,2,Net effect,1.8372662372191289
+all,ove,2,"Net effect per person, local currency",213.19171594918612
+all,ove,3,Cost: fuels (direct),-1.9696500624496995
+all,ove,3,Cost: other goods (indirect),-0.9785581556409486
+all,ove,3,Gain: labor tax cuts,0.9521185648278
+all,ove,3,Gain: public investment,1.64856844962648
+all,ove,3,Gain: public goods and services,0.0
+all,ove,3,Gain: transfers,1.4660946249186353
+all,ove,3,Net effect,1.118573421282267
+all,ove,3,"Net effect per person, local currency",159.96718616183864
+all,ove,4,Cost: fuels (direct),-1.8477486635243432
+all,ove,4,Cost: other goods (indirect),-0.9793925053943124
+all,ove,4,Gain: labor tax cuts,0.8100112777903137
+all,ove,4,Gain: public investment,1.3086721976151523
+all,ove,4,Gain: public goods and services,0.0
+all,ove,4,Gain: transfers,1.2466061894025529
+all,ove,4,Net effect,0.5381484958893634
+all,ove,4,"Net effect per person, local currency",90.46248389858248
+all,ove,5,Cost: fuels (direct),-1.6982901319427532
+all,ove,5,Cost: other goods (indirect),-0.984182787056561
+all,ove,5,Gain: labor tax cuts,0.6997777952843875
+all,ove,5,Gain: public investment,1.0610795803685238
+all,ove,5,Gain: public goods and services,0.0
+all,ove,5,Gain: transfers,0.0
+all,ove,5,Net effect,-0.9216155433464028
+all,ove,5,"Net effect per person, local currency",-179.32757517637637
+all,ove,6,Cost: fuels (direct),-1.5614698163705925
+all,ove,6,Cost: other goods (indirect),-0.9759047060949791
+all,ove,6,Gain: labor tax cuts,0.60650006951406
+all,ove,6,Gain: public investment,0.8823395436674615
+all,ove,6,Gain: public goods and services,0.0
+all,ove,6,Gain: transfers,0.0
+all,ove,6,Net effect,-1.04853490928405
+all,ove,6,"Net effect per person, local currency",-235.40163902336957
+all,ove,7,Cost: fuels (direct),-1.4711197658637545
+all,ove,7,Cost: other goods (indirect),-0.9602843987896308
+all,ove,7,Gain: labor tax cuts,0.5189120346206676
+all,ove,7,Gain: public investment,0.7438685768462722
+all,ove,7,Gain: public goods and services,0.0
+all,ove,7,Gain: transfers,0.0
+all,ove,7,Net effect,-1.168623553186445
+all,ove,7,"Net effect per person, local currency",-306.64672820071104
+all,ove,8,Cost: fuels (direct),-1.3441335514342838
+all,ove,8,Cost: other goods (indirect),-0.9543189452454904
+all,ove,8,Gain: labor tax cuts,0.43329718345226
+all,ove,8,Gain: public investment,0.5851409592880888
+all,ove,8,Gain: public goods and services,0.0
+all,ove,8,Gain: transfers,0.0
+all,ove,8,Net effect,-1.280014353939425
+all,ove,8,"Net effect per person, local currency",-402.24107526685583
+all,ove,9,Cost: fuels (direct),-1.241205863721345
+all,ove,9,Cost: other goods (indirect),-0.9414086578914068
+all,ove,9,Gain: labor tax cuts,0.3460481374492664
+all,ove,9,Gain: public investment,0.4273732450825822
+all,ove,9,Gain: public goods and services,0.0
+all,ove,9,Gain: transfers,0.0
+all,ove,9,Net effect,-1.4091931390809032
+all,ove,9,"Net effect per person, local currency",-554.4871004142868
+all,ove,10,Cost: fuels (direct),-1.0330139698045282
+all,ove,10,Cost: other goods (indirect),-0.9132901709605225
+all,ove,10,Gain: labor tax cuts,0.2100053409876391
+all,ove,10,Gain: public investment,0.2383077362645112
+all,ove,10,Gain: public goods and services,0.0
+all,ove,10,Gain: transfers,0.0
+all,ove,10,Net effect,-1.4979910635129
+all,ove,10,"Net effect per person, local currency",-971.2618389545707
+all,urb,1,Cost: fuels (direct),-2.4223250063773336
+all,urb,1,Cost: other goods (indirect),-0.9137905517778876
+all,urb,1,Gain: labor tax cuts,0.4967428122604728
+all,urb,1,Gain: public investment,2.245258089722439
+all,urb,1,Gain: public goods and services,0.0
+all,urb,1,Gain: transfers,2.010459547169202
+all,urb,1,Net effect,1.416344890996892
+all,urb,1,"Net effect per person, local currency",147.7073452729059
+all,urb,2,Cost: fuels (direct),-1.9336941537435648
+all,urb,2,Cost: other goods (indirect),-0.9468431025302306
+all,urb,2,Gain: labor tax cuts,0.7927641800044887
+all,urb,2,Gain: public investment,1.432634738903127
+all,urb,2,Gain: public goods and services,0.0
+all,urb,2,Gain: transfers,1.4213413424937342
+all,urb,2,Net effect,0.7662030051275543
+all,urb,2,"Net effect per person, local currency",113.02483295723847
+all,urb,3,Cost: fuels (direct),-1.7505096721411766
+all,urb,3,Cost: other goods (indirect),-0.9578801745099466
+all,urb,3,Gain: labor tax cuts,0.7685125353789019
+all,urb,3,Gain: public investment,1.1086746739289726
+all,urb,3,Gain: public goods and services,0.0
+all,urb,3,Gain: transfers,1.1833737298309877
+all,urb,3,Net effect,0.3521710924877386
+all,urb,3,"Net effect per person, local currency",62.39649460581116
+all,urb,4,Cost: fuels (direct),-1.6059644909037645
+all,urb,4,Cost: other goods (indirect),-0.9635268093869164
+all,urb,4,Gain: labor tax cuts,0.6624069285778044
+all,urb,4,Gain: public investment,0.8658609499869735
+all,urb,4,Gain: public goods and services,0.0
+all,urb,4,Gain: transfers,1.0194433086424124
+all,urb,4,Net effect,-0.0217801130834902
+all,urb,4,"Net effect per person, local currency",-4.47705785984533
+all,urb,5,Cost: fuels (direct),-1.4917571075441771
+all,urb,5,Cost: other goods (indirect),-0.9607564191814076
+all,urb,5,Gain: labor tax cuts,0.5779678825717944
+all,urb,5,Gain: public investment,0.7703264950411921
+all,urb,5,Gain: public goods and services,0.0
+all,urb,5,Gain: transfers,0.0
+all,urb,5,Net effect,-1.104219149112598
+all,urb,5,"Net effect per person, local currency",-260.14112373387155
+all,urb,6,Cost: fuels (direct),-1.3709610724503118
+all,urb,6,Cost: other goods (indirect),-0.955832453052084
+all,urb,6,Gain: labor tax cuts,0.5035177421757236
+all,urb,6,Gain: public investment,0.6453822115870378
+all,urb,6,Gain: public goods and services,0.0
+all,urb,6,Gain: transfers,0.0
+all,urb,6,Net effect,-1.177893571739634
+all,urb,6,"Net effect per person, local currency",-318.52880821056294
+all,urb,7,Cost: fuels (direct),-1.3101201314558122
+all,urb,7,Cost: other goods (indirect),-0.945132252181466
+all,urb,7,Gain: labor tax cuts,0.4335502101790671
+all,urb,7,Gain: public investment,0.5377271195628172
+all,urb,7,Gain: public goods and services,0.0
+all,urb,7,Gain: transfers,0.0
+all,urb,7,Net effect,-1.2839750538953938
+all,urb,7,"Net effect per person, local currency",-403.2502339838434
+all,urb,8,Cost: fuels (direct),-1.2367928425779169
+all,urb,8,Cost: other goods (indirect),-0.9367757690924464
+all,urb,8,Gain: labor tax cuts,0.3679709290326945
+all,urb,8,Gain: public investment,0.4319514073223111
+all,urb,8,Gain: public goods and services,0.0
+all,urb,8,Gain: transfers,0.0
+all,urb,8,Net effect,-1.3736462753153575
+all,urb,8,"Net effect per person, local currency",-508.2985218725505
+all,urb,9,Cost: fuels (direct),-1.1407173455114594
+all,urb,9,Cost: other goods (indirect),-0.9244519013837325
+all,urb,9,Gain: labor tax cuts,0.2963312203251009
+all,urb,9,Gain: public investment,0.3315595579840487
+all,urb,9,Gain: public goods and services,0.0
+all,urb,9,Gain: transfers,0.0
+all,urb,9,Net effect,-1.4372784685860422
+all,urb,9,"Net effect per person, local currency",-660.4211198370399
+all,urb,10,Cost: fuels (direct),-0.9647341803787102
+all,urb,10,Cost: other goods (indirect),-0.907579179086618
+all,urb,10,Gain: labor tax cuts,0.1866815993907632
+all,urb,10,Gain: public investment,0.1964932321002669
+all,urb,10,Gain: public goods and services,0.0
+all,urb,10,Gain: transfers,0.0
+all,urb,10,Net effect,-1.4891385279742984
+all,urb,10,"Net effect per person, local currency",-1086.153060469334
+all,rur,1,Cost: fuels (direct),-2.984797989216593
+all,rur,1,Cost: other goods (indirect),-0.9427298202678116
+all,rur,1,Gain: labor tax cuts,0.8099472456224959
+all,rur,1,Gain: public investment,3.346741826389116
+all,rur,1,Gain: public goods and services,0.0
+all,rur,1,Gain: transfers,3.2780870351301483
+all,rur,1,Net effect,3.5072482976573545
+all,rur,1,"Net effect per person, local currency",224.32333053320443
+all,rur,2,Cost: fuels (direct),-2.599033986646005
+all,rur,2,Cost: other goods (indirect),-0.9825163045130634
+all,rur,2,Gain: labor tax cuts,1.2892059233029685
+all,rur,2,Gain: public investment,3.076682605186035
+all,rur,2,Gain: public goods and services,0.0
+all,rur,2,Gain: transfers,2.311408264899078
+all,rur,2,Net effect,3.095746502229014
+all,rur,2,"Net effect per person, local currency",280.8129555215956
+all,rur,3,Cost: fuels (direct),-2.1962363067305946
+all,rur,3,Cost: other goods (indirect),-0.985914431209941
+all,rur,3,Gain: labor tax cuts,1.2326893565097583
+all,rur,3,Gain: public investment,2.4783120303938233
+all,rur,3,Gain: public goods and services,0.0
+all,rur,3,Gain: transfers,1.898124148120382
+all,rur,3,Net effect,2.4269747970834277
+all,rur,3,"Net effect per person, local currency",268.0828695040323
+all,rur,4,Cost: fuels (direct),-2.140822661870016
+all,rur,4,Cost: other goods (indirect),-1.0047080652052245
+all,rur,4,Gain: labor tax cuts,1.0592450626058274
+all,rur,4,Gain: public investment,2.0826175946138603
+all,rur,4,Gain: public goods and services,0.0
+all,rur,4,Gain: transfers,1.6301766251214402
+all,rur,4,Net effect,1.6265085552658878
+all,rur,4,"Net effect per person, local currency",209.08233751252791
+all,rur,5,Cost: fuels (direct),-1.961016291915357
+all,rur,5,Cost: other goods (indirect),-1.0100434025580536
+all,rur,5,Gain: labor tax cuts,0.9302440652824556
+all,rur,5,Gain: public investment,1.6785031128583194
+all,rur,5,Gain: public goods and services,0.0
+all,rur,5,Gain: transfers,0.0
+all,rur,5,Net effect,-0.3623125163326355
+all,rur,5,"Net effect per person, local currency",-53.03271635917615
+all,rur,6,Cost: fuels (direct),-1.88414887354722
+all,rur,6,Cost: other goods (indirect),-1.0034386403255064
+all,rur,6,Gain: labor tax cuts,0.8211671670050229
+all,rur,6,Gain: public investment,1.4908750992839053
+all,rur,6,Gain: public goods and services,0.0
+all,rur,6,Gain: transfers,0.0
+all,rur,6,Net effect,-0.5755452475837974
+all,rur,6,"Net effect per person, local currency",-95.4344860154656
+all,rur,7,Cost: fuels (direct),-1.7722751007522657
+all,rur,7,Cost: other goods (indirect),-1.0197648480601609
+all,rur,7,Gain: labor tax cuts,0.7184342411464383
+all,rur,7,Gain: public investment,1.259129507983712
+all,rur,7,Gain: public goods and services,0.0
+all,rur,7,Gain: transfers,0.0
+all,rur,7,Net effect,-0.8144761996822765
+all,rur,7,"Net effect per person, local currency",-154.3649932386844
+all,rur,8,Cost: fuels (direct),-1.6688369695453336
+all,rur,8,Cost: other goods (indirect),-0.993485270234271
+all,rur,8,Gain: labor tax cuts,0.6196567312405308
+all,rur,8,Gain: public investment,1.0688260609565094
+all,rur,8,Gain: public goods and services,0.0
+all,rur,8,Gain: transfers,0.0
+all,rur,8,Net effect,-0.973839447582564
+all,rur,8,"Net effect per person, local currency",-213.99007654235916
+all,rur,9,Cost: fuels (direct),-1.6272255162124996
+all,rur,9,Cost: other goods (indirect),-0.9842490075953332
+all,rur,9,Gain: labor tax cuts,0.5099551046953927
+all,rur,9,Gain: public investment,0.905024469623012
+all,rur,9,Gain: public goods and services,0.0
+all,rur,9,Gain: transfers,0.0
+all,rur,9,Net effect,-1.1964949494894284
+all,rur,9,"Net effect per person, local currency",-319.47462530996165
+all,rur,10,Cost: fuels (direct),-1.384014754303463
+all,rur,10,Cost: other goods (indirect),-0.9690210886684034
+all,rur,10,Gain: labor tax cuts,0.3264208810088151
+all,rur,10,Gain: public investment,0.5653292312465494
+all,rur,10,Gain: public goods and services,0.0
+all,rur,10,Gain: transfers,0.0
+all,rur,10,Net effect,-1.4612857307165017
+all,rur,10,"Net effect per person, local currency",-609.5574646807448

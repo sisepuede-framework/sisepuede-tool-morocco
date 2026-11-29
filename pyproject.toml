@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sisepuede-tool"
+version = "0.1.0"
+description = "Shiny-for-Python GUI for designing and running SISEPUEDE decarbonization strategies"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = "==3.13.*"
+dependencies = [
+    "shiny>=0.10",
+    "shinywidgets>=0.3",
+    "plotly>=5.20",
+    "kaleido>=1.0",  # PNGs of scripts/build_a6_slide_charts.py
+    "pandas",
+    "openpyxl",
+    "PyYAML",
+    "sisepuede",
+    "costs_benefits_ssp",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+sisepuede-tool = "sisepuede_tool.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.rsconnect]
+app_mode = "python-shiny"
+entrypoint = "src/sisepuede_tool/app.py"

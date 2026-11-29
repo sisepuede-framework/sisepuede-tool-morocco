@@ -1,0 +1,3231 @@
+run,year,group,indicator,value
+A1,2025,key,"carbon price, USD/tCO2",0.0
+A1,2025,key,"effective carbon price, USD/tCO2",0.0
+A1,2025,key,"energy CO2 (CPAT), %",0.0
+A1,2025,key,"real GDP, %",0.0
+A1,2025,key,"new revenue, USD bn",0.0
+A1,2025,key,"new revenue, % of GDP",0.0
+A1,2025,key,"consumer subsidies saved, USD bn",0.0
+A1,2025,key,"energy imports, USD bn",0.0
+A1,2025,key,"national welfare, % of GDP",0.0
+A1,2025,key,air pollution deaths averted,0.0
+A1,2025,key,road deaths averted,0.0
+A1,2025,gdp_channel,The tax itself (higher prices),-0.0
+A1,2025,gdp_channel,Labor tax cuts,0.0
+A1,2025,gdp_channel,Corporate tax cuts,0.0
+A1,2025,gdp_channel,Public investment,0.0
+A1,2025,gdp_channel,Public goods and services,0.0
+A1,2025,gdp_channel,Transfers to households,0.0
+A1,2025,gdp_channel,Total,0.0
+A1,2025,co_benefit,air pollution deaths averted,0.0
+A1,2025,co_benefit,"ambient PM2.5, baseline, µg/m3",23.078592626340026
+A1,2025,co_benefit,"ambient PM2.5, policy, µg/m3",23.078592626340026
+A1,2025,co_benefit,"household air pollution deaths, change",0.0
+A1,2025,co_benefit,"health spending saved, USD m",0.0
+A1,2025,co_benefit,"working days lost averted, million",0.0
+A1,2025,co_benefit,road deaths averted,0.0
+A1,2025,co_benefit,"welfare: climate, % of GDP",0.0
+A1,2025,co_benefit,"welfare: air quality, % of GDP",0.0
+A1,2025,co_benefit,"welfare: road transport, % of GDP",0.0
+A1,2025,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+A1,2025,co_benefit,"welfare: total, % of GDP",0.0
+A1,2026,key,"carbon price, USD/tCO2",2.0
+A1,2026,key,"effective carbon price, USD/tCO2",1.9999999999999996
+A1,2026,key,"energy CO2 (CPAT), %",-0.40907003435972644
+A1,2026,key,"real GDP, %",0.0
+A1,2026,key,"new revenue, USD bn",0.18532764805454624
+A1,2026,key,"new revenue, % of GDP",0.0926365277992154
+A1,2026,key,"consumer subsidies saved, USD bn",0.02863494514202466
+A1,2026,key,"energy imports, USD bn",-0.0677099995676959
+A1,2026,key,"national welfare, % of GDP",0.03869445304475
+A1,2026,key,air pollution deaths averted,64.74739880489463
+A1,2026,key,road deaths averted,6.320657463293173
+A1,2026,gdp_channel,The tax itself (higher prices),-0.0
+A1,2026,gdp_channel,Labor tax cuts,0.0
+A1,2026,gdp_channel,Corporate tax cuts,0.0
+A1,2026,gdp_channel,Public investment,0.0
+A1,2026,gdp_channel,Public goods and services,0.0
+A1,2026,gdp_channel,Transfers to households,0.0
+A1,2026,gdp_channel,Total,0.0
+A1,2026,co_benefit,air pollution deaths averted,64.74739880489463
+A1,2026,co_benefit,"ambient PM2.5, baseline, µg/m3",22.75085597072802
+A1,2026,co_benefit,"ambient PM2.5, policy, µg/m3",22.706102978017693
+A1,2026,co_benefit,"household air pollution deaths, change",0.20496734572714104
+A1,2026,co_benefit,"health spending saved, USD m",1.1410808166081097
+A1,2026,co_benefit,"working days lost averted, million",0.01689599456766993
+A1,2026,co_benefit,road deaths averted,6.320657463293173
+A1,2026,co_benefit,"welfare: climate, % of GDP",0.012623027872480002
+A1,2026,co_benefit,"welfare: air quality, % of GDP",0.01316453995993
+A1,2026,co_benefit,"welfare: road transport, % of GDP",0.002804281162262399
+A1,2026,co_benefit,"welfare: energy use (efficiency), % of GDP",0.01010260405008
+A1,2026,co_benefit,"welfare: total, % of GDP",0.03869445304475
+A1,2027,key,"carbon price, USD/tCO2",4.0
+A1,2027,key,"effective carbon price, USD/tCO2",3.999999999999999
+A1,2027,key,"energy CO2 (CPAT), %",-1.2610688634512535
+A1,2027,key,"real GDP, %",0.0
+A1,2027,key,"new revenue, USD bn",0.3954503868948198
+A1,2027,key,"new revenue, % of GDP",0.1911765066139698
+A1,2027,key,"consumer subsidies saved, USD bn",0.07179601681132408
+A1,2027,key,"energy imports, USD bn",-0.1543871832289373
+A1,2027,key,"national welfare, % of GDP",0.10207217608385001
+A1,2027,key,air pollution deaths averted,158.56622983984607
+A1,2027,key,road deaths averted,13.894815352909973
+A1,2027,gdp_channel,The tax itself (higher prices),-0.0342755152857
+A1,2027,gdp_channel,Labor tax cuts,0.006947739584941153
+A1,2027,gdp_channel,Corporate tax cuts,0.0
+A1,2027,gdp_channel,Public investment,0.028717323617750003
+A1,2027,gdp_channel,Public goods and services,0.0
+A1,2027,gdp_channel,Transfers to households,0.0029643688895748927
+A1,2027,gdp_channel,Total,0.004353916806563124
+A1,2027,co_benefit,air pollution deaths averted,158.56622983984607
+A1,2027,co_benefit,"ambient PM2.5, baseline, µg/m3",23.343433822223584
+A1,2027,co_benefit,"ambient PM2.5, policy, µg/m3",23.23469962387233
+A1,2027,co_benefit,"household air pollution deaths, change",0.5054088441390832
+A1,2027,co_benefit,"health spending saved, USD m",2.846049833517327
+A1,2027,co_benefit,"working days lost averted, million",0.04120587376809679
+A1,2027,co_benefit,road deaths averted,13.894815352909973
+A1,2027,co_benefit,"welfare: climate, % of GDP",0.03895887723903
+A1,2027,co_benefit,"welfare: air quality, % of GDP",0.03309391074326
+A1,2027,co_benefit,"welfare: road transport, % of GDP",0.006344991394198556
+A1,2027,co_benefit,"welfare: energy use (efficiency), % of GDP",0.02367439670736
+A1,2027,co_benefit,"welfare: total, % of GDP",0.10207217608385001
+A1,2028,key,"carbon price, USD/tCO2",6.0
+A1,2028,key,"effective carbon price, USD/tCO2",6.000000000000002
+A1,2028,key,"energy CO2 (CPAT), %",-2.107329862523988
+A1,2028,key,"real GDP, %",0.0043539168065764855
+A1,2028,key,"new revenue, USD bn",0.6116927923771687
+A1,2028,key,"new revenue, % of GDP",0.28605105444629825
+A1,2028,key,"consumer subsidies saved, USD bn",0.1137103360582123
+A1,2028,key,"energy imports, USD bn",-0.2438960368474217
+A1,2028,key,"national welfare, % of GDP",0.16646421784231
+A1,2028,key,air pollution deaths averted,255.11603412229337
+A1,2028,key,road deaths averted,21.429894277328003
+A1,2028,gdp_channel,The tax itself (higher prices),-0.08668259678497
+A1,2028,gdp_channel,Labor tax cuts,0.01456636871698
+A1,2028,gdp_channel,Corporate tax cuts,0.0
+A1,2028,gdp_channel,Public investment,0.0620603879195
+A1,2028,gdp_channel,Public goods and services,0.0
+A1,2028,gdp_channel,Transfers to households,0.008252987597494552
+A1,2028,gdp_channel,Total,-0.0018028525509994446
+A1,2028,co_benefit,air pollution deaths averted,255.11603412229337
+A1,2028,co_benefit,"ambient PM2.5, baseline, µg/m3",23.62178089534901
+A1,2028,co_benefit,"ambient PM2.5, policy, µg/m3",23.44802858131341
+A1,2028,co_benefit,"household air pollution deaths, change",0.8215603099656619
+A1,2028,co_benefit,"health spending saved, USD m",4.6429036751895865
+A1,2028,co_benefit,"working days lost averted, million",0.06617905783204735
+A1,2028,co_benefit,road deaths averted,21.429894277328003
+A1,2028,co_benefit,"welfare: climate, % of GDP",0.06718976230677
+A1,2028,co_benefit,"welfare: air quality, % of GDP",0.05378928483653
+A1,2028,co_benefit,"welfare: road transport, % of GDP",0.01002928180718
+A1,2028,co_benefit,"welfare: energy use (efficiency), % of GDP",0.03545588889182
+A1,2028,co_benefit,"welfare: total, % of GDP",0.16646421784231
+A1,2029,key,"carbon price, USD/tCO2",8.0
+A1,2029,key,"effective carbon price, USD/tCO2",8.0
+A1,2029,key,"energy CO2 (CPAT), %",-1.991502462630912
+A1,2029,key,"real GDP, %",-0.0018028525510027649
+A1,2029,key,"new revenue, USD bn",0.8569512704063752
+A1,2029,key,"new revenue, % of GDP",0.3875323646919146
+A1,2029,key,"consumer subsidies saved, USD bn",0.16463477448277808
+A1,2029,key,"energy imports, USD bn",-0.2821345742411201
+A1,2029,key,"national welfare, % of GDP",0.2089299811312
+A1,2029,key,air pollution deaths averted,348.1372346163437
+A1,2029,key,road deaths averted,29.234605154931614
+A1,2029,gdp_channel,The tax itself (higher prices),-0.13571945136327
+A1,2029,gdp_channel,Labor tax cuts,0.021872703488959998
+A1,2029,gdp_channel,Corporate tax cuts,0.0
+A1,2029,gdp_channel,Public investment,0.09451386707898
+A1,2029,gdp_channel,Public goods and services,0.0
+A1,2029,gdp_channel,Transfers to households,0.01465009501251
+A1,2029,gdp_channel,Total,-0.0046827857828030655
+A1,2029,co_benefit,air pollution deaths averted,348.1372346163437
+A1,2029,co_benefit,"ambient PM2.5, baseline, µg/m3",23.837478583196308
+A1,2029,co_benefit,"ambient PM2.5, policy, µg/m3",23.60148220299005
+A1,2029,co_benefit,"household air pollution deaths, change",1.1331710366781635
+A1,2029,co_benefit,"health spending saved, USD m",6.458851374004553
+A1,2029,co_benefit,"working days lost averted, million",0.09035411289931647
+A1,2029,co_benefit,road deaths averted,29.234605154931614
+A1,2029,co_benefit,"welfare: climate, % of GDP",0.06900718303574001
+A1,2029,co_benefit,"welfare: air quality, % of GDP",0.07445939626947999
+A1,2029,co_benefit,"welfare: road transport, % of GDP",0.014025944404880001
+A1,2029,co_benefit,"welfare: energy use (efficiency), % of GDP",0.051437457421079996
+A1,2029,co_benefit,"welfare: total, % of GDP",0.2089299811312
+A1,2030,key,"carbon price, USD/tCO2",10.0
+A1,2030,key,"effective carbon price, USD/tCO2",9.999999999999996
+A1,2030,key,"energy CO2 (CPAT), %",-1.946237892136693
+A1,2030,key,"real GDP, %",-0.004682785782805787
+A1,2030,key,"new revenue, USD bn",1.088286739342998
+A1,2030,key,"new revenue, % of GDP",0.4760943568003319
+A1,2030,key,"consumer subsidies saved, USD bn",0.216991911780583
+A1,2030,key,"energy imports, USD bn",-0.3209950229005132
+A1,2030,key,"national welfare, % of GDP",0.2516107899957
+A1,2030,key,air pollution deaths averted,446.6975198429752
+A1,2030,key,road deaths averted,37.61372186095832
+A1,2030,gdp_channel,The tax itself (higher prices),-0.18785727556039
+A1,2030,gdp_channel,Labor tax cuts,0.02877466911043
+A1,2030,gdp_channel,Corporate tax cuts,0.0
+A1,2030,gdp_channel,Public investment,0.12619756360822998
+A1,2030,gdp_channel,Public goods and services,0.0
+A1,2030,gdp_channel,Transfers to households,0.021069240087840002
+A1,2030,gdp_channel,Total,-0.01181580275387
+A1,2030,co_benefit,air pollution deaths averted,446.6975198429752
+A1,2030,co_benefit,"ambient PM2.5, baseline, µg/m3",24.03025965747988
+A1,2030,co_benefit,"ambient PM2.5, policy, µg/m3",23.729220007667756
+A1,2030,co_benefit,"household air pollution deaths, change",1.2151521050898282
+A1,2030,co_benefit,"health spending saved, USD m",8.446872082795835
+A1,2030,co_benefit,"working days lost averted, million",0.11585064625744708
+A1,2030,co_benefit,road deaths averted,37.61372186095832
+A1,2030,co_benefit,"welfare: climate, % of GDP",0.07102773696819001
+A1,2030,co_benefit,"welfare: air quality, % of GDP",0.09702539622242
+A1,2030,co_benefit,"welfare: road transport, % of GDP",0.0184480522584
+A1,2030,co_benefit,"welfare: energy use (efficiency), % of GDP",0.06510960454666999
+A1,2030,co_benefit,"welfare: total, % of GDP",0.2516107899957
+A1,2031,key,"carbon price, USD/tCO2",12.0
+A1,2031,key,"effective carbon price, USD/tCO2",11.999999999999998
+A1,2031,key,"energy CO2 (CPAT), %",-2.3540897969285934
+A1,2031,key,"real GDP, %",-0.011815802753867288
+A1,2031,key,"new revenue, USD bn",1.3157346601635886
+A1,2031,key,"new revenue, % of GDP",0.5570216767308286
+A1,2031,key,"consumer subsidies saved, USD bn",0.2680629036936953
+A1,2031,key,"energy imports, USD bn",-0.3860850337885517
+A1,2031,key,"national welfare, % of GDP",0.30798552713955996
+A1,2031,key,air pollution deaths averted,556.870275502915
+A1,2031,key,road deaths averted,46.829539254077645
+A1,2031,gdp_channel,The tax itself (higher prices),-0.23150735083184
+A1,2031,gdp_channel,Labor tax cuts,0.03456460848309
+A1,2031,gdp_channel,Corporate tax cuts,0.0
+A1,2031,gdp_channel,Public investment,0.15564047801831998
+A1,2031,gdp_channel,Public goods and services,0.0
+A1,2031,gdp_channel,Transfers to households,0.02716740687489
+A1,2031,gdp_channel,Total,-0.01413485745553
+A1,2031,co_benefit,air pollution deaths averted,556.870275502915
+A1,2031,co_benefit,"ambient PM2.5, baseline, µg/m3",24.23302859859734
+A1,2031,co_benefit,"ambient PM2.5, policy, µg/m3",23.859986101958345
+A1,2031,co_benefit,"household air pollution deaths, change",1.4629047106689086
+A1,2031,co_benefit,"health spending saved, USD m",10.723623569006008
+A1,2031,co_benefit,"working days lost averted, million",0.14427176347365045
+A1,2031,co_benefit,road deaths averted,46.829539254077645
+A1,2031,co_benefit,"welfare: climate, % of GDP",0.08728573075338
+A1,2031,co_benefit,"welfare: air quality, % of GDP",0.1218606244509
+A1,2031,co_benefit,"welfare: road transport, % of GDP",0.02336794182964
+A1,2031,co_benefit,"welfare: energy use (efficiency), % of GDP",0.07547123010562999
+A1,2031,co_benefit,"welfare: total, % of GDP",0.30798552713955996
+A1,2032,key,"carbon price, USD/tCO2",14.0
+A1,2032,key,"effective carbon price, USD/tCO2",14.0
+A1,2032,key,"energy CO2 (CPAT), %",-2.744028446368263
+A1,2032,key,"real GDP, %",-0.014134857455527783
+A1,2032,key,"new revenue, USD bn",1.5417492916870317
+A1,2032,key,"new revenue, % of GDP",0.6318702652408551
+A1,2032,key,"consumer subsidies saved, USD bn",0.3177872322189505
+A1,2032,key,"energy imports, USD bn",-0.4544846081318365
+A1,2032,key,"national welfare, % of GDP",0.35862333227802
+A1,2032,key,air pollution deaths averted,656.5520090744594
+A1,2032,key,road deaths averted,56.50520506221983
+A1,2032,gdp_channel,The tax itself (higher prices),-0.26511297244575
+A1,2032,gdp_channel,Labor tax cuts,0.03993547617174
+A1,2032,gdp_channel,Corporate tax cuts,0.0
+A1,2032,gdp_channel,Public investment,0.18522924920854
+A1,2032,gdp_channel,Public goods and services,0.0
+A1,2032,gdp_channel,Transfers to households,0.032791361438329995
+A1,2032,gdp_channel,Total,-0.007156885627130006
+A1,2032,co_benefit,air pollution deaths averted,656.5520090744594
+A1,2032,co_benefit,"ambient PM2.5, baseline, µg/m3",24.35230115885712
+A1,2032,co_benefit,"ambient PM2.5, policy, µg/m3",23.915015733656936
+A1,2032,co_benefit,"household air pollution deaths, change",1.7300157892684638
+A1,2032,co_benefit,"health spending saved, USD m",12.865322953814484
+A1,2032,co_benefit,"working days lost averted, million",0.1699903470813092
+A1,2032,co_benefit,road deaths averted,56.50520506221983
+A1,2032,co_benefit,"welfare: climate, % of GDP",0.10309428046604
+A1,2032,co_benefit,"welfare: air quality, % of GDP",0.14215952634108
+A1,2032,co_benefit,"welfare: road transport, % of GDP",0.0285584949256
+A1,2032,co_benefit,"welfare: energy use (efficiency), % of GDP",0.08481103054528999
+A1,2032,co_benefit,"welfare: total, % of GDP",0.35862333227802
+A1,2033,key,"carbon price, USD/tCO2",16.0
+A1,2033,key,"effective carbon price, USD/tCO2",16.000000000000007
+A1,2033,key,"energy CO2 (CPAT), %",-3.13020318029682
+A1,2033,key,"real GDP, %",-0.007156885627135345
+A1,2033,key,"new revenue, USD bn",1.7717846776068786
+A1,2033,key,"new revenue, % of GDP",0.7032210056862546
+A1,2033,key,"consumer subsidies saved, USD bn",0.37032855017038946
+A1,2033,key,"energy imports, USD bn",-0.5237788983785633
+A1,2033,key,"national welfare, % of GDP",0.40985107271714
+A1,2033,key,air pollution deaths averted,757.0798160894576
+A1,2033,key,road deaths averted,67.38407015997291
+A1,2033,gdp_channel,The tax itself (higher prices),-0.29377979945803
+A1,2033,gdp_channel,Labor tax cuts,0.04466688781528
+A1,2033,gdp_channel,Corporate tax cuts,0.0
+A1,2033,gdp_channel,Public investment,0.21670697281428003
+A1,2033,gdp_channel,Public goods and services,0.0
+A1,2033,gdp_channel,Transfers to households,0.038036888576399995
+A1,2033,gdp_channel,Total,0.005630949747935116
+A1,2033,co_benefit,air pollution deaths averted,757.0798160894576
+A1,2033,co_benefit,"ambient PM2.5, baseline, µg/m3",24.46999097057668
+A1,2033,co_benefit,"ambient PM2.5, policy, µg/m3",23.96857494442595
+A1,2033,co_benefit,"household air pollution deaths, change",1.9956930444232057
+A1,2033,co_benefit,"health spending saved, USD m",15.095230011000808
+A1,2033,co_benefit,"working days lost averted, million",0.1958963852166403
+A1,2033,co_benefit,road deaths averted,67.38407015997291
+A1,2033,co_benefit,"welfare: climate, % of GDP",0.11924917505781
+A1,2033,co_benefit,"welfare: air quality, % of GDP",0.16223471797926
+A1,2033,co_benefit,"welfare: road transport, % of GDP",0.03446343137788
+A1,2033,co_benefit,"welfare: energy use (efficiency), % of GDP",0.09390374830218
+A1,2033,co_benefit,"welfare: total, % of GDP",0.40985107271714
+A1,2034,key,"carbon price, USD/tCO2",18.0
+A1,2034,key,"effective carbon price, USD/tCO2",17.999999999999993
+A1,2034,key,"energy CO2 (CPAT), %",-3.5125937366314086
+A1,2034,key,"real GDP, %",0.005630949747925662
+A1,2034,key,"new revenue, USD bn",2.004271584785712
+A1,2034,key,"new revenue, % of GDP",0.7706560697451228
+A1,2034,key,"consumer subsidies saved, USD bn",0.42388316640589435
+A1,2034,key,"energy imports, USD bn",-0.5939869222848029
+A1,2034,key,"national welfare, % of GDP",0.46036387741893
+A1,2034,key,air pollution deaths averted,856.0773695711614
+A1,2034,key,road deaths averted,79.62363365037709
+A1,2034,gdp_channel,The tax itself (higher prices),-0.31605692099722
+A1,2034,gdp_channel,Labor tax cuts,0.04965158843854
+A1,2034,gdp_channel,Corporate tax cuts,0.0
+A1,2034,gdp_channel,Public investment,0.25085471459185
+A1,2034,gdp_channel,Public goods and services,0.0
+A1,2034,gdp_channel,Transfers to households,0.04294513344782
+A1,2034,gdp_channel,Total,0.02739451548099
+A1,2034,co_benefit,air pollution deaths averted,856.0773695711614
+A1,2034,co_benefit,"ambient PM2.5, baseline, µg/m3",24.58578298895494
+A1,2034,co_benefit,"ambient PM2.5, policy, µg/m3",24.020229233492643
+A1,2034,co_benefit,"household air pollution deaths, change",2.25724483585509
+A1,2034,co_benefit,"health spending saved, USD m",17.34679788244125
+A1,2034,co_benefit,"working days lost averted, million",0.22202709620155395
+A1,2034,co_benefit,road deaths averted,79.62363365037709
+A1,2034,co_benefit,"welfare: climate, % of GDP",0.13578753987363
+A1,2034,co_benefit,"welfare: air quality, % of GDP",0.18129551399634
+A1,2034,co_benefit,"welfare: road transport, % of GDP",0.04117797111368
+A1,2034,co_benefit,"welfare: energy use (efficiency), % of GDP",0.10210285243527
+A1,2034,co_benefit,"welfare: total, % of GDP",0.46036387741893
+A1,2035,key,"carbon price, USD/tCO2",20.0
+A1,2035,key,"effective carbon price, USD/tCO2",20.0
+A1,2035,key,"energy CO2 (CPAT), %",-3.8899438951622844
+A1,2035,key,"real GDP, %",0.02739451548099403
+A1,2035,key,"new revenue, USD bn",2.2387631061056363
+A1,2035,key,"new revenue, % of GDP",0.8342414809654425
+A1,2035,key,"consumer subsidies saved, USD bn",0.4777614335245062
+A1,2035,key,"energy imports, USD bn",-0.6648923215345934
+A1,2035,key,"national welfare, % of GDP",0.50963011676479
+A1,2035,key,air pollution deaths averted,951.8051993791772
+A1,2035,key,road deaths averted,93.43225351284764
+A1,2035,gdp_channel,The tax itself (higher prices),-0.33262545121293
+A1,2035,gdp_channel,Labor tax cuts,0.054342524626930004
+A1,2035,gdp_channel,Corporate tax cuts,0.0
+A1,2035,gdp_channel,Public investment,0.29140823076603
+A1,2035,gdp_channel,Public goods and services,0.0
+A1,2035,gdp_channel,Transfers to households,0.047913340616689996
+A1,2035,gdp_channel,Total,0.06103864479673
+A1,2035,co_benefit,air pollution deaths averted,951.8051993791772
+A1,2035,co_benefit,"ambient PM2.5, baseline, µg/m3",24.69939396636171
+A1,2035,co_benefit,"ambient PM2.5, policy, µg/m3",24.069954108930467
+A1,2035,co_benefit,"household air pollution deaths, change",2.5117792966535717
+A1,2035,co_benefit,"health spending saved, USD m",19.56876458706006
+A1,2035,co_benefit,"working days lost averted, million",0.24827200493320079
+A1,2035,co_benefit,road deaths averted,93.43225351284764
+A1,2035,co_benefit,"welfare: climate, % of GDP",0.15268701899333
+A1,2035,co_benefit,"welfare: air quality, % of GDP",0.1988534817573
+A1,2035,co_benefit,"welfare: road transport, % of GDP",0.04882230390199
+A1,2035,co_benefit,"welfare: energy use (efficiency), % of GDP",0.10926731211216
+A1,2035,co_benefit,"welfare: total, % of GDP",0.50963011676479
+A1,2036,key,"carbon price, USD/tCO2",22.0
+A1,2036,key,"effective carbon price, USD/tCO2",22.000000000000004
+A1,2036,key,"energy CO2 (CPAT), %",-4.261013194009178
+A1,2036,key,"real GDP, %",0.06103864479674037
+A1,2036,key,"new revenue, USD bn",2.4754969172799193
+A1,2036,key,"new revenue, % of GDP",0.8942977854621675
+A1,2036,key,"consumer subsidies saved, USD bn",0.531971315239708
+A1,2036,key,"energy imports, USD bn",-0.7362529503928926
+A1,2036,key,"national welfare, % of GDP",0.55908231569926
+A1,2036,key,air pollution deaths averted,1047.664100103733
+A1,2036,key,road deaths averted,109.03003547750176
+A1,2036,gdp_channel,The tax itself (higher prices),-0.34471317522510997
+A1,2036,gdp_channel,Labor tax cuts,0.058609653105099996
+A1,2036,gdp_channel,Corporate tax cuts,0.0
+A1,2036,gdp_channel,Public investment,0.33541554640835997
+A1,2036,gdp_channel,Public goods and services,0.0
+A1,2036,gdp_channel,Transfers to households,0.05208346228012
+A1,2036,gdp_channel,Total,0.10139548656847999
+A1,2036,co_benefit,air pollution deaths averted,1047.664100103733
+A1,2036,co_benefit,"ambient PM2.5, baseline, µg/m3",24.810563522696963
+A1,2036,co_benefit,"ambient PM2.5, policy, µg/m3",24.117734823994144
+A1,2036,co_benefit,"household air pollution deaths, change",2.7549780701950795
+A1,2036,co_benefit,"health spending saved, USD m",21.85892234365565
+A1,2036,co_benefit,"working days lost averted, million",0.274524507269131
+A1,2036,co_benefit,road deaths averted,109.03003547750176
+A1,2036,co_benefit,"welfare: climate, % of GDP",0.16992124899171
+A1,2036,co_benefit,"welfare: air quality, % of GDP",0.21610831976445
+A1,2036,co_benefit,"welfare: road transport, % of GDP",0.05752377673669
+A1,2036,co_benefit,"welfare: energy use (efficiency), % of GDP",0.11552897020639999
+A1,2036,co_benefit,"welfare: total, % of GDP",0.55908231569926
+A1,2037,key,"carbon price, USD/tCO2",24.0
+A1,2037,key,"effective carbon price, USD/tCO2",23.999999999999996
+A1,2037,key,"energy CO2 (CPAT), %",-4.626271602001985
+A1,2037,key,"real GDP, %",0.10139548656848962
+A1,2037,key,"new revenue, USD bn",2.7147773919462908
+A1,2037,key,"new revenue, % of GDP",0.9511449208723776
+A1,2037,key,"consumer subsidies saved, USD bn",0.5867375163925189
+A1,2037,key,"energy imports, USD bn",-0.8081058034863549
+A1,2037,key,"national welfare, % of GDP",0.60917715490614
+A1,2037,key,air pollution deaths averted,1143.957960794375
+A1,2037,key,road deaths averted,126.6910364903215
+A1,2037,gdp_channel,The tax itself (higher prices),-0.35405224086543
+A1,2037,gdp_channel,Labor tax cuts,0.06252525735555
+A1,2037,gdp_channel,Corporate tax cuts,0.0
+A1,2037,gdp_channel,Public investment,0.38217238912652
+A1,2037,gdp_channel,Public goods and services,0.0
+A1,2037,gdp_channel,Transfers to households,0.056061187080870004
+A1,2037,gdp_channel,Total,0.14670659269752
+A1,2037,co_benefit,air pollution deaths averted,1143.957960794375
+A1,2037,co_benefit,"ambient PM2.5, baseline, µg/m3",24.919031330672457
+A1,2037,co_benefit,"ambient PM2.5, policy, µg/m3",24.16309913846269
+A1,2037,co_benefit,"household air pollution deaths, change",2.9862329779668926
+A1,2037,co_benefit,"health spending saved, USD m",24.22661814816979
+A1,2037,co_benefit,"working days lost averted, million",0.3008599582088478
+A1,2037,co_benefit,road deaths averted,126.6910364903215
+A1,2037,co_benefit,"welfare: climate, % of GDP",0.18753661125361
+A1,2037,co_benefit,"welfare: air quality, % of GDP",0.23313857844275
+A1,2037,co_benefit,"welfare: road transport, % of GDP",0.06744188252221
+A1,2037,co_benefit,"welfare: energy use (efficiency), % of GDP",0.12106008268755
+A1,2037,co_benefit,"welfare: total, % of GDP",0.60917715490614
+A1,2038,key,"carbon price, USD/tCO2",26.0
+A1,2038,key,"effective carbon price, USD/tCO2",26.0
+A1,2038,key,"energy CO2 (CPAT), %",-4.985845637621256
+A1,2038,key,"real GDP, %",0.14670659269753195
+A1,2038,key,"new revenue, USD bn",2.956409807485542
+A1,2038,key,"new revenue, % of GDP",1.0049083187525942
+A1,2038,key,"consumer subsidies saved, USD bn",0.6418349422107922
+A1,2038,key,"energy imports, USD bn",-0.8804163919952864
+A1,2038,key,"national welfare, % of GDP",0.66012535956258
+A1,2038,key,air pollution deaths averted,1240.712933212145
+A1,2038,key,road deaths averted,146.68933547389042
+A1,2038,gdp_channel,The tax itself (higher prices),-0.36286553826152
+A1,2038,gdp_channel,Labor tax cuts,0.06627793093819001
+A1,2038,gdp_channel,Corporate tax cuts,0.0
+A1,2038,gdp_channel,Public investment,0.42894616569501
+A1,2038,gdp_channel,Public goods and services,0.0
+A1,2038,gdp_channel,Transfers to households,0.05998416175455
+A1,2038,gdp_channel,Total,0.19234272012623
+A1,2038,co_benefit,air pollution deaths averted,1240.712933212145
+A1,2038,co_benefit,"ambient PM2.5, baseline, µg/m3",25.02454750297508
+A1,2038,co_benefit,"ambient PM2.5, policy, µg/m3",24.20577213911433
+A1,2038,co_benefit,"household air pollution deaths, change",3.2036047763951956
+A1,2038,co_benefit,"health spending saved, USD m",26.667379347902056
+A1,2038,co_benefit,"working days lost averted, million",0.3272809675989076
+A1,2038,co_benefit,road deaths averted,146.68933547389042
+A1,2038,co_benefit,"welfare: climate, % of GDP",0.20555709630903
+A1,2038,co_benefit,"welfare: air quality, % of GDP",0.24996269584615
+A1,2038,co_benefit,"welfare: road transport, % of GDP",0.07874083604868999
+A1,2038,co_benefit,"welfare: energy use (efficiency), % of GDP",0.12586473135869
+A1,2038,co_benefit,"welfare: total, % of GDP",0.66012535956258
+A1,2039,key,"carbon price, USD/tCO2",28.0
+A1,2039,key,"effective carbon price, USD/tCO2",28.0
+A1,2039,key,"energy CO2 (CPAT), %",-5.340475280643819
+A1,2039,key,"real GDP, %",0.19234272012624842
+A1,2039,key,"new revenue, USD bn",3.200885221159262
+A1,2039,key,"new revenue, % of GDP",1.055936826881916
+A1,2039,key,"consumer subsidies saved, USD bn",0.6977530455868846
+A1,2039,key,"energy imports, USD bn",-0.9533032882123548
+A1,2039,key,"national welfare, % of GDP",0.71252861924388
+A1,2039,key,air pollution deaths averted,1338.2120074766678
+A1,2039,key,road deaths averted,169.5022414719042
+A1,2039,gdp_channel,The tax itself (higher prices),-0.37154395307563
+A1,2039,gdp_channel,Labor tax cuts,0.06993586550457001
+A1,2039,gdp_channel,Corporate tax cuts,0.0
+A1,2039,gdp_channel,Public investment,0.47460828224800006
+A1,2039,gdp_channel,Public goods and services,0.0
+A1,2039,gdp_channel,Transfers to households,0.06372361015099
+A1,2039,gdp_channel,Total,0.23672380482795
+A1,2039,co_benefit,air pollution deaths averted,1338.2120074766678
+A1,2039,co_benefit,"ambient PM2.5, baseline, µg/m3",25.126986914275765
+A1,2039,co_benefit,"ambient PM2.5, policy, µg/m3",24.24543781322984
+A1,2039,co_benefit,"household air pollution deaths, change",3.4060290475897546
+A1,2039,co_benefit,"health spending saved, USD m",29.210616294850638
+A1,2039,co_benefit,"working days lost averted, million",0.35385802930992283
+A1,2039,co_benefit,road deaths averted,169.5022414719042
+A1,2039,co_benefit,"welfare: climate, % of GDP",0.22404275093169
+A1,2039,co_benefit,"welfare: air quality, % of GDP",0.26664917734366
+A1,2039,co_benefit,"welfare: road transport, % of GDP",0.09169150092245999
+A1,2039,co_benefit,"welfare: energy use (efficiency), % of GDP",0.13014519004606
+A1,2039,co_benefit,"welfare: total, % of GDP",0.71252861924388
+A1,2040,key,"carbon price, USD/tCO2",30.0
+A1,2040,key,"effective carbon price, USD/tCO2",29.99999999999999
+A1,2040,key,"energy CO2 (CPAT), %",-5.690665730358713
+A1,2040,key,"real GDP, %",0.23672380482795408
+A1,2040,key,"new revenue, USD bn",3.4481479721881003
+A1,2040,key,"new revenue, % of GDP",1.1043748434202332
+A1,2040,key,"consumer subsidies saved, USD bn",0.7545660854103744
+A1,2040,key,"energy imports, USD bn",-1.0267982156995112
+A1,2040,key,"national welfare, % of GDP",0.76683976272366
+A1,2040,key,air pollution deaths averted,1436.488730950972
+A1,2040,key,road deaths averted,195.73594749829772
+A1,2040,gdp_channel,The tax itself (higher prices),-0.38040237073562
+A1,2040,gdp_channel,Labor tax cuts,0.07352345796861
+A1,2040,gdp_channel,Corporate tax cuts,0.0
+A1,2040,gdp_channel,Public investment,0.51933041923386
+A1,2040,gdp_channel,Public goods and services,0.0
+A1,2040,gdp_channel,Transfers to households,0.06745173075109
+A1,2040,gdp_channel,Total,0.27990323721794
+A1,2040,co_benefit,air pollution deaths averted,1436.488730950972
+A1,2040,co_benefit,"ambient PM2.5, baseline, µg/m3",25.22613170976059
+A1,2040,co_benefit,"ambient PM2.5, policy, µg/m3",24.281856747592595
+A1,2040,co_benefit,"household air pollution deaths, change",3.5920284329795322
+A1,2040,co_benefit,"health spending saved, USD m",31.822505637438553
+A1,2040,co_benefit,"working days lost averted, million",0.3805956430442892
+A1,2040,co_benefit,road deaths averted,195.73594749829772
+A1,2040,co_benefit,"welfare: climate, % of GDP",0.2430303196883
+A1,2040,co_benefit,"welfare: air quality, % of GDP",0.28321437129015
+A1,2040,co_benefit,"welfare: road transport, % of GDP",0.10663778108772001
+A1,2040,co_benefit,"welfare: energy use (efficiency), % of GDP",0.13395729065748
+A1,2040,co_benefit,"welfare: total, % of GDP",0.76683976272366
+A1,2041,key,"carbon price, USD/tCO2",32.0
+A1,2041,key,"effective carbon price, USD/tCO2",32.0
+A1,2041,key,"energy CO2 (CPAT), %",-6.03723196082221
+A1,2041,key,"real GDP, %",0.27990323721795995
+A1,2041,key,"new revenue, USD bn",3.6984920451566494
+A1,2041,key,"new revenue, % of GDP",1.1500535816563409
+A1,2041,key,"consumer subsidies saved, USD bn",0.8124590865024147
+A1,2041,key,"energy imports, USD bn",-1.1010772578473238
+A1,2041,key,"national welfare, % of GDP",0.82246742317211
+A1,2041,key,air pollution deaths averted,1529.1656008020705
+A1,2041,key,road deaths averted,225.6671425263767
+A1,2041,gdp_channel,The tax itself (higher prices),-0.38951789385646
+A1,2041,gdp_channel,Labor tax cuts,0.07708934867269
+A1,2041,gdp_channel,Corporate tax cuts,0.0
+A1,2041,gdp_channel,Public investment,0.56272915766663
+A1,2041,gdp_channel,Public goods and services,0.0
+A1,2041,gdp_channel,Transfers to households,0.07113273410016
+A1,2041,gdp_channel,Total,0.32143334658302997
+A1,2041,co_benefit,air pollution deaths averted,1529.1656008020705
+A1,2041,co_benefit,"ambient PM2.5, baseline, µg/m3",25.3240480455478
+A1,2041,co_benefit,"ambient PM2.5, policy, µg/m3",24.31692138631205
+A1,2041,co_benefit,"household air pollution deaths, change",3.802814507696212
+A1,2041,co_benefit,"health spending saved, USD m",33.840135859143174
+A1,2041,co_benefit,"working days lost averted, million",0.4058043007227499
+A1,2041,co_benefit,road deaths averted,225.6671425263767
+A1,2041,co_benefit,"welfare: climate, % of GDP",0.26249707428706
+A1,2041,co_benefit,"welfare: air quality, % of GDP",0.29856567940468
+A1,2041,co_benefit,"welfare: road transport, % of GDP",0.12407424893794
+A1,2041,co_benefit,"welfare: energy use (efficiency), % of GDP",0.13733042054241
+A1,2041,co_benefit,"welfare: total, % of GDP",0.82246742317211
+A1,2025,revenue,New revenue,0.0
+A1,2025,revenue,of which consumer subsidies saved,0.0
+A1,2025,revenue,Labor tax cuts,0.0
+A1,2025,revenue,Corporate tax cuts,0.0
+A1,2025,revenue,Public investment,0.0
+A1,2025,revenue,Public goods and services,0.0
+A1,2025,revenue,Transfers to households,0.0
+A1,2025,revenue,Deficit reduction,0.0
+A1,2026,revenue,New revenue,0.18532764805454624
+A1,2026,revenue,of which consumer subsidies saved,0.02863494514202466
+A1,2026,revenue,Labor tax cuts,0.05559829441636387
+A1,2026,revenue,Corporate tax cuts,0.0
+A1,2026,revenue,Public investment,0.0926638240272731
+A1,2026,revenue,Public goods and services,0.0
+A1,2026,revenue,Transfers to households,0.03706552961090925
+A1,2026,revenue,Deficit reduction,0.0
+A1,2027,revenue,New revenue,0.3954503868948198
+A1,2027,revenue,of which consumer subsidies saved,0.07179601681132408
+A1,2027,revenue,Labor tax cuts,0.11863511606844596
+A1,2027,revenue,Corporate tax cuts,0.0
+A1,2027,revenue,Public investment,0.1977251934474099
+A1,2027,revenue,Public goods and services,0.0
+A1,2027,revenue,Transfers to households,0.07909007737896397
+A1,2027,revenue,Deficit reduction,0.0
+A1,2028,revenue,New revenue,0.6116927923771687
+A1,2028,revenue,of which consumer subsidies saved,0.1137103360582123
+A1,2028,revenue,Labor tax cuts,0.1835078377131506
+A1,2028,revenue,Corporate tax cuts,0.0
+A1,2028,revenue,Public investment,0.30584639618858434
+A1,2028,revenue,Public goods and services,0.0
+A1,2028,revenue,Transfers to households,0.12233855847543375
+A1,2028,revenue,Deficit reduction,0.0
+A1,2029,revenue,New revenue,0.8569512704063752
+A1,2029,revenue,of which consumer subsidies saved,0.16463477448277808
+A1,2029,revenue,Labor tax cuts,0.25708538112191254
+A1,2029,revenue,Corporate tax cuts,0.0
+A1,2029,revenue,Public investment,0.4284756352031876
+A1,2029,revenue,Public goods and services,0.0
+A1,2029,revenue,Transfers to households,0.17139025408127506
+A1,2029,revenue,Deficit reduction,0.0
+A1,2030,revenue,New revenue,1.088286739342998
+A1,2030,revenue,of which consumer subsidies saved,0.216991911780583
+A1,2030,revenue,Labor tax cuts,0.32648602180289943
+A1,2030,revenue,Corporate tax cuts,0.0
+A1,2030,revenue,Public investment,0.544143369671499
+A1,2030,revenue,Public goods and services,0.0
+A1,2030,revenue,Transfers to households,0.21765734786859958
+A1,2030,revenue,Deficit reduction,0.0
+A1,2031,revenue,New revenue,1.3157346601635886
+A1,2031,revenue,of which consumer subsidies saved,0.2680629036936953
+A1,2031,revenue,Labor tax cuts,0.3947203980490766
+A1,2031,revenue,Corporate tax cuts,0.0
+A1,2031,revenue,Public investment,0.6578673300817942
+A1,2031,revenue,Public goods and services,0.0
+A1,2031,revenue,Transfers to households,0.2631469320327177
+A1,2031,revenue,Deficit reduction,0.0
+A1,2032,revenue,New revenue,1.5417492916870317
+A1,2032,revenue,of which consumer subsidies saved,0.3177872322189505
+A1,2032,revenue,Labor tax cuts,0.4625247875061095
+A1,2032,revenue,Corporate tax cuts,0.0
+A1,2032,revenue,Public investment,0.7708746458435158
+A1,2032,revenue,Public goods and services,0.0
+A1,2032,revenue,Transfers to households,0.3083498583374063
+A1,2032,revenue,Deficit reduction,0.0
+A1,2033,revenue,New revenue,1.7717846776068786
+A1,2033,revenue,of which consumer subsidies saved,0.37032855017038946
+A1,2033,revenue,Labor tax cuts,0.5315354032820636
+A1,2033,revenue,Corporate tax cuts,0.0
+A1,2033,revenue,Public investment,0.8858923388034392
+A1,2033,revenue,Public goods and services,0.0
+A1,2033,revenue,Transfers to households,0.3543569355213757
+A1,2033,revenue,Deficit reduction,0.0
+A1,2034,revenue,New revenue,2.004271584785712
+A1,2034,revenue,of which consumer subsidies saved,0.42388316640589435
+A1,2034,revenue,Labor tax cuts,0.6012814754357136
+A1,2034,revenue,Corporate tax cuts,0.0
+A1,2034,revenue,Public investment,1.002135792392856
+A1,2034,revenue,Public goods and services,0.0
+A1,2034,revenue,Transfers to households,0.4008543169571424
+A1,2034,revenue,Deficit reduction,0.0
+A1,2035,revenue,New revenue,2.2387631061056363
+A1,2035,revenue,of which consumer subsidies saved,0.4777614335245062
+A1,2035,revenue,Labor tax cuts,0.6716289318316909
+A1,2035,revenue,Corporate tax cuts,0.0
+A1,2035,revenue,Public investment,1.1193815530528182
+A1,2035,revenue,Public goods and services,0.0
+A1,2035,revenue,Transfers to households,0.4477526212211273
+A1,2035,revenue,Deficit reduction,0.0
+A1,2036,revenue,New revenue,2.4754969172799193
+A1,2036,revenue,of which consumer subsidies saved,0.531971315239708
+A1,2036,revenue,Labor tax cuts,0.7426490751839758
+A1,2036,revenue,Corporate tax cuts,0.0
+A1,2036,revenue,Public investment,1.2377484586399596
+A1,2036,revenue,Public goods and services,0.0
+A1,2036,revenue,Transfers to households,0.49509938345598387
+A1,2036,revenue,Deficit reduction,0.0
+A1,2037,revenue,New revenue,2.7147773919462908
+A1,2037,revenue,of which consumer subsidies saved,0.5867375163925189
+A1,2037,revenue,Labor tax cuts,0.8144332175838872
+A1,2037,revenue,Corporate tax cuts,0.0
+A1,2037,revenue,Public investment,1.3573886959731454
+A1,2037,revenue,Public goods and services,0.0
+A1,2037,revenue,Transfers to households,0.5429554783892582
+A1,2037,revenue,Deficit reduction,0.0
+A1,2038,revenue,New revenue,2.956409807485542
+A1,2038,revenue,of which consumer subsidies saved,0.6418349422107922
+A1,2038,revenue,Labor tax cuts,0.8869229422456626
+A1,2038,revenue,Corporate tax cuts,0.0
+A1,2038,revenue,Public investment,1.478204903742771
+A1,2038,revenue,Public goods and services,0.0
+A1,2038,revenue,Transfers to households,0.5912819614971084
+A1,2038,revenue,Deficit reduction,0.0
+A1,2039,revenue,New revenue,3.200885221159262
+A1,2039,revenue,of which consumer subsidies saved,0.6977530455868846
+A1,2039,revenue,Labor tax cuts,0.9602655663477786
+A1,2039,revenue,Corporate tax cuts,0.0
+A1,2039,revenue,Public investment,1.600442610579631
+A1,2039,revenue,Public goods and services,0.0
+A1,2039,revenue,Transfers to households,0.6401770442318524
+A1,2039,revenue,Deficit reduction,0.0
+A1,2040,revenue,New revenue,3.4481479721881003
+A1,2040,revenue,of which consumer subsidies saved,0.7545660854103744
+A1,2040,revenue,Labor tax cuts,1.03444439165643
+A1,2040,revenue,Corporate tax cuts,0.0
+A1,2040,revenue,Public investment,1.7240739860940502
+A1,2040,revenue,Public goods and services,0.0
+A1,2040,revenue,Transfers to households,0.6896295944376201
+A1,2040,revenue,Deficit reduction,0.0
+A1,2041,revenue,New revenue,3.6984920451566494
+A1,2041,revenue,of which consumer subsidies saved,0.8124590865024147
+A1,2041,revenue,Labor tax cuts,1.1095476135469948
+A1,2041,revenue,Corporate tax cuts,0.0
+A1,2041,revenue,Public investment,1.8492460225783247
+A1,2041,revenue,Public goods and services,0.0
+A1,2041,revenue,Transfers to households,0.7396984090313299
+A1,2041,revenue,Deficit reduction,0.0
+B1,2025,key,"carbon price, USD/tCO2",0.0
+B1,2025,key,"effective carbon price, USD/tCO2",0.0
+B1,2025,key,"energy CO2 (CPAT), %",0.0
+B1,2025,key,"real GDP, %",0.0
+B1,2025,key,"new revenue, USD bn",0.0
+B1,2025,key,"new revenue, % of GDP",0.0
+B1,2025,key,"consumer subsidies saved, USD bn",0.0
+B1,2025,key,"energy imports, USD bn",0.0
+B1,2025,key,"national welfare, % of GDP",0.0
+B1,2025,key,air pollution deaths averted,0.0
+B1,2025,key,road deaths averted,0.0
+B1,2025,gdp_channel,The tax itself (higher prices),-0.0
+B1,2025,gdp_channel,Labor tax cuts,0.0
+B1,2025,gdp_channel,Corporate tax cuts,0.0
+B1,2025,gdp_channel,Public investment,0.0
+B1,2025,gdp_channel,Public goods and services,0.0
+B1,2025,gdp_channel,Transfers to households,0.0
+B1,2025,gdp_channel,Total,0.0
+B1,2025,co_benefit,air pollution deaths averted,0.0
+B1,2025,co_benefit,"ambient PM2.5, baseline, µg/m3",23.078592626340026
+B1,2025,co_benefit,"ambient PM2.5, policy, µg/m3",23.078592626340026
+B1,2025,co_benefit,"household air pollution deaths, change",0.0
+B1,2025,co_benefit,"health spending saved, USD m",0.0
+B1,2025,co_benefit,"working days lost averted, million",0.0
+B1,2025,co_benefit,road deaths averted,0.0
+B1,2025,co_benefit,"welfare: climate, % of GDP",0.0
+B1,2025,co_benefit,"welfare: air quality, % of GDP",0.0
+B1,2025,co_benefit,"welfare: road transport, % of GDP",0.0
+B1,2025,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+B1,2025,co_benefit,"welfare: total, % of GDP",0.0
+B1,2026,key,"carbon price, USD/tCO2",0.0
+B1,2026,key,"effective carbon price, USD/tCO2",0.0
+B1,2026,key,"energy CO2 (CPAT), %",0.0
+B1,2026,key,"real GDP, %",0.0
+B1,2026,key,"new revenue, USD bn",0.0
+B1,2026,key,"new revenue, % of GDP",0.0
+B1,2026,key,"consumer subsidies saved, USD bn",0.0
+B1,2026,key,"energy imports, USD bn",0.0
+B1,2026,key,"national welfare, % of GDP",0.0
+B1,2026,key,air pollution deaths averted,0.0
+B1,2026,key,road deaths averted,0.0
+B1,2026,gdp_channel,The tax itself (higher prices),-0.0
+B1,2026,gdp_channel,Labor tax cuts,0.0
+B1,2026,gdp_channel,Corporate tax cuts,0.0
+B1,2026,gdp_channel,Public investment,0.0
+B1,2026,gdp_channel,Public goods and services,0.0
+B1,2026,gdp_channel,Transfers to households,0.0
+B1,2026,gdp_channel,Total,0.0
+B1,2026,co_benefit,air pollution deaths averted,0.0
+B1,2026,co_benefit,"ambient PM2.5, baseline, µg/m3",22.75085597072802
+B1,2026,co_benefit,"ambient PM2.5, policy, µg/m3",22.75085597072802
+B1,2026,co_benefit,"household air pollution deaths, change",0.0
+B1,2026,co_benefit,"health spending saved, USD m",0.0
+B1,2026,co_benefit,"working days lost averted, million",0.0
+B1,2026,co_benefit,road deaths averted,0.0
+B1,2026,co_benefit,"welfare: climate, % of GDP",0.0
+B1,2026,co_benefit,"welfare: air quality, % of GDP",0.0
+B1,2026,co_benefit,"welfare: road transport, % of GDP",0.0
+B1,2026,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+B1,2026,co_benefit,"welfare: total, % of GDP",0.0
+B1,2027,key,"carbon price, USD/tCO2",0.0
+B1,2027,key,"effective carbon price, USD/tCO2",0.0
+B1,2027,key,"energy CO2 (CPAT), %",0.0
+B1,2027,key,"real GDP, %",0.0
+B1,2027,key,"new revenue, USD bn",0.0
+B1,2027,key,"new revenue, % of GDP",0.0
+B1,2027,key,"consumer subsidies saved, USD bn",0.0
+B1,2027,key,"energy imports, USD bn",0.0
+B1,2027,key,"national welfare, % of GDP",0.0
+B1,2027,key,air pollution deaths averted,0.0
+B1,2027,key,road deaths averted,0.0
+B1,2027,gdp_channel,The tax itself (higher prices),-0.0
+B1,2027,gdp_channel,Labor tax cuts,0.0
+B1,2027,gdp_channel,Corporate tax cuts,0.0
+B1,2027,gdp_channel,Public investment,0.0
+B1,2027,gdp_channel,Public goods and services,0.0
+B1,2027,gdp_channel,Transfers to households,0.0
+B1,2027,gdp_channel,Total,0.0
+B1,2027,co_benefit,air pollution deaths averted,0.0
+B1,2027,co_benefit,"ambient PM2.5, baseline, µg/m3",23.343433822223584
+B1,2027,co_benefit,"ambient PM2.5, policy, µg/m3",23.343433822223584
+B1,2027,co_benefit,"household air pollution deaths, change",0.0
+B1,2027,co_benefit,"health spending saved, USD m",0.0
+B1,2027,co_benefit,"working days lost averted, million",0.0
+B1,2027,co_benefit,road deaths averted,0.0
+B1,2027,co_benefit,"welfare: climate, % of GDP",0.0
+B1,2027,co_benefit,"welfare: air quality, % of GDP",0.0
+B1,2027,co_benefit,"welfare: road transport, % of GDP",0.0
+B1,2027,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+B1,2027,co_benefit,"welfare: total, % of GDP",0.0
+B1,2028,key,"carbon price, USD/tCO2",0.0
+B1,2028,key,"effective carbon price, USD/tCO2",0.0
+B1,2028,key,"energy CO2 (CPAT), %",-2.2630842586367828
+B1,2028,key,"real GDP, %",0.0
+B1,2028,key,"new revenue, USD bn",0.6905802746504908
+B1,2028,key,"new revenue, % of GDP",0.3229418724649343
+B1,2028,key,"consumer subsidies saved, USD bn",0.32375148779135815
+B1,2028,key,"energy imports, USD bn",-0.5317407862362392
+B1,2028,key,"national welfare, % of GDP",0.23031551106141
+B1,2028,key,air pollution deaths averted,120.44511779680724
+B1,2028,key,road deaths averted,6.408352510338773
+B1,2028,gdp_channel,The tax itself (higher prices),-0.0
+B1,2028,gdp_channel,Labor tax cuts,0.0
+B1,2028,gdp_channel,Corporate tax cuts,0.0
+B1,2028,gdp_channel,Public investment,0.0
+B1,2028,gdp_channel,Public goods and services,0.0
+B1,2028,gdp_channel,Transfers to households,0.0
+B1,2028,gdp_channel,Total,0.0
+B1,2028,co_benefit,air pollution deaths averted,120.44511779680724
+B1,2028,co_benefit,"ambient PM2.5, baseline, µg/m3",23.62178089534901
+B1,2028,co_benefit,"ambient PM2.5, policy, µg/m3",23.539974365638777
+B1,2028,co_benefit,"household air pollution deaths, change",0.38653154712937976
+B1,2028,co_benefit,"health spending saved, USD m",2.1859843395711778
+B1,2028,co_benefit,"working days lost averted, million",0.031152011977341024
+B1,2028,co_benefit,road deaths averted,6.408352510338773
+B1,2028,co_benefit,"welfare: climate, % of GDP",0.06583524919509
+B1,2028,co_benefit,"welfare: air quality, % of GDP",0.02538074901745
+B1,2028,co_benefit,"welfare: road transport, % of GDP",0.0028095756918185503
+B1,2028,co_benefit,"welfare: energy use (efficiency), % of GDP",0.13628993715704
+B1,2028,co_benefit,"welfare: total, % of GDP",0.23031551106141
+B1,2029,key,"carbon price, USD/tCO2",0.0
+B1,2029,key,"effective carbon price, USD/tCO2",0.0
+B1,2029,key,"energy CO2 (CPAT), %",-3.657106796038756
+B1,2029,key,"real GDP, %",0.0
+B1,2029,key,"new revenue, USD bn",1.174248199321583
+B1,2029,key,"new revenue, % of GDP",0.531021071014367
+B1,2029,key,"consumer subsidies saved, USD bn",0.528821364230951
+B1,2029,key,"energy imports, USD bn",-0.879168537552723
+B1,2029,key,"national welfare, % of GDP",0.35554519209877
+B1,2029,key,air pollution deaths averted,223.13981887393356
+B1,2029,key,road deaths averted,10.743938173984134
+B1,2029,gdp_channel,The tax itself (higher prices),-0.11948849281202001
+B1,2029,gdp_channel,Labor tax cuts,0.02422064043487
+B1,2029,gdp_channel,Corporate tax cuts,0.0
+B1,2029,gdp_channel,Public investment,0.10011198046412
+B1,2029,gdp_channel,Public goods and services,0.0
+B1,2029,gdp_channel,Transfers to households,0.01033413991887
+B1,2029,gdp_channel,Total,0.015178268005850001
+B1,2029,co_benefit,air pollution deaths averted,223.13981887393356
+B1,2029,co_benefit,"ambient PM2.5, baseline, µg/m3",23.837478583196308
+B1,2029,co_benefit,"ambient PM2.5, policy, µg/m3",23.68673802702171
+B1,2029,co_benefit,"household air pollution deaths, change",0.7233040744350774
+B1,2029,co_benefit,"health spending saved, USD m",4.125532974343173
+B1,2029,co_benefit,"working days lost averted, million",0.05770155608108826
+B1,2029,co_benefit,road deaths averted,10.743938173984134
+B1,2029,co_benefit,"welfare: climate, % of GDP",0.11161259439523999
+B1,2029,co_benefit,"welfare: air quality, % of GDP",0.04769176977146
+B1,2029,co_benefit,"welfare: road transport, % of GDP",0.00484674113091313
+B1,2029,co_benefit,"welfare: energy use (efficiency), % of GDP",0.19139408680115
+B1,2029,co_benefit,"welfare: total, % of GDP",0.35554519209877
+B1,2030,key,"carbon price, USD/tCO2",0.0
+B1,2030,key,"effective carbon price, USD/tCO2",0.0
+B1,2030,key,"energy CO2 (CPAT), %",-4.739388090669793
+B1,2030,key,"real GDP, %",0.015178268005855422
+B1,2030,key,"new revenue, USD bn",1.547904032091943
+B1,2030,key,"new revenue, % of GDP",0.6771637914033133
+B1,2030,key,"consumer subsidies saved, USD bn",0.6724377997746269
+B1,2030,key,"energy imports, USD bn",-1.1309733955694008
+B1,2030,key,"national welfare, % of GDP",0.4283454402881
+B1,2030,key,air pollution deaths averted,317.36336100338286
+B1,2030,key,road deaths averted,13.92101635301151
+B1,2030,gdp_channel,The tax itself (higher prices),-0.25208757536951
+B1,2030,gdp_channel,Labor tax cuts,0.040625042386850004
+B1,2030,gdp_channel,Corporate tax cuts,0.0
+B1,2030,gdp_channel,Public investment,0.17437567931494
+B1,2030,gdp_channel,Public goods and services,0.0
+B1,2030,gdp_channel,Transfers to households,0.02443807261261
+B1,2030,gdp_channel,Total,-0.012648781055099999
+B1,2030,co_benefit,air pollution deaths averted,317.36336100338286
+B1,2030,co_benefit,"ambient PM2.5, baseline, µg/m3",24.03025965747988
+B1,2030,co_benefit,"ambient PM2.5, policy, µg/m3",23.817154175678624
+B1,2030,co_benefit,"household air pollution deaths, change",0.8732056388510046
+B1,2030,co_benefit,"health spending saved, USD m",5.979226441119181
+B1,2030,co_benefit,"working days lost averted, million",0.08199389724411443
+B1,2030,co_benefit,road deaths averted,13.92101635301151
+B1,2030,co_benefit,"welfare: climate, % of GDP",0.14696322876115
+B1,2030,co_benefit,"welfare: air quality, % of GDP",0.06888249833717999
+B1,2030,co_benefit,"welfare: road transport, % of GDP",0.0064354819883780225
+B1,2030,co_benefit,"welfare: energy use (efficiency), % of GDP",0.20606423120137998
+B1,2030,co_benefit,"welfare: total, % of GDP",0.4283454402881
+B1,2031,key,"carbon price, USD/tCO2",0.0
+B1,2031,key,"effective carbon price, USD/tCO2",0.0
+B1,2031,key,"energy CO2 (CPAT), %",-5.585587554183247
+B1,2031,key,"real GDP, %",-0.012648781055102365
+B1,2031,key,"new revenue, USD bn",1.848025500644256
+B1,2031,key,"new revenue, % of GDP",0.782369192039226
+B1,2031,key,"consumer subsidies saved, USD bn",0.776533761841999
+B1,2031,key,"energy imports, USD bn",-1.3216102450201268
+B1,2031,key,"national welfare, % of GDP",0.47193650025529005
+B1,2031,key,air pollution deaths averted,413.11628854169066
+B1,2031,key,road deaths averted,16.412495348544326
+B1,2031,gdp_channel,The tax itself (higher prices),-0.33141812738273
+B1,2031,gdp_channel,Labor tax cuts,0.05191599814896
+B1,2031,gdp_channel,Corporate tax cuts,0.0
+B1,2031,gdp_channel,Public investment,0.22619453081279
+B1,2031,gdp_channel,Public goods and services,0.0
+B1,2031,gdp_channel,Transfers to households,0.03771028929843
+B1,2031,gdp_channel,Total,-0.01559730912254
+B1,2031,co_benefit,air pollution deaths averted,413.11628854169066
+B1,2031,co_benefit,"ambient PM2.5, baseline, µg/m3",24.23302859859734
+B1,2031,co_benefit,"ambient PM2.5, policy, µg/m3",23.957122319484405
+B1,2031,co_benefit,"household air pollution deaths, change",1.0810771875363798
+B1,2031,co_benefit,"health spending saved, USD m",7.931308374218361
+B1,2031,co_benefit,"working days lost averted, million",0.10668111946043558
+B1,2031,co_benefit,road deaths averted,16.412495348544326
+B1,2031,co_benefit,"welfare: climate, % of GDP",0.17633926643576
+B1,2031,co_benefit,"welfare: air quality, % of GDP",0.09034802276079999
+B1,2031,co_benefit,"welfare: road transport, % of GDP",0.007753040601985839
+B1,2031,co_benefit,"welfare: energy use (efficiency), % of GDP",0.19749617045672999
+B1,2031,co_benefit,"welfare: total, % of GDP",0.47193650025529005
+B1,2032,key,"carbon price, USD/tCO2",0.0
+B1,2032,key,"effective carbon price, USD/tCO2",0.0
+B1,2032,key,"energy CO2 (CPAT), %",-6.3478012146105485
+B1,2032,key,"real GDP, %",-0.015597309122539205
+B1,2032,key,"new revenue, USD bn",2.1484292829507945
+B1,2032,key,"new revenue, % of GDP",0.8805118887934673
+B1,2032,key,"consumer subsidies saved, USD bn",0.8853202632680522
+B1,2032,key,"energy imports, USD bn",-1.5101417341137255
+B1,2032,key,"national welfare, % of GDP",0.50268459879892
+B1,2032,key,air pollution deaths averted,500.6149413548348
+B1,2032,key,road deaths averted,18.9318265275233
+B1,2032,gdp_channel,The tax itself (higher prices),-0.39364739291652995
+B1,2032,gdp_channel,Labor tax cuts,0.05691384390377
+B1,2032,gdp_channel,Corporate tax cuts,0.0
+B1,2032,gdp_channel,Public investment,0.25374675113866
+B1,2032,gdp_channel,Public goods and services,0.0
+B1,2032,gdp_channel,Transfers to households,0.04626782297588
+B1,2032,gdp_channel,Total,-0.03671897489821
+B1,2032,co_benefit,air pollution deaths averted,500.6149413548348
+B1,2032,co_benefit,"ambient PM2.5, baseline, µg/m3",24.35230115885712
+B1,2032,co_benefit,"ambient PM2.5, policy, µg/m3",24.019735879912716
+B1,2032,co_benefit,"household air pollution deaths, change",1.3144995017945575
+B1,2032,co_benefit,"health spending saved, USD m",9.784363873747907
+B1,2032,co_benefit,"working days lost averted, million",0.1292502911280561
+B1,2032,co_benefit,road deaths averted,18.9318265275233
+B1,2032,co_benefit,"welfare: climate, % of GDP",0.20356211389732
+B1,2032,co_benefit,"welfare: air quality, % of GDP",0.10833907732819999
+B1,2032,co_benefit,"welfare: road transport, % of GDP",0.00909065331177723
+B1,2032,co_benefit,"welfare: energy use (efficiency), % of GDP",0.18169275426161
+B1,2032,co_benefit,"welfare: total, % of GDP",0.50268459879892
+B1,2033,key,"carbon price, USD/tCO2",0.0
+B1,2033,key,"effective carbon price, USD/tCO2",0.0
+B1,2033,key,"energy CO2 (CPAT), %",-6.404532601730084
+B1,2033,key,"real GDP, %",-0.03671897489821996
+B1,2033,key,"new revenue, USD bn",2.181165862542198
+B1,2033,key,"new revenue, % of GDP",0.8657043210787819
+B1,2033,key,"consumer subsidies saved, USD bn",0.9000522935185891
+B1,2033,key,"energy imports, USD bn",-1.534995965401286
+B1,2033,key,"national welfare, % of GDP",0.50666165356846
+B1,2033,key,air pollution deaths averted,512.9804964061747
+B1,2033,key,road deaths averted,19.18070357620763
+B1,2033,gdp_channel,The tax itself (higher prices),-0.4287509502422
+B1,2033,gdp_channel,Labor tax cuts,0.06206373031468
+B1,2033,gdp_channel,Corporate tax cuts,0.0
+B1,2033,gdp_channel,Public investment,0.28730007584829
+B1,2033,gdp_channel,Public goods and services,0.0
+B1,2033,gdp_channel,Transfers to households,0.053116701680380005
+B1,2033,gdp_channel,Total,-0.02627044239884
+B1,2033,co_benefit,air pollution deaths averted,512.9804964061747
+B1,2033,co_benefit,"ambient PM2.5, baseline, µg/m3",24.46999097057668
+B1,2033,co_benefit,"ambient PM2.5, policy, µg/m3",24.131086010772883
+B1,2033,co_benefit,"household air pollution deaths, change",1.3469009405383758
+B1,2033,co_benefit,"health spending saved, USD m",10.202801771975146
+B1,2033,co_benefit,"working days lost averted, million",0.1323560370923374
+B1,2033,co_benefit,road deaths averted,19.18070357620763
+B1,2033,co_benefit,"welfare: climate, % of GDP",0.20853928380059
+B1,2033,co_benefit,"welfare: air quality, % of GDP",0.10987131256032
+B1,2033,co_benefit,"welfare: road transport, % of GDP",0.00936463228972874
+B1,2033,co_benefit,"welfare: energy use (efficiency), % of GDP",0.17888642491781
+B1,2033,co_benefit,"welfare: total, % of GDP",0.50666165356846
+B1,2034,key,"carbon price, USD/tCO2",0.0
+B1,2034,key,"effective carbon price, USD/tCO2",0.0
+B1,2034,key,"energy CO2 (CPAT), %",-6.451628447628865
+B1,2034,key,"real GDP, %",-0.026270442398834692
+B1,2034,key,"new revenue, USD bn",2.213066055504287
+B1,2034,key,"new revenue, % of GDP",0.8509389652418894
+B1,2034,key,"consumer subsidies saved, USD bn",0.9136483860380522
+B1,2034,key,"energy imports, USD bn",-1.558854420563094
+B1,2034,key,"national welfare, % of GDP",0.5088812462879699
+B1,2034,key,air pollution deaths averted,519.9744680141314
+B1,2034,key,road deaths averted,19.633861444110153
+B1,2034,gdp_channel,The tax itself (higher prices),-0.41221703205573995
+B1,2034,gdp_channel,Labor tax cuts,0.06003930191551
+B1,2034,gdp_channel,Corporate tax cuts,0.0
+B1,2034,gdp_channel,Public investment,0.2946272630505
+B1,2034,gdp_channel,Public goods and services,0.0
+B1,2034,gdp_channel,Transfers to households,0.055774452898190004
+B1,2034,gdp_channel,Total,-0.0017760141915300603
+B1,2034,co_benefit,air pollution deaths averted,519.9744680141314
+B1,2034,co_benefit,"ambient PM2.5, baseline, µg/m3",24.58578298895494
+B1,2034,co_benefit,"ambient PM2.5, policy, µg/m3",24.242448352271374
+B1,2034,co_benefit,"household air pollution deaths, change",1.3675176660639181
+B1,2034,co_benefit,"health spending saved, USD m",10.501519411196796
+B1,2034,co_benefit,"working days lost averted, million",0.13471863074433618
+B1,2034,co_benefit,road deaths averted,19.633861444110153
+B1,2034,co_benefit,"welfare: climate, % of GDP",0.21337993872797
+B1,2034,co_benefit,"welfare: air quality, % of GDP",0.10994511998829
+B1,2034,co_benefit,"welfare: road transport, % of GDP",0.009729300638536808
+B1,2034,co_benefit,"welfare: energy use (efficiency), % of GDP",0.17582688693316
+B1,2034,co_benefit,"welfare: total, % of GDP",0.5088812462879699
+B1,2035,key,"carbon price, USD/tCO2",0.0
+B1,2035,key,"effective carbon price, USD/tCO2",0.0
+B1,2035,key,"energy CO2 (CPAT), %",-6.491187310416269
+B1,2035,key,"real GDP, %",-0.001776014191534614
+B1,2035,key,"new revenue, USD bn",2.2446913171095018
+B1,2035,key,"new revenue, % of GDP",0.8364505398488289
+B1,2035,key,"consumer subsidies saved, USD bn",0.9266504692371246
+B1,2035,key,"energy imports, USD bn",-1.581886827046008
+B1,2035,key,"national welfare, % of GDP",0.50945170262424
+B1,2035,key,air pollution deaths averted,521.68970362098
+B1,2035,key,road deaths averted,19.962679637515976
+B1,2035,gdp_channel,The tax itself (higher prices),-0.37842418404408
+B1,2035,gdp_channel,Labor tax cuts,0.05760597895387
+B1,2035,gdp_channel,Corporate tax cuts,0.0
+B1,2035,gdp_channel,Public investment,0.30968816632266
+B1,2035,gdp_channel,Public goods and services,0.0
+B1,2035,gdp_channel,Transfers to households,0.05641137444705
+B1,2035,gdp_channel,Total,0.0452813356795
+B1,2035,co_benefit,air pollution deaths averted,521.68970362098
+B1,2035,co_benefit,"ambient PM2.5, baseline, µg/m3",24.69939396636171
+B1,2035,co_benefit,"ambient PM2.5, policy, µg/m3",24.35258344178575
+B1,2035,co_benefit,"household air pollution deaths, change",1.3802895274006914
+B1,2035,co_benefit,"health spending saved, USD m",10.66204896685963
+B1,2035,co_benefit,"working days lost averted, million",0.13670467360365018
+B1,2035,co_benefit,road deaths averted,19.962679637515976
+B1,2035,co_benefit,"welfare: climate, % of GDP",0.21817756839546
+B1,2035,co_benefit,"welfare: air quality, % of GDP",0.10846473163429
+B1,2035,co_benefit,"welfare: road transport, % of GDP",0.010021686476799999
+B1,2035,co_benefit,"welfare: energy use (efficiency), % of GDP",0.17278771611767002
+B1,2035,co_benefit,"welfare: total, % of GDP",0.50945170262424
+B1,2036,key,"carbon price, USD/tCO2",0.0
+B1,2036,key,"effective carbon price, USD/tCO2",0.0
+B1,2036,key,"energy CO2 (CPAT), %",-6.52129216078825
+B1,2036,key,"real GDP, %",0.045281335679514534
+B1,2036,key,"new revenue, USD bn",2.2759767915719538
+B1,2036,key,"new revenue, % of GDP",0.822219163456923
+B1,2036,key,"consumer subsidies saved, USD bn",0.9387202509780509
+B1,2036,key,"energy imports, USD bn",-1.6036441011494478
+B1,2036,key,"national welfare, % of GDP",0.50921211279057
+B1,2036,key,air pollution deaths averted,521.0909554776351
+B1,2036,key,road deaths averted,19.91890252005942
+B1,2036,gdp_channel,The tax itself (higher prices),-0.34268667734149
+B1,2036,gdp_channel,Labor tax cuts,0.05690491782114
+B1,2036,gdp_channel,Corporate tax cuts,0.0
+B1,2036,gdp_channel,Public investment,0.32880089090156
+B1,2036,gdp_channel,Public goods and services,0.0
+B1,2036,gdp_channel,Transfers to households,0.055468867814009996
+B1,2036,gdp_channel,Total,0.09848799919522999
+B1,2036,co_benefit,air pollution deaths averted,521.0909554776351
+B1,2036,co_benefit,"ambient PM2.5, baseline, µg/m3",24.810563522696963
+B1,2036,co_benefit,"ambient PM2.5, policy, µg/m3",24.461770256952494
+B1,2036,co_benefit,"household air pollution deaths, change",1.3824349119213366
+B1,2036,co_benefit,"health spending saved, USD m",10.772732875344218
+B1,2036,co_benefit,"working days lost averted, million",0.13809550948650576
+B1,2036,co_benefit,road deaths averted,19.91890252005942
+B1,2036,co_benefit,"welfare: climate, % of GDP",0.22282700982627998
+B1,2036,co_benefit,"welfare: air quality, % of GDP",0.10653513426853001
+B1,2036,co_benefit,"welfare: road transport, % of GDP",0.01010418851044
+B1,2036,co_benefit,"welfare: energy use (efficiency), % of GDP",0.1697457801853
+B1,2036,co_benefit,"welfare: total, % of GDP",0.50921211279057
+B1,2037,key,"carbon price, USD/tCO2",0.0
+B1,2037,key,"effective carbon price, USD/tCO2",0.0
+B1,2037,key,"energy CO2 (CPAT), %",-6.544613382932807
+B1,2037,key,"real GDP, %",0.09848799919522921
+B1,2037,key,"new revenue, USD bn",2.307342653702448
+B1,2037,key,"new revenue, % of GDP",0.8083967592672126
+B1,2037,key,"consumer subsidies saved, USD bn",0.9503850741750038
+B1,2037,key,"energy imports, USD bn",-1.6244202240760304
+B1,2037,key,"national welfare, % of GDP",0.50916754386228
+B1,2037,key,air pollution deaths averted,521.2375256945543
+B1,2037,key,road deaths averted,19.26406839735864
+B1,2037,gdp_channel,The tax itself (higher prices),-0.29991178934876
+B1,2037,gdp_channel,Labor tax cuts,0.056387473560190006
+B1,2037,gdp_channel,Corporate tax cuts,0.0
+B1,2037,gdp_channel,Public investment,0.36946550239304
+B1,2037,gdp_channel,Public goods and services,0.0
+B1,2037,gdp_channel,Transfers to households,0.05586856944669
+B1,2037,gdp_channel,Total,0.18180975605116
+B1,2037,co_benefit,air pollution deaths averted,521.2375256945543
+B1,2037,co_benefit,"ambient PM2.5, baseline, µg/m3",24.919031330672457
+B1,2037,co_benefit,"ambient PM2.5, policy, µg/m3",24.568816488776243
+B1,2037,co_benefit,"household air pollution deaths, change",1.3781389783503073
+B1,2037,co_benefit,"health spending saved, USD m",10.914201287179822
+B1,2037,co_benefit,"working days lost averted, million",0.1392549570839554
+B1,2037,co_benefit,road deaths averted,19.26406839735864
+B1,2037,co_benefit,"welfare: climate, % of GDP",0.22743961112843
+B1,2037,co_benefit,"welfare: air quality, % of GDP",0.10499409995612999
+B1,2037,co_benefit,"welfare: road transport, % of GDP",0.009848226992553917
+B1,2037,co_benefit,"welfare: energy use (efficiency), % of GDP",0.16688560578515002
+B1,2037,co_benefit,"welfare: total, % of GDP",0.50916754386228
+B1,2038,key,"carbon price, USD/tCO2",0.0
+B1,2038,key,"effective carbon price, USD/tCO2",0.0
+B1,2038,key,"energy CO2 (CPAT), %",-6.556839530968805
+B1,2038,key,"real GDP, %",0.18180975605117666
+B1,2038,key,"new revenue, USD bn",2.338351311188571
+B1,2038,key,"new revenue, % of GDP",0.7948250877905138
+B1,2038,key,"consumer subsidies saved, USD bn",0.9607551020536866
+B1,2038,key,"energy imports, USD bn",-1.6433618204015414
+B1,2038,key,"national welfare, % of GDP",0.50917845955603
+B1,2038,key,air pollution deaths averted,522.7474841760861
+B1,2038,key,road deaths averted,17.720208622439714
+B1,2038,gdp_channel,The tax itself (higher prices),-0.26106151709113
+B1,2038,gdp_channel,Labor tax cuts,0.055474363458530004
+B1,2038,gdp_channel,Corporate tax cuts,0.0
+B1,2038,gdp_channel,Public investment,0.41022937870843
+B1,2038,gdp_channel,Public goods and services,0.0
+B1,2038,gdp_channel,Transfers to households,0.053792425414099995
+B1,2038,gdp_channel,Total,0.25843465048994
+B1,2038,co_benefit,air pollution deaths averted,522.7474841760861
+B1,2038,co_benefit,"ambient PM2.5, baseline, µg/m3",25.02454750297508
+B1,2038,co_benefit,"ambient PM2.5, policy, µg/m3",24.674909383635633
+B1,2038,co_benefit,"household air pollution deaths, change",1.3618863739437757
+B1,2038,co_benefit,"health spending saved, USD m",11.12748828626843
+B1,2038,co_benefit,"working days lost averted, million",0.13960659631850944
+B1,2038,co_benefit,road deaths averted,17.720208622439714
+B1,2038,co_benefit,"welfare: climate, % of GDP",0.23177869118022001
+B1,2038,co_benefit,"welfare: air quality, % of GDP",0.10429176246220999
+B1,2038,co_benefit,"welfare: road transport, % of GDP",0.009085353287918712
+B1,2038,co_benefit,"welfare: energy use (efficiency), % of GDP",0.16402265262568
+B1,2038,co_benefit,"welfare: total, % of GDP",0.50917845955603
+B1,2039,key,"carbon price, USD/tCO2",0.0
+B1,2039,key,"effective carbon price, USD/tCO2",0.0
+B1,2039,key,"energy CO2 (CPAT), %",-6.564130408857216
+B1,2039,key,"real GDP, %",0.2584346504899582
+B1,2039,key,"new revenue, USD bn",2.369842340176328
+B1,2039,key,"new revenue, % of GDP",0.7817849213568216
+B1,2039,key,"consumer subsidies saved, USD bn",0.9711015699718182
+B1,2039,key,"energy imports, USD bn",-1.661408662221707
+B1,2039,key,"national welfare, % of GDP",0.50896739120696
+B1,2039,key,air pollution deaths averted,524.4026143715481
+B1,2039,key,road deaths averted,15.053581183838103
+B1,2039,gdp_channel,The tax itself (higher prices),-0.2310888889779
+B1,2039,gdp_channel,Labor tax cuts,0.053949178510779995
+B1,2039,gdp_channel,Corporate tax cuts,0.0
+B1,2039,gdp_channel,Public investment,0.45140107543443003
+B1,2039,gdp_channel,Public goods and services,0.0
+B1,2039,gdp_channel,Transfers to households,0.05270984756613
+B1,2039,gdp_channel,Total,0.32697121253344
+B1,2039,co_benefit,air pollution deaths averted,524.4026143715481
+B1,2039,co_benefit,"ambient PM2.5, baseline, µg/m3",25.126986914275765
+B1,2039,co_benefit,"ambient PM2.5, policy, µg/m3",24.77777290773272
+B1,2039,co_benefit,"household air pollution deaths, change",1.3423949712577041
+B1,2039,co_benefit,"health spending saved, USD m",11.352783137203915
+B1,2039,co_benefit,"working days lost averted, million",0.14000457053180784
+B1,2039,co_benefit,road deaths averted,15.053581183838103
+B1,2039,co_benefit,"welfare: climate, % of GDP",0.23614500457812998
+B1,2039,co_benefit,"welfare: air quality, % of GDP",0.10364105523699
+B1,2039,co_benefit,"welfare: road transport, % of GDP",0.00768869610708465
+B1,2039,co_benefit,"welfare: energy use (efficiency), % of GDP",0.16149263528475
+B1,2039,co_benefit,"welfare: total, % of GDP",0.50896739120696
+B1,2040,key,"carbon price, USD/tCO2",0.0
+B1,2040,key,"effective carbon price, USD/tCO2",0.0
+B1,2040,key,"energy CO2 (CPAT), %",-6.5679427426806765
+B1,2040,key,"real GDP, %",0.3269712125334445
+B1,2040,key,"new revenue, USD bn",2.4016667407373635
+B1,2040,key,"new revenue, % of GDP",0.7692072243252093
+B1,2040,key,"consumer subsidies saved, USD bn",0.9814720262494556
+B1,2040,key,"energy imports, USD bn",-1.678750343617197
+B1,2040,key,"national welfare, % of GDP",0.5085808008864
+B1,2040,key,air pollution deaths averted,526.3772090984993
+B1,2040,key,road deaths averted,11.353560967621888
+B1,2040,gdp_channel,The tax itself (higher prices),-0.21069711770917
+B1,2040,gdp_channel,Labor tax cuts,0.05332700372501
+B1,2040,gdp_channel,Corporate tax cuts,0.0
+B1,2040,gdp_channel,Public investment,0.48043686006860997
+B1,2040,gdp_channel,Public goods and services,0.0
+B1,2040,gdp_channel,Transfers to households,0.051990916754369995
+B1,2040,gdp_channel,Total,0.37505766283881
+B1,2040,co_benefit,air pollution deaths averted,526.3772090984993
+B1,2040,co_benefit,"ambient PM2.5, baseline, µg/m3",25.22613170976059
+B1,2040,co_benefit,"ambient PM2.5, policy, µg/m3",24.8770804015898
+B1,2040,co_benefit,"household air pollution deaths, change",1.320287520535544
+B1,2040,co_benefit,"health spending saved, USD m",11.579665224449855
+B1,2040,co_benefit,"working days lost averted, million",0.14049464063049852
+B1,2040,co_benefit,road deaths averted,11.353560967621888
+B1,2040,co_benefit,"welfare: climate, % of GDP",0.24057896990698
+B1,2040,co_benefit,"welfare: air quality, % of GDP",0.10307402943060999
+B1,2040,co_benefit,"welfare: road transport, % of GDP",0.005694710514543015
+B1,2040,co_benefit,"welfare: energy use (efficiency), % of GDP",0.15923309103426
+B1,2040,co_benefit,"welfare: total, % of GDP",0.5085808008864
+B1,2041,key,"carbon price, USD/tCO2",0.0
+B1,2041,key,"effective carbon price, USD/tCO2",0.0
+B1,2041,key,"energy CO2 (CPAT), %",-6.572565650860596
+B1,2041,key,"real GDP, %",0.37505766283882913
+B1,2041,key,"new revenue, USD bn",2.434358264813609
+B1,2041,key,"new revenue, % of GDP",0.7569686259430706
+B1,2041,key,"consumer subsidies saved, USD bn",0.9925299641400079
+B1,2041,key,"energy imports, USD bn",-1.6963040499962234
+B1,2041,key,"national welfare, % of GDP",0.5081402118513301
+B1,2041,key,air pollution deaths averted,527.7379996088769
+B1,2041,key,road deaths averted,6.862401905550541
+B1,2041,gdp_channel,The tax itself (higher prices),-0.19858027331521
+B1,2041,gdp_channel,Labor tax cuts,0.05265532604933
+B1,2041,gdp_channel,Corporate tax cuts,0.0
+B1,2041,gdp_channel,Public investment,0.50314872512954
+B1,2041,gdp_channel,Public goods and services,0.0
+B1,2041,gdp_channel,Transfers to households,0.05176468976168
+B1,2041,gdp_channel,Total,0.40898846762534996
+B1,2041,co_benefit,air pollution deaths averted,527.7379996088769
+B1,2041,co_benefit,"ambient PM2.5, baseline, µg/m3",25.3240480455478
+B1,2041,co_benefit,"ambient PM2.5, policy, µg/m3",24.974051861112024
+B1,2041,co_benefit,"household air pollution deaths, change",1.3133832033582848
+B1,2041,co_benefit,"health spending saved, USD m",11.611011191564103
+B1,2041,co_benefit,"working days lost averted, million",0.14081182552768848
+B1,2041,co_benefit,road deaths averted,6.862401905550541
+B1,2041,co_benefit,"welfare: climate, % of GDP",0.24519583363073
+B1,2041,co_benefit,"welfare: air quality, % of GDP",0.10246217542000001
+B1,2041,co_benefit,"welfare: road transport, % of GDP",0.0032421175384409117
+B1,2041,co_benefit,"welfare: energy use (efficiency), % of GDP",0.15724008526216
+B1,2041,co_benefit,"welfare: total, % of GDP",0.5081402118513301
+B1,2025,revenue,New revenue,0.0
+B1,2025,revenue,of which consumer subsidies saved,0.0
+B1,2025,revenue,Labor tax cuts,0.0
+B1,2025,revenue,Corporate tax cuts,0.0
+B1,2025,revenue,Public investment,0.0
+B1,2025,revenue,Public goods and services,0.0
+B1,2025,revenue,Transfers to households,0.0
+B1,2025,revenue,Deficit reduction,0.0
+B1,2026,revenue,New revenue,0.0
+B1,2026,revenue,of which consumer subsidies saved,0.0
+B1,2026,revenue,Labor tax cuts,0.0
+B1,2026,revenue,Corporate tax cuts,0.0
+B1,2026,revenue,Public investment,0.0
+B1,2026,revenue,Public goods and services,0.0
+B1,2026,revenue,Transfers to households,0.0
+B1,2026,revenue,Deficit reduction,0.0
+B1,2027,revenue,New revenue,0.0
+B1,2027,revenue,of which consumer subsidies saved,0.0
+B1,2027,revenue,Labor tax cuts,0.0
+B1,2027,revenue,Corporate tax cuts,0.0
+B1,2027,revenue,Public investment,0.0
+B1,2027,revenue,Public goods and services,0.0
+B1,2027,revenue,Transfers to households,0.0
+B1,2027,revenue,Deficit reduction,0.0
+B1,2028,revenue,New revenue,0.6905802746504908
+B1,2028,revenue,of which consumer subsidies saved,0.32375148779135815
+B1,2028,revenue,Labor tax cuts,0.20717408239514723
+B1,2028,revenue,Corporate tax cuts,0.0
+B1,2028,revenue,Public investment,0.3452901373252454
+B1,2028,revenue,Public goods and services,0.0
+B1,2028,revenue,Transfers to households,0.13811605493009815
+B1,2028,revenue,Deficit reduction,0.0
+B1,2029,revenue,New revenue,1.174248199321583
+B1,2029,revenue,of which consumer subsidies saved,0.528821364230951
+B1,2029,revenue,Labor tax cuts,0.3522744597964749
+B1,2029,revenue,Corporate tax cuts,0.0
+B1,2029,revenue,Public investment,0.5871240996607915
+B1,2029,revenue,Public goods and services,0.0
+B1,2029,revenue,Transfers to households,0.2348496398643166
+B1,2029,revenue,Deficit reduction,0.0
+B1,2030,revenue,New revenue,1.547904032091943
+B1,2030,revenue,of which consumer subsidies saved,0.6724377997746269
+B1,2030,revenue,Labor tax cuts,0.46437120962758294
+B1,2030,revenue,Corporate tax cuts,0.0
+B1,2030,revenue,Public investment,0.7739520160459715
+B1,2030,revenue,Public goods and services,0.0
+B1,2030,revenue,Transfers to households,0.30958080641838864
+B1,2030,revenue,Deficit reduction,0.0
+B1,2031,revenue,New revenue,1.848025500644256
+B1,2031,revenue,of which consumer subsidies saved,0.776533761841999
+B1,2031,revenue,Labor tax cuts,0.5544076501932769
+B1,2031,revenue,Corporate tax cuts,0.0
+B1,2031,revenue,Public investment,0.924012750322128
+B1,2031,revenue,Public goods and services,0.0
+B1,2031,revenue,Transfers to households,0.3696051001288512
+B1,2031,revenue,Deficit reduction,0.0
+B1,2032,revenue,New revenue,2.1484292829507945
+B1,2032,revenue,of which consumer subsidies saved,0.8853202632680522
+B1,2032,revenue,Labor tax cuts,0.6445287848852383
+B1,2032,revenue,Corporate tax cuts,0.0
+B1,2032,revenue,Public investment,1.0742146414753972
+B1,2032,revenue,Public goods and services,0.0
+B1,2032,revenue,Transfers to households,0.42968585659015884
+B1,2032,revenue,Deficit reduction,0.0
+B1,2033,revenue,New revenue,2.181165862542198
+B1,2033,revenue,of which consumer subsidies saved,0.9000522935185891
+B1,2033,revenue,Labor tax cuts,0.6543497587626593
+B1,2033,revenue,Corporate tax cuts,0.0
+B1,2033,revenue,Public investment,1.090582931271099
+B1,2033,revenue,Public goods and services,0.0
+B1,2033,revenue,Transfers to households,0.4362331725084396
+B1,2033,revenue,Deficit reduction,0.0
+B1,2034,revenue,New revenue,2.213066055504287
+B1,2034,revenue,of which consumer subsidies saved,0.9136483860380522
+B1,2034,revenue,Labor tax cuts,0.6639198166512861
+B1,2034,revenue,Corporate tax cuts,0.0
+B1,2034,revenue,Public investment,1.1065330277521435
+B1,2034,revenue,Public goods and services,0.0
+B1,2034,revenue,Transfers to households,0.4426132111008574
+B1,2034,revenue,Deficit reduction,0.0
+B1,2035,revenue,New revenue,2.2446913171095018
+B1,2035,revenue,of which consumer subsidies saved,0.9266504692371246
+B1,2035,revenue,Labor tax cuts,0.6734073951328505
+B1,2035,revenue,Corporate tax cuts,0.0
+B1,2035,revenue,Public investment,1.1223456585547509
+B1,2035,revenue,Public goods and services,0.0
+B1,2035,revenue,Transfers to households,0.4489382634219004
+B1,2035,revenue,Deficit reduction,0.0
+B1,2036,revenue,New revenue,2.2759767915719538
+B1,2036,revenue,of which consumer subsidies saved,0.9387202509780509
+B1,2036,revenue,Labor tax cuts,0.682793037471586
+B1,2036,revenue,Corporate tax cuts,0.0
+B1,2036,revenue,Public investment,1.1379883957859769
+B1,2036,revenue,Public goods and services,0.0
+B1,2036,revenue,Transfers to households,0.45519535831439073
+B1,2036,revenue,Deficit reduction,0.0
+B1,2037,revenue,New revenue,2.307342653702448
+B1,2037,revenue,of which consumer subsidies saved,0.9503850741750038
+B1,2037,revenue,Labor tax cuts,0.6922027961107343
+B1,2037,revenue,Corporate tax cuts,0.0
+B1,2037,revenue,Public investment,1.153671326851224
+B1,2037,revenue,Public goods and services,0.0
+B1,2037,revenue,Transfers to households,0.4614685307404896
+B1,2037,revenue,Deficit reduction,0.0
+B1,2038,revenue,New revenue,2.338351311188571
+B1,2038,revenue,of which consumer subsidies saved,0.9607551020536866
+B1,2038,revenue,Labor tax cuts,0.7015053933565712
+B1,2038,revenue,Corporate tax cuts,0.0
+B1,2038,revenue,Public investment,1.1691756555942856
+B1,2038,revenue,Public goods and services,0.0
+B1,2038,revenue,Transfers to households,0.46767026223771424
+B1,2038,revenue,Deficit reduction,0.0
+B1,2039,revenue,New revenue,2.369842340176328
+B1,2039,revenue,of which consumer subsidies saved,0.9711015699718182
+B1,2039,revenue,Labor tax cuts,0.7109527020528985
+B1,2039,revenue,Corporate tax cuts,0.0
+B1,2039,revenue,Public investment,1.184921170088164
+B1,2039,revenue,Public goods and services,0.0
+B1,2039,revenue,Transfers to households,0.47396846803526566
+B1,2039,revenue,Deficit reduction,0.0
+B1,2040,revenue,New revenue,2.4016667407373635
+B1,2040,revenue,of which consumer subsidies saved,0.9814720262494556
+B1,2040,revenue,Labor tax cuts,0.7205000222212091
+B1,2040,revenue,Corporate tax cuts,0.0
+B1,2040,revenue,Public investment,1.2008333703686818
+B1,2040,revenue,Public goods and services,0.0
+B1,2040,revenue,Transfers to households,0.4803333481474727
+B1,2040,revenue,Deficit reduction,0.0
+B1,2041,revenue,New revenue,2.434358264813609
+B1,2041,revenue,of which consumer subsidies saved,0.9925299641400079
+B1,2041,revenue,Labor tax cuts,0.7303074794440826
+B1,2041,revenue,Corporate tax cuts,0.0
+B1,2041,revenue,Public investment,1.2171791324068044
+B1,2041,revenue,Public goods and services,0.0
+B1,2041,revenue,Transfers to households,0.4868716529627218
+B1,2041,revenue,Deficit reduction,0.0
+B4,2025,key,"carbon price, USD/tCO2",0.0
+B4,2025,key,"effective carbon price, USD/tCO2",0.0
+B4,2025,key,"energy CO2 (CPAT), %",0.0
+B4,2025,key,"real GDP, %",0.0
+B4,2025,key,"new revenue, USD bn",0.0
+B4,2025,key,"new revenue, % of GDP",0.0
+B4,2025,key,"consumer subsidies saved, USD bn",0.0
+B4,2025,key,"energy imports, USD bn",0.0
+B4,2025,key,"national welfare, % of GDP",0.0
+B4,2025,key,air pollution deaths averted,0.0
+B4,2025,key,road deaths averted,0.0
+B4,2025,gdp_channel,The tax itself (higher prices),-0.0
+B4,2025,gdp_channel,Labor tax cuts,0.0
+B4,2025,gdp_channel,Corporate tax cuts,0.0
+B4,2025,gdp_channel,Public investment,0.0
+B4,2025,gdp_channel,Public goods and services,0.0
+B4,2025,gdp_channel,Transfers to households,0.0
+B4,2025,gdp_channel,Total,0.0
+B4,2025,co_benefit,air pollution deaths averted,0.0
+B4,2025,co_benefit,"ambient PM2.5, baseline, µg/m3",23.078592626340026
+B4,2025,co_benefit,"ambient PM2.5, policy, µg/m3",23.078592626340026
+B4,2025,co_benefit,"household air pollution deaths, change",0.0
+B4,2025,co_benefit,"health spending saved, USD m",0.0
+B4,2025,co_benefit,"working days lost averted, million",0.0
+B4,2025,co_benefit,road deaths averted,0.0
+B4,2025,co_benefit,"welfare: climate, % of GDP",0.0
+B4,2025,co_benefit,"welfare: air quality, % of GDP",0.0
+B4,2025,co_benefit,"welfare: road transport, % of GDP",0.0
+B4,2025,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+B4,2025,co_benefit,"welfare: total, % of GDP",0.0
+B4,2026,key,"carbon price, USD/tCO2",0.0
+B4,2026,key,"effective carbon price, USD/tCO2",0.0
+B4,2026,key,"energy CO2 (CPAT), %",0.0
+B4,2026,key,"real GDP, %",0.0
+B4,2026,key,"new revenue, USD bn",0.0
+B4,2026,key,"new revenue, % of GDP",0.0
+B4,2026,key,"consumer subsidies saved, USD bn",0.0
+B4,2026,key,"energy imports, USD bn",0.0
+B4,2026,key,"national welfare, % of GDP",0.0
+B4,2026,key,air pollution deaths averted,0.0
+B4,2026,key,road deaths averted,0.0
+B4,2026,gdp_channel,The tax itself (higher prices),-0.0
+B4,2026,gdp_channel,Labor tax cuts,0.0
+B4,2026,gdp_channel,Corporate tax cuts,0.0
+B4,2026,gdp_channel,Public investment,0.0
+B4,2026,gdp_channel,Public goods and services,0.0
+B4,2026,gdp_channel,Transfers to households,0.0
+B4,2026,gdp_channel,Total,0.0
+B4,2026,co_benefit,air pollution deaths averted,0.0
+B4,2026,co_benefit,"ambient PM2.5, baseline, µg/m3",22.75085597072802
+B4,2026,co_benefit,"ambient PM2.5, policy, µg/m3",22.75085597072802
+B4,2026,co_benefit,"household air pollution deaths, change",0.0
+B4,2026,co_benefit,"health spending saved, USD m",0.0
+B4,2026,co_benefit,"working days lost averted, million",0.0
+B4,2026,co_benefit,road deaths averted,0.0
+B4,2026,co_benefit,"welfare: climate, % of GDP",0.0
+B4,2026,co_benefit,"welfare: air quality, % of GDP",0.0
+B4,2026,co_benefit,"welfare: road transport, % of GDP",0.0
+B4,2026,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+B4,2026,co_benefit,"welfare: total, % of GDP",0.0
+B4,2027,key,"carbon price, USD/tCO2",0.0
+B4,2027,key,"effective carbon price, USD/tCO2",0.0
+B4,2027,key,"energy CO2 (CPAT), %",-0.8776283735871582
+B4,2027,key,"real GDP, %",0.0
+B4,2027,key,"new revenue, USD bn",0.4872347311655389
+B4,2027,key,"new revenue, % of GDP",0.23554872341040217
+B4,2027,key,"consumer subsidies saved, USD bn",0.0504170591260463
+B4,2027,key,"energy imports, USD bn",-0.1618271609997613
+B4,2027,key,"national welfare, % of GDP",0.06184158035282
+B4,2027,key,air pollution deaths averted,95.42728207319408
+B4,2027,key,road deaths averted,42.203926337905614
+B4,2027,gdp_channel,The tax itself (higher prices),-0.0
+B4,2027,gdp_channel,Labor tax cuts,0.0
+B4,2027,gdp_channel,Corporate tax cuts,0.0
+B4,2027,gdp_channel,Public investment,0.0
+B4,2027,gdp_channel,Public goods and services,0.0
+B4,2027,gdp_channel,Transfers to households,0.0
+B4,2027,gdp_channel,Total,0.0
+B4,2027,co_benefit,air pollution deaths averted,95.42728207319408
+B4,2027,co_benefit,"ambient PM2.5, baseline, µg/m3",23.343433822223584
+B4,2027,co_benefit,"ambient PM2.5, policy, µg/m3",23.27870632478043
+B4,2027,co_benefit,"household air pollution deaths, change",0.30076099513291865
+B4,2027,co_benefit,"health spending saved, USD m",1.6942018805068528
+B4,2027,co_benefit,"working days lost averted, million",0.0245266270236969
+B4,2027,co_benefit,road deaths averted,42.203926337905614
+B4,2027,co_benefit,"welfare: climate, % of GDP",0.0272574764344
+B4,2027,co_benefit,"welfare: air quality, % of GDP",0.01987260005915
+B4,2027,co_benefit,"welfare: road transport, % of GDP",0.01963108642778
+B4,2027,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0049195825685183865
+B4,2027,co_benefit,"welfare: total, % of GDP",0.06184158035282
+B4,2028,key,"carbon price, USD/tCO2",0.0
+B4,2028,key,"effective carbon price, USD/tCO2",0.0
+B4,2028,key,"energy CO2 (CPAT), %",-2.576846937660038
+B4,2028,key,"real GDP, %",0.0
+B4,2028,key,"new revenue, USD bn",0.9742624405789724
+B4,2028,key,"new revenue, % of GDP",0.45560255394214294
+B4,2028,key,"consumer subsidies saved, USD bn",0.12879110452256465
+B4,2028,key,"energy imports, USD bn",-0.3641835196740557
+B4,2028,key,"national welfare, % of GDP",0.16215851843981
+B4,2028,key,air pollution deaths averted,198.3393079748515
+B4,2028,key,road deaths averted,82.67766670721403
+B4,2028,gdp_channel,The tax itself (higher prices),-0.08715302766184
+B4,2028,gdp_channel,Labor tax cuts,0.01766615425578
+B4,2028,gdp_channel,Corporate tax cuts,0.0
+B4,2028,gdp_channel,Public investment,0.07302010425722
+B4,2028,gdp_channel,Public goods and services,0.0
+B4,2028,gdp_channel,Transfers to households,0.007537559149132869
+B4,2028,gdp_channel,Total,0.01107079000028
+B4,2028,co_benefit,air pollution deaths averted,198.3393079748515
+B4,2028,co_benefit,"ambient PM2.5, baseline, µg/m3",23.62178089534901
+B4,2028,co_benefit,"ambient PM2.5, policy, µg/m3",23.488476485961215
+B4,2028,co_benefit,"household air pollution deaths, change",0.6301096663231647
+B4,2028,co_benefit,"health spending saved, USD m",3.562079363954581
+B4,2028,co_benefit,"working days lost averted, million",0.05076847177623026
+B4,2028,co_benefit,road deaths averted,82.67766670721403
+B4,2028,co_benefit,"welfare: climate, % of GDP",0.0802778379427
+B4,2028,co_benefit,"welfare: air quality, % of GDP",0.041707189998500004
+B4,2028,co_benefit,"welfare: road transport, % of GDP",0.039406088385850004
+B4,2028,co_benefit,"welfare: energy use (efficiency), % of GDP",0.0007674021127537914
+B4,2028,co_benefit,"welfare: total, % of GDP",0.16215851843981
+B4,2029,key,"carbon price, USD/tCO2",0.0
+B4,2029,key,"effective carbon price, USD/tCO2",0.0
+B4,2029,key,"energy CO2 (CPAT), %",-3.1227884804602146
+B4,2029,key,"real GDP, %",0.011070790000289321
+B4,2029,key,"new revenue, USD bn",1.479825777569084
+B4,2029,key,"new revenue, % of GDP",0.6692100271249356
+B4,2029,key,"consumer subsidies saved, USD bn",0.20297964536748442
+B4,2029,key,"energy imports, USD bn",-0.5037619095195993
+B4,2029,key,"national welfare, % of GDP",0.22661591462689
+B4,2029,key,air pollution deaths averted,291.4321547167998
+B4,2029,key,road deaths averted,121.25072335068172
+B4,2029,gdp_channel,The tax itself (higher prices),-0.20910938579145
+B4,2029,gdp_channel,Labor tax cuts,0.03474761960387
+B4,2029,gdp_channel,Corporate tax cuts,0.0
+B4,2029,gdp_channel,Public investment,0.14833446883089
+B4,2029,gdp_channel,Public goods and services,0.0
+B4,2029,gdp_channel,Transfers to households,0.02000772294601
+B4,2029,gdp_channel,Total,-0.006019574410664878
+B4,2029,co_benefit,air pollution deaths averted,291.4321547167998
+B4,2029,co_benefit,"ambient PM2.5, baseline, µg/m3",23.837478583196308
+B4,2029,co_benefit,"ambient PM2.5, policy, µg/m3",23.64268831806146
+B4,2029,co_benefit,"household air pollution deaths, change",0.9350022928191493
+B4,2029,co_benefit,"health spending saved, USD m",5.3311045301175
+B4,2029,co_benefit,"working days lost averted, million",0.07457077673288622
+B4,2029,co_benefit,road deaths averted,121.25072335068172
+B4,2029,co_benefit,"welfare: climate, % of GDP",0.10322490545837
+B4,2029,co_benefit,"welfare: air quality, % of GDP",0.06215604670798
+B4,2029,co_benefit,"welfare: road transport, % of GDP",0.0592344039914
+B4,2029,co_benefit,"welfare: energy use (efficiency), % of GDP",0.002000558469132137
+B4,2029,co_benefit,"welfare: total, % of GDP",0.22661591462689
+B4,2030,key,"carbon price, USD/tCO2",0.0
+B4,2030,key,"effective carbon price, USD/tCO2",0.0
+B4,2030,key,"energy CO2 (CPAT), %",-3.23602596511654
+B4,2030,key,"real GDP, %",-0.006019574410676132
+B4,2030,key,"new revenue, USD bn",1.979946285132207
+B4,2030,key,"new revenue, % of GDP",0.8661699339351502
+B4,2030,key,"consumer subsidies saved, USD bn",0.2795357065596418
+B4,2030,key,"energy imports, USD bn",-0.6123847542442957
+B4,2030,key,"national welfare, % of GDP",0.27106055108234
+B4,2030,key,air pollution deaths averted,382.7032384239227
+B4,2030,key,road deaths averted,158.30627539441548
+B4,2030,gdp_channel,The tax itself (higher prices),-0.3183643806311
+B4,2030,gdp_channel,Labor tax cuts,0.05118799470409
+B4,2030,gdp_channel,Corporate tax cuts,0.0
+B4,2030,gdp_channel,Public investment,0.22140839360748002
+B4,2030,gdp_channel,Public goods and services,0.0
+B4,2030,gdp_channel,Transfers to households,0.03468983575762
+B4,2030,gdp_channel,Total,-0.01107815656189
+B4,2030,co_benefit,air pollution deaths averted,382.7032384239227
+B4,2030,co_benefit,"ambient PM2.5, baseline, µg/m3",24.03025965747988
+B4,2030,co_benefit,"ambient PM2.5, policy, µg/m3",23.77592771374721
+B4,2030,co_benefit,"household air pollution deaths, change",1.0334590048968266
+B4,2030,co_benefit,"health spending saved, USD m",7.136140771556256
+B4,2030,co_benefit,"working days lost averted, million",0.09786536176753044
+B4,2030,co_benefit,road deaths averted,158.30627539441548
+B4,2030,co_benefit,"welfare: climate, % of GDP",0.11109876898117
+B4,2030,co_benefit,"welfare: air quality, % of GDP",0.0828945364468
+B4,2030,co_benefit,"welfare: road transport, % of GDP",0.07909592748134
+B4,2030,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0020286818269800236
+B4,2030,co_benefit,"welfare: total, % of GDP",0.27106055108234
+B4,2031,key,"carbon price, USD/tCO2",0.0
+B4,2031,key,"effective carbon price, USD/tCO2",0.0
+B4,2031,key,"energy CO2 (CPAT), %",-4.0243341386973945
+B4,2031,key,"real GDP, %",-0.011078156561894481
+B4,2031,key,"new revenue, USD bn",2.4857549916385544
+B4,2031,key,"new revenue, % of GDP",1.0523545934500054
+B4,2031,key,"consumer subsidies saved, USD bn",0.3532987957291698
+B4,2031,key,"energy imports, USD bn",-0.7575711163642324
+B4,2031,key,"national welfare, % of GDP",0.33008507718926
+B4,2031,key,air pollution deaths averted,478.75090140494615
+B4,2031,key,road deaths averted,194.45723639577955
+B4,2031,gdp_channel,The tax itself (higher prices),-0.42450876966454
+B4,2031,gdp_channel,Labor tax cuts,0.06408728395422
+B4,2031,gdp_channel,Corporate tax cuts,0.0
+B4,2031,gdp_channel,Public investment,0.28210586948267
+B4,2031,gdp_channel,Public goods and services,0.0
+B4,2031,gdp_channel,Transfers to households,0.04805619236891
+B4,2031,gdp_channel,Total,-0.030259423858729997
+B4,2031,co_benefit,air pollution deaths averted,478.75090140494615
+B4,2031,co_benefit,"ambient PM2.5, baseline, µg/m3",24.23302859859734
+B4,2031,co_benefit,"ambient PM2.5, policy, µg/m3",23.916938413412716
+B4,2031,co_benefit,"household air pollution deaths, change",1.2389566183087481
+B4,2031,co_benefit,"health spending saved, USD m",9.086450445503715
+B4,2031,co_benefit,"working days lost averted, million",0.12222981059998088
+B4,2031,co_benefit,road deaths averted,194.45723639577955
+B4,2031,co_benefit,"welfare: climate, % of GDP",0.14011450684722002
+B4,2031,co_benefit,"welfare: air quality, % of GDP",0.10446486542862
+B4,2031,co_benefit,"welfare: road transport, % of GDP",0.09890900588272
+B4,2031,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0134033009693
+B4,2031,co_benefit,"welfare: total, % of GDP",0.33008507718926
+B4,2032,key,"carbon price, USD/tCO2",0.0
+B4,2032,key,"effective carbon price, USD/tCO2",0.0
+B4,2032,key,"energy CO2 (CPAT), %",-4.141700305719798
+B4,2032,key,"real GDP, %",-0.030259423858736145
+B4,2032,key,"new revenue, USD bn",2.539187262501804
+B4,2032,key,"new revenue, % of GDP",1.040660072103934
+B4,2032,key,"consumer subsidies saved, USD bn",0.3894670582788722
+B4,2032,key,"energy imports, USD bn",-0.7866206511990539
+B4,2032,key,"national welfare, % of GDP",0.34282851722227003
+B4,2032,key,air pollution deaths averted,492.32072805495005
+B4,2032,key,road deaths averted,191.0570035483088
+B4,2032,gdp_channel,The tax itself (higher prices),-0.51082555310445
+B4,2032,gdp_channel,Labor tax cuts,0.07602193710511
+B4,2032,gdp_channel,Corporate tax cuts,0.0
+B4,2032,gdp_channel,Public investment,0.34382296150127
+B4,2032,gdp_channel,Public goods and services,0.0
+B4,2032,gdp_channel,Transfers to households,0.060626056727229996
+B4,2032,gdp_channel,Total,-0.03035459777082
+B4,2032,co_benefit,air pollution deaths averted,492.32072805495005
+B4,2032,co_benefit,"ambient PM2.5, baseline, µg/m3",24.35230115885712
+B4,2032,co_benefit,"ambient PM2.5, policy, µg/m3",24.029361248201752
+B4,2032,co_benefit,"household air pollution deaths, change",1.276345795305815
+B4,2032,co_benefit,"health spending saved, USD m",9.501177047818032
+B4,2032,co_benefit,"working days lost averted, million",0.12550664736642317
+B4,2032,co_benefit,road deaths averted,191.0570035483088
+B4,2032,co_benefit,"welfare: climate, % of GDP",0.14594464119098
+B4,2032,co_benefit,"welfare: air quality, % of GDP",0.10627649287683
+B4,2032,co_benefit,"welfare: road transport, % of GDP",0.09859078116818999
+B4,2032,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.007983398013745006
+B4,2032,co_benefit,"welfare: total, % of GDP",0.34282851722227003
+B4,2033,key,"carbon price, USD/tCO2",0.0
+B4,2033,key,"effective carbon price, USD/tCO2",0.0
+B4,2033,key,"energy CO2 (CPAT), %",-4.256846608015541
+B4,2033,key,"real GDP, %",-0.030354597770831937
+B4,2033,key,"new revenue, USD bn",2.5822544216589223
+B4,2033,key,"new revenue, % of GDP",1.0248962948418012
+B4,2033,key,"consumer subsidies saved, USD bn",0.3958235859133993
+B4,2033,key,"energy imports, USD bn",-0.8161738272298671
+B4,2033,key,"national welfare, % of GDP",0.34286506234507
+B4,2033,key,air pollution deaths averted,504.3678804794214
+B4,2033,key,road deaths averted,188.16965003457335
+B4,2033,gdp_channel,The tax itself (higher prices),-0.51217480712551
+B4,2033,gdp_channel,Labor tax cuts,0.07358119024049
+B4,2033,gdp_channel,Corporate tax cuts,0.0
+B4,2033,gdp_channel,Public investment,0.3505498147778
+B4,2033,gdp_channel,Public goods and services,0.0
+B4,2033,gdp_channel,Transfers to households,0.06638458389401
+B4,2033,gdp_channel,Total,-0.021659218213189998
+B4,2033,co_benefit,air pollution deaths averted,504.3678804794214
+B4,2033,co_benefit,"ambient PM2.5, baseline, µg/m3",24.46999097057668
+B4,2033,co_benefit,"ambient PM2.5, policy, µg/m3",24.14126662305847
+B4,2033,co_benefit,"household air pollution deaths, change",1.3063203102556145
+B4,2033,co_benefit,"health spending saved, USD m",9.896312397705174
+B4,2033,co_benefit,"working days lost averted, million",0.12837709113734774
+B4,2033,co_benefit,road deaths averted,188.16965003457335
+B4,2033,co_benefit,"welfare: climate, % of GDP",0.15190648449077002
+B4,2033,co_benefit,"welfare: air quality, % of GDP",0.10773487329969
+B4,2033,co_benefit,"welfare: road transport, % of GDP",0.09846097114527
+B4,2033,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01523726659066
+B4,2033,co_benefit,"welfare: total, % of GDP",0.34286506234507
+B4,2034,key,"carbon price, USD/tCO2",0.0
+B4,2034,key,"effective carbon price, USD/tCO2",0.0
+B4,2034,key,"energy CO2 (CPAT), %",-4.369202539305617
+B4,2034,key,"real GDP, %",-0.02165921821318806
+B4,2034,key,"new revenue, USD bn",2.6291359145329896
+B4,2034,key,"new revenue, % of GDP",1.0109206587072235
+B4,2034,key,"consumer subsidies saved, USD bn",0.4020799051011354
+B4,2034,key,"energy imports, USD bn",-0.845992344399547
+B4,2034,key,"national welfare, % of GDP",0.34232893667515
+B4,2034,key,air pollution deaths averted,513.1119476072097
+B4,2034,key,road deaths averted,185.6788753574674
+B4,2034,gdp_channel,The tax itself (higher prices),-0.47456080303999
+B4,2034,gdp_channel,Labor tax cuts,0.07020279448054
+B4,2034,gdp_channel,Corporate tax cuts,0.0
+B4,2034,gdp_channel,Public investment,0.36047935886026
+B4,2034,gdp_channel,Public goods and services,0.0
+B4,2034,gdp_channel,Transfers to households,0.06776679038154
+B4,2034,gdp_channel,Total,0.023888140682349998
+B4,2034,co_benefit,air pollution deaths averted,513.1119476072097
+B4,2034,co_benefit,"ambient PM2.5, baseline, µg/m3",24.58578298895494
+B4,2034,co_benefit,"ambient PM2.5, policy, µg/m3",24.25182505508385
+B4,2034,co_benefit,"household air pollution deaths, change",1.3300550033989111
+B4,2034,co_benefit,"health spending saved, USD m",10.212677738858815
+B4,2034,co_benefit,"working days lost averted, million",0.1310365464134533
+B4,2034,co_benefit,road deaths averted,185.6788753574674
+B4,2034,co_benefit,"welfare: climate, % of GDP",0.15800710544928
+B4,2034,co_benefit,"welfare: air quality, % of GDP",0.10817415889679001
+B4,2034,co_benefit,"welfare: road transport, % of GDP",0.09846371732085
+B4,2034,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.022316044991780002
+B4,2034,co_benefit,"welfare: total, % of GDP",0.34232893667515
+B4,2035,key,"carbon price, USD/tCO2",0.0
+B4,2035,key,"effective carbon price, USD/tCO2",0.0
+B4,2035,key,"energy CO2 (CPAT), %",-4.471313181481706
+B4,2035,key,"real GDP, %",0.02388814068234879
+B4,2035,key,"new revenue, USD bn",2.6779238529085623
+B4,2035,key,"new revenue, % of GDP",0.9978881440695447
+B4,2035,key,"consumer subsidies saved, USD bn",0.4068943571322934
+B4,2035,key,"energy imports, USD bn",-0.8746548139198809
+B4,2035,key,"national welfare, % of GDP",0.33949961021796
+B4,2035,key,air pollution deaths averted,514.5801154914816
+B4,2035,key,road deaths averted,183.11622880932555
+B4,2035,gdp_channel,The tax itself (higher prices),-0.43522768896195
+B4,2035,gdp_channel,Labor tax cuts,0.06828645536545
+B4,2035,gdp_channel,Corporate tax cuts,0.0
+B4,2035,gdp_channel,Public investment,0.37824542169285996
+B4,2035,gdp_channel,Public goods and services,0.0
+B4,2035,gdp_channel,Transfers to households,0.06671619785772
+B4,2035,gdp_channel,Total,0.07802038595408001
+B4,2035,co_benefit,air pollution deaths averted,514.5801154914816
+B4,2035,co_benefit,"ambient PM2.5, baseline, µg/m3",24.69939396636171
+B4,2035,co_benefit,"ambient PM2.5, policy, µg/m3",24.362486509246168
+B4,2035,co_benefit,"household air pollution deaths, change",1.3407516265677941
+B4,2035,co_benefit,"health spending saved, USD m",10.349965982597269
+B4,2035,co_benefit,"working days lost averted, million",0.13279808827635273
+B4,2035,co_benefit,road deaths averted,183.11622880932555
+B4,2035,co_benefit,"welfare: climate, % of GDP",0.16392667224093999
+B4,2035,co_benefit,"welfare: air quality, % of GDP",0.1066313533078
+B4,2035,co_benefit,"welfare: road transport, % of GDP",0.09834908774331
+B4,2035,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.02940750307409
+B4,2035,co_benefit,"welfare: total, % of GDP",0.33949961021796
+B4,2036,key,"carbon price, USD/tCO2",0.0
+B4,2036,key,"effective carbon price, USD/tCO2",0.0
+B4,2036,key,"energy CO2 (CPAT), %",-4.567184674294678
+B4,2036,key,"real GDP, %",0.07802038595408067
+B4,2036,key,"new revenue, USD bn",2.7295369555272018
+B4,2036,key,"new revenue, % of GDP",0.9860722659866283
+B4,2036,key,"consumer subsidies saved, USD bn",0.41127950383443024
+B4,2036,key,"energy imports, USD bn",-0.9027242795060774
+B4,2036,key,"national welfare, % of GDP",0.33648526093441
+B4,2036,key,air pollution deaths averted,514.980703318817
+B4,2036,key,road deaths averted,179.90838774839085
+B4,2036,gdp_channel,The tax itself (higher prices),-0.38584312866128
+B4,2036,gdp_channel,Labor tax cuts,0.06798422124978999
+B4,2036,gdp_channel,Corporate tax cuts,0.0
+B4,2036,gdp_channel,Public investment,0.41989620158159
+B4,2036,gdp_channel,Public goods and services,0.0
+B4,2036,gdp_channel,Transfers to households,0.06692761963998
+B4,2036,gdp_channel,Total,0.16896491381009
+B4,2036,co_benefit,air pollution deaths averted,514.980703318817
+B4,2036,co_benefit,"ambient PM2.5, baseline, µg/m3",24.810563522696963
+B4,2036,co_benefit,"ambient PM2.5, policy, µg/m3",24.471386690534025
+B4,2036,co_benefit,"household air pollution deaths, change",1.3441980985164719
+B4,2036,co_benefit,"health spending saved, USD m",10.462853152266007
+B4,2036,co_benefit,"working days lost averted, million",0.1342851649122853
+B4,2036,co_benefit,road deaths averted,179.90838774839085
+B4,2036,co_benefit,"welfare: climate, % of GDP",0.16985766301862
+B4,2036,co_benefit,"welfare: air quality, % of GDP",0.10489917658813999
+B4,2036,co_benefit,"welfare: road transport, % of GDP",0.09781935010064
+B4,2036,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.03609092877299
+B4,2036,co_benefit,"welfare: total, % of GDP",0.33648526093441
+B4,2037,key,"carbon price, USD/tCO2",0.0
+B4,2037,key,"effective carbon price, USD/tCO2",0.0
+B4,2037,key,"energy CO2 (CPAT), %",-4.650604879426512
+B4,2037,key,"real GDP, %",0.16896491381008794
+B4,2037,key,"new revenue, USD bn",2.7834796994637587
+B4,2037,key,"new revenue, % of GDP",0.9752153478036273
+B4,2037,key,"consumer subsidies saved, USD bn",0.4141312334099557
+B4,2037,key,"energy imports, USD bn",-0.9289894412825614
+B4,2037,key,"national welfare, % of GDP",0.33265142472390996
+B4,2037,key,air pollution deaths averted,513.9512996427261
+B4,2037,key,road deaths averted,175.49107584873036
+B4,2037,gdp_channel,The tax itself (higher prices),-0.34156388460684
+B4,2037,gdp_channel,Labor tax cuts,0.06769736791625
+B4,2037,gdp_channel,Corporate tax cuts,0.0
+B4,2037,gdp_channel,Public investment,0.46723787374020004
+B4,2037,gdp_channel,Public goods and services,0.0
+B4,2037,gdp_channel,Transfers to households,0.06567792698084
+B4,2037,gdp_channel,Total,0.25904928403044997
+B4,2037,co_benefit,air pollution deaths averted,513.9512996427261
+B4,2037,co_benefit,"ambient PM2.5, baseline, µg/m3",24.919031330672457
+B4,2037,co_benefit,"ambient PM2.5, policy, µg/m3",24.57998202572406
+B4,2037,co_benefit,"household air pollution deaths, change",1.3340592531430957
+B4,2037,co_benefit,"health spending saved, USD m",10.566235115706263
+B4,2037,co_benefit,"working days lost averted, million",0.13481177254419588
+B4,2037,co_benefit,road deaths averted,175.49107584873036
+B4,2037,co_benefit,"welfare: climate, % of GDP",0.17550244534181
+B4,2037,co_benefit,"welfare: air quality, % of GDP",0.10317708780176
+B4,2037,co_benefit,"welfare: road transport, % of GDP",0.09654956836379
+B4,2037,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.04257767678345
+B4,2037,co_benefit,"welfare: total, % of GDP",0.33265142472390996
+B4,2038,key,"carbon price, USD/tCO2",0.0
+B4,2038,key,"effective carbon price, USD/tCO2",0.0
+B4,2038,key,"energy CO2 (CPAT), %",-4.728603650267416
+B4,2038,key,"real GDP, %",0.2590492840304437
+B4,2038,key,"new revenue, USD bn",2.8393425876678
+B4,2038,key,"new revenue, % of GDP",0.9651161956341343
+B4,2038,key,"consumer subsidies saved, USD bn",0.4166559418398938
+B4,2038,key,"energy imports, USD bn",-0.954578145900204
+B4,2038,key,"national welfare, % of GDP",0.32961593870796
+B4,2038,key,air pollution deaths averted,516.4299558868435
+B4,2038,key,road deaths averted,169.45343253894953
+B4,2038,gdp_channel,The tax itself (higher prices),-0.3055045375575
+B4,2038,gdp_channel,Labor tax cuts,0.06673085043483
+B4,2038,gdp_channel,Corporate tax cuts,0.0
+B4,2038,gdp_channel,Public investment,0.5183595446042
+B4,2038,gdp_channel,Public goods and services,0.0
+B4,2038,gdp_channel,Transfers to households,0.06492227660434
+B4,2038,gdp_channel,Total,0.34450813408587
+B4,2038,co_benefit,air pollution deaths averted,516.4299558868435
+B4,2038,co_benefit,"ambient PM2.5, baseline, µg/m3",25.02454750297508
+B4,2038,co_benefit,"ambient PM2.5, policy, µg/m3",24.685810840838116
+B4,2038,co_benefit,"household air pollution deaths, change",1.3192862810766428
+B4,2038,co_benefit,"health spending saved, USD m",10.780541455777211
+B4,2038,co_benefit,"working days lost averted, million",0.13525037408669666
+B4,2038,co_benefit,road deaths averted,169.45343253894953
+B4,2038,co_benefit,"welfare: climate, % of GDP",0.18118201390276
+B4,2038,co_benefit,"welfare: air quality, % of GDP",0.10266006038668
+B4,2038,co_benefit,"welfare: road transport, % of GDP",0.09431788050187
+B4,2038,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.048544016083359995
+B4,2038,co_benefit,"welfare: total, % of GDP",0.32961593870796
+B4,2039,key,"carbon price, USD/tCO2",0.0
+B4,2039,key,"effective carbon price, USD/tCO2",0.0
+B4,2039,key,"energy CO2 (CPAT), %",-4.802566898177652
+B4,2039,key,"real GDP, %",0.34450813408588576
+B4,2039,key,"new revenue, USD bn",2.897526239959354
+B4,2039,key,"new revenue, % of GDP",0.9558620357282523
+B4,2039,key,"consumer subsidies saved, USD bn",0.41907152115632923
+B4,2039,key,"energy imports, USD bn",-0.9797252852499672
+B4,2039,key,"national welfare, % of GDP",0.32618870857307997
+B4,2039,key,air pollution deaths averted,518.9332934529208
+B4,2039,key,road deaths averted,161.7600687400518
+B4,2039,gdp_channel,The tax itself (higher prices),-0.2763310277649
+B4,2039,gdp_channel,Labor tax cuts,0.06637800069857999
+B4,2039,gdp_channel,Corporate tax cuts,0.0
+B4,2039,gdp_channel,Public investment,0.56164070218482
+B4,2039,gdp_channel,Public goods and services,0.0
+B4,2039,gdp_channel,Transfers to households,0.06416947209828
+B4,2039,gdp_channel,Total,0.41585714721679
+B4,2039,co_benefit,air pollution deaths averted,518.9332934529208
+B4,2039,co_benefit,"ambient PM2.5, baseline, µg/m3",25.126986914275765
+B4,2039,co_benefit,"ambient PM2.5, policy, µg/m3",24.78850264374621
+B4,2039,co_benefit,"household air pollution deaths, change",1.3010160696647972
+B4,2039,co_benefit,"health spending saved, USD m",11.003964464990531
+B4,2039,co_benefit,"working days lost averted, million",0.13569952594295517
+B4,2039,co_benefit,road deaths averted,161.7600687400518
+B4,2039,co_benefit,"welfare: climate, % of GDP",0.18695364725478
+B4,2039,co_benefit,"welfare: air quality, % of GDP",0.10216659856792001
+B4,2039,co_benefit,"welfare: road transport, % of GDP",0.09107673457303
+B4,2039,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.05400827182264
+B4,2039,co_benefit,"welfare: total, % of GDP",0.32618870857307997
+B4,2040,key,"carbon price, USD/tCO2",0.0
+B4,2040,key,"effective carbon price, USD/tCO2",0.0
+B4,2040,key,"energy CO2 (CPAT), %",-4.875117486229019
+B4,2040,key,"real GDP, %",0.41585714721679157
+B4,2040,key,"new revenue, USD bn",2.9578391687493113
+B4,2040,key,"new revenue, % of GDP",0.9473384539170117
+B4,2040,key,"consumer subsidies saved, USD bn",0.4217474582670366
+B4,2040,key,"energy imports, USD bn",-1.0048571447174774
+B4,2040,key,"national welfare, % of GDP",0.32267988472254
+B4,2040,key,air pollution deaths averted,522.3524481400171
+B4,2040,key,road deaths averted,152.4581510390699
+B4,2040,gdp_channel,The tax itself (higher prices),-0.25753321746269997
+B4,2040,gdp_channel,Labor tax cuts,0.06551233586796
+B4,2040,gdp_channel,Corporate tax cuts,0.0
+B4,2040,gdp_channel,Public investment,0.59937296232723
+B4,2040,gdp_channel,Public goods and services,0.0
+B4,2040,gdp_channel,Transfers to households,0.06387759134958
+B4,2040,gdp_channel,Total,0.47122967208208
+B4,2040,co_benefit,air pollution deaths averted,522.3524481400171
+B4,2040,co_benefit,"ambient PM2.5, baseline, µg/m3",25.22613170976059
+B4,2040,co_benefit,"ambient PM2.5, policy, µg/m3",24.88725054151563
+B4,2040,co_benefit,"household air pollution deaths, change",1.2816951410209185
+B4,2040,co_benefit,"health spending saved, USD m",11.242274093489414
+B4,2040,co_benefit,"working days lost averted, million",0.13639792451695726
+B4,2040,co_benefit,road deaths averted,152.4581510390699
+B4,2040,co_benefit,"welfare: climate, % of GDP",0.19293147496783
+B4,2040,co_benefit,"welfare: air quality, % of GDP",0.1018701547072
+B4,2040,co_benefit,"welfare: road transport, % of GDP",0.08683347635317
+B4,2040,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.05895522130565999
+B4,2040,co_benefit,"welfare: total, % of GDP",0.32267988472254
+B4,2041,key,"carbon price, USD/tCO2",0.0
+B4,2041,key,"effective carbon price, USD/tCO2",0.0
+B4,2041,key,"energy CO2 (CPAT), %",-4.947651201010094
+B4,2041,key,"real GDP, %",0.4712296720820852
+B4,2041,key,"new revenue, USD bn",3.0203093131345096
+B4,2041,key,"new revenue, % of GDP",0.9391712895067819
+B4,2041,key,"consumer subsidies saved, USD bn",0.4249039867240181
+B4,2041,key,"energy imports, USD bn",-1.030287326533741
+B4,2041,key,"national welfare, % of GDP",0.31918203399194
+B4,2041,key,air pollution deaths averted,524.7879563590625
+B4,2041,key,road deaths averted,141.93529386950468
+B4,2041,gdp_channel,The tax itself (higher prices),-0.24897456732158998
+B4,2041,gdp_channel,Labor tax cuts,0.06525415324148
+B4,2041,gdp_channel,Corporate tax cuts,0.0
+B4,2041,gdp_channel,Public investment,0.62309286059364
+B4,2041,gdp_channel,Public goods and services,0.0
+B4,2041,gdp_channel,Transfers to households,0.06325516336406001
+B4,2041,gdp_channel,Total,0.5026276098776
+B4,2041,co_benefit,air pollution deaths averted,524.7879563590625
+B4,2041,co_benefit,"ambient PM2.5, baseline, µg/m3",25.3240480455478
+B4,2041,co_benefit,"ambient PM2.5, policy, µg/m3",24.98392645449244
+B4,2041,co_benefit,"household air pollution deaths, change",1.2762096121575723
+B4,2041,co_benefit,"health spending saved, USD m",11.283424722479822
+B4,2041,co_benefit,"working days lost averted, million",0.13683593211593478
+B4,2041,co_benefit,road deaths averted,141.93529386950468
+B4,2041,co_benefit,"welfare: climate, % of GDP",0.19911897418085
+B4,2041,co_benefit,"welfare: air quality, % of GDP",0.10145199964049
+B4,2041,co_benefit,"welfare: road transport, % of GDP",0.08199255826083
+B4,2041,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.06338149809023
+B4,2041,co_benefit,"welfare: total, % of GDP",0.31918203399194
+B4,2025,revenue,New revenue,0.0
+B4,2025,revenue,of which consumer subsidies saved,0.0
+B4,2025,revenue,Labor tax cuts,0.0
+B4,2025,revenue,Corporate tax cuts,0.0
+B4,2025,revenue,Public investment,0.0
+B4,2025,revenue,Public goods and services,0.0
+B4,2025,revenue,Transfers to households,0.0
+B4,2025,revenue,Deficit reduction,0.0
+B4,2026,revenue,New revenue,0.0
+B4,2026,revenue,of which consumer subsidies saved,0.0
+B4,2026,revenue,Labor tax cuts,0.0
+B4,2026,revenue,Corporate tax cuts,0.0
+B4,2026,revenue,Public investment,0.0
+B4,2026,revenue,Public goods and services,0.0
+B4,2026,revenue,Transfers to households,0.0
+B4,2026,revenue,Deficit reduction,0.0
+B4,2027,revenue,New revenue,0.4872347311655389
+B4,2027,revenue,of which consumer subsidies saved,0.0504170591260463
+B4,2027,revenue,Labor tax cuts,0.14617041934966168
+B4,2027,revenue,Corporate tax cuts,0.0
+B4,2027,revenue,Public investment,0.24361736558276945
+B4,2027,revenue,Public goods and services,0.0
+B4,2027,revenue,Transfers to households,0.09744694623310778
+B4,2027,revenue,Deficit reduction,0.0
+B4,2028,revenue,New revenue,0.9742624405789724
+B4,2028,revenue,of which consumer subsidies saved,0.12879110452256465
+B4,2028,revenue,Labor tax cuts,0.2922787321736917
+B4,2028,revenue,Corporate tax cuts,0.0
+B4,2028,revenue,Public investment,0.4871312202894862
+B4,2028,revenue,Public goods and services,0.0
+B4,2028,revenue,Transfers to households,0.19485248811579445
+B4,2028,revenue,Deficit reduction,0.0
+B4,2029,revenue,New revenue,1.479825777569084
+B4,2029,revenue,of which consumer subsidies saved,0.20297964536748442
+B4,2029,revenue,Labor tax cuts,0.44394773327072523
+B4,2029,revenue,Corporate tax cuts,0.0
+B4,2029,revenue,Public investment,0.739912888784542
+B4,2029,revenue,Public goods and services,0.0
+B4,2029,revenue,Transfers to households,0.2959651555138168
+B4,2029,revenue,Deficit reduction,0.0
+B4,2030,revenue,New revenue,1.979946285132207
+B4,2030,revenue,of which consumer subsidies saved,0.2795357065596418
+B4,2030,revenue,Labor tax cuts,0.5939838855396621
+B4,2030,revenue,Corporate tax cuts,0.0
+B4,2030,revenue,Public investment,0.9899731425661035
+B4,2030,revenue,Public goods and services,0.0
+B4,2030,revenue,Transfers to households,0.3959892570264414
+B4,2030,revenue,Deficit reduction,0.0
+B4,2031,revenue,New revenue,2.4857549916385544
+B4,2031,revenue,of which consumer subsidies saved,0.3532987957291698
+B4,2031,revenue,Labor tax cuts,0.7457264974915663
+B4,2031,revenue,Corporate tax cuts,0.0
+B4,2031,revenue,Public investment,1.2428774958192772
+B4,2031,revenue,Public goods and services,0.0
+B4,2031,revenue,Transfers to households,0.49715099832771087
+B4,2031,revenue,Deficit reduction,0.0
+B4,2032,revenue,New revenue,2.539187262501804
+B4,2032,revenue,of which consumer subsidies saved,0.3894670582788722
+B4,2032,revenue,Labor tax cuts,0.7617561787505411
+B4,2032,revenue,Corporate tax cuts,0.0
+B4,2032,revenue,Public investment,1.269593631250902
+B4,2032,revenue,Public goods and services,0.0
+B4,2032,revenue,Transfers to households,0.5078374525003607
+B4,2032,revenue,Deficit reduction,0.0
+B4,2033,revenue,New revenue,2.5822544216589223
+B4,2033,revenue,of which consumer subsidies saved,0.3958235859133993
+B4,2033,revenue,Labor tax cuts,0.7746763264976767
+B4,2033,revenue,Corporate tax cuts,0.0
+B4,2033,revenue,Public investment,1.2911272108294611
+B4,2033,revenue,Public goods and services,0.0
+B4,2033,revenue,Transfers to households,0.5164508843317844
+B4,2033,revenue,Deficit reduction,0.0
+B4,2034,revenue,New revenue,2.6291359145329896
+B4,2034,revenue,of which consumer subsidies saved,0.4020799051011354
+B4,2034,revenue,Labor tax cuts,0.7887407743598969
+B4,2034,revenue,Corporate tax cuts,0.0
+B4,2034,revenue,Public investment,1.3145679572664948
+B4,2034,revenue,Public goods and services,0.0
+B4,2034,revenue,Transfers to households,0.5258271829065979
+B4,2034,revenue,Deficit reduction,0.0
+B4,2035,revenue,New revenue,2.6779238529085623
+B4,2035,revenue,of which consumer subsidies saved,0.4068943571322934
+B4,2035,revenue,Labor tax cuts,0.8033771558725686
+B4,2035,revenue,Corporate tax cuts,0.0
+B4,2035,revenue,Public investment,1.338961926454281
+B4,2035,revenue,Public goods and services,0.0
+B4,2035,revenue,Transfers to households,0.5355847705817125
+B4,2035,revenue,Deficit reduction,0.0
+B4,2036,revenue,New revenue,2.7295369555272018
+B4,2036,revenue,of which consumer subsidies saved,0.41127950383443024
+B4,2036,revenue,Labor tax cuts,0.8188610866581605
+B4,2036,revenue,Corporate tax cuts,0.0
+B4,2036,revenue,Public investment,1.364768477763601
+B4,2036,revenue,Public goods and services,0.0
+B4,2036,revenue,Transfers to households,0.5459073911054404
+B4,2036,revenue,Deficit reduction,0.0
+B4,2037,revenue,New revenue,2.7834796994637587
+B4,2037,revenue,of which consumer subsidies saved,0.4141312334099557
+B4,2037,revenue,Labor tax cuts,0.8350439098391276
+B4,2037,revenue,Corporate tax cuts,0.0
+B4,2037,revenue,Public investment,1.3917398497318794
+B4,2037,revenue,Public goods and services,0.0
+B4,2037,revenue,Transfers to households,0.5566959398927517
+B4,2037,revenue,Deficit reduction,0.0
+B4,2038,revenue,New revenue,2.8393425876678
+B4,2038,revenue,of which consumer subsidies saved,0.4166559418398938
+B4,2038,revenue,Labor tax cuts,0.85180277630034
+B4,2038,revenue,Corporate tax cuts,0.0
+B4,2038,revenue,Public investment,1.4196712938338998
+B4,2038,revenue,Public goods and services,0.0
+B4,2038,revenue,Transfers to households,0.56786851753356
+B4,2038,revenue,Deficit reduction,0.0
+B4,2039,revenue,New revenue,2.897526239959354
+B4,2039,revenue,of which consumer subsidies saved,0.41907152115632923
+B4,2039,revenue,Labor tax cuts,0.8692578719878062
+B4,2039,revenue,Corporate tax cuts,0.0
+B4,2039,revenue,Public investment,1.448763119979677
+B4,2039,revenue,Public goods and services,0.0
+B4,2039,revenue,Transfers to households,0.5795052479918709
+B4,2039,revenue,Deficit reduction,0.0
+B4,2040,revenue,New revenue,2.9578391687493113
+B4,2040,revenue,of which consumer subsidies saved,0.4217474582670366
+B4,2040,revenue,Labor tax cuts,0.8873517506247934
+B4,2040,revenue,Corporate tax cuts,0.0
+B4,2040,revenue,Public investment,1.4789195843746556
+B4,2040,revenue,Public goods and services,0.0
+B4,2040,revenue,Transfers to households,0.5915678337498622
+B4,2040,revenue,Deficit reduction,0.0
+B4,2041,revenue,New revenue,3.0203093131345096
+B4,2041,revenue,of which consumer subsidies saved,0.4249039867240181
+B4,2041,revenue,Labor tax cuts,0.9060927939403528
+B4,2041,revenue,Corporate tax cuts,0.0
+B4,2041,revenue,Public investment,1.5101546565672548
+B4,2041,revenue,Public goods and services,0.0
+B4,2041,revenue,Transfers to households,0.6040618626269019
+B4,2041,revenue,Deficit reduction,0.0
+C1,2025,key,"carbon price, USD/tCO2",0.0
+C1,2025,key,"effective carbon price, USD/tCO2",0.0
+C1,2025,key,"energy CO2 (CPAT), %",0.0
+C1,2025,key,"real GDP, %",0.0
+C1,2025,key,"new revenue, USD bn",0.0
+C1,2025,key,"new revenue, % of GDP",0.0
+C1,2025,key,"consumer subsidies saved, USD bn",0.0
+C1,2025,key,"energy imports, USD bn",0.0
+C1,2025,key,"national welfare, % of GDP",0.0
+C1,2025,key,air pollution deaths averted,0.0
+C1,2025,key,road deaths averted,0.0
+C1,2025,gdp_channel,The tax itself (higher prices),-0.0
+C1,2025,gdp_channel,Labor tax cuts,0.0
+C1,2025,gdp_channel,Corporate tax cuts,0.0
+C1,2025,gdp_channel,Public investment,0.0
+C1,2025,gdp_channel,Public goods and services,0.0
+C1,2025,gdp_channel,Transfers to households,0.0
+C1,2025,gdp_channel,Total,0.0
+C1,2025,co_benefit,air pollution deaths averted,0.0
+C1,2025,co_benefit,"ambient PM2.5, baseline, µg/m3",23.078592626340026
+C1,2025,co_benefit,"ambient PM2.5, policy, µg/m3",23.078592626340026
+C1,2025,co_benefit,"household air pollution deaths, change",0.0
+C1,2025,co_benefit,"health spending saved, USD m",0.0
+C1,2025,co_benefit,"working days lost averted, million",0.0
+C1,2025,co_benefit,road deaths averted,0.0
+C1,2025,co_benefit,"welfare: climate, % of GDP",0.0
+C1,2025,co_benefit,"welfare: air quality, % of GDP",0.0
+C1,2025,co_benefit,"welfare: road transport, % of GDP",0.0
+C1,2025,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+C1,2025,co_benefit,"welfare: total, % of GDP",0.0
+C1,2026,key,"carbon price, USD/tCO2",0.0
+C1,2026,key,"effective carbon price, USD/tCO2",0.0
+C1,2026,key,"energy CO2 (CPAT), %",0.0
+C1,2026,key,"real GDP, %",0.0
+C1,2026,key,"new revenue, USD bn",0.0
+C1,2026,key,"new revenue, % of GDP",0.0
+C1,2026,key,"consumer subsidies saved, USD bn",0.0
+C1,2026,key,"energy imports, USD bn",0.0
+C1,2026,key,"national welfare, % of GDP",0.0
+C1,2026,key,air pollution deaths averted,0.0
+C1,2026,key,road deaths averted,0.0
+C1,2026,gdp_channel,The tax itself (higher prices),-0.0
+C1,2026,gdp_channel,Labor tax cuts,0.0
+C1,2026,gdp_channel,Corporate tax cuts,0.0
+C1,2026,gdp_channel,Public investment,0.0
+C1,2026,gdp_channel,Public goods and services,0.0
+C1,2026,gdp_channel,Transfers to households,0.0
+C1,2026,gdp_channel,Total,0.0
+C1,2026,co_benefit,air pollution deaths averted,0.0
+C1,2026,co_benefit,"ambient PM2.5, baseline, µg/m3",22.75085597072802
+C1,2026,co_benefit,"ambient PM2.5, policy, µg/m3",22.75085597072802
+C1,2026,co_benefit,"household air pollution deaths, change",0.0
+C1,2026,co_benefit,"health spending saved, USD m",0.0
+C1,2026,co_benefit,"working days lost averted, million",0.0
+C1,2026,co_benefit,road deaths averted,0.0
+C1,2026,co_benefit,"welfare: climate, % of GDP",0.0
+C1,2026,co_benefit,"welfare: air quality, % of GDP",0.0
+C1,2026,co_benefit,"welfare: road transport, % of GDP",0.0
+C1,2026,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+C1,2026,co_benefit,"welfare: total, % of GDP",0.0
+C1,2027,key,"carbon price, USD/tCO2",0.0
+C1,2027,key,"effective carbon price, USD/tCO2",0.0
+C1,2027,key,"energy CO2 (CPAT), %",0.0
+C1,2027,key,"real GDP, %",0.0
+C1,2027,key,"new revenue, USD bn",0.0
+C1,2027,key,"new revenue, % of GDP",0.0
+C1,2027,key,"consumer subsidies saved, USD bn",0.0
+C1,2027,key,"energy imports, USD bn",0.0
+C1,2027,key,"national welfare, % of GDP",0.0
+C1,2027,key,air pollution deaths averted,0.0
+C1,2027,key,road deaths averted,0.0
+C1,2027,gdp_channel,The tax itself (higher prices),-0.0
+C1,2027,gdp_channel,Labor tax cuts,0.0
+C1,2027,gdp_channel,Corporate tax cuts,0.0
+C1,2027,gdp_channel,Public investment,0.0
+C1,2027,gdp_channel,Public goods and services,0.0
+C1,2027,gdp_channel,Transfers to households,0.0
+C1,2027,gdp_channel,Total,0.0
+C1,2027,co_benefit,air pollution deaths averted,0.0
+C1,2027,co_benefit,"ambient PM2.5, baseline, µg/m3",23.343433822223584
+C1,2027,co_benefit,"ambient PM2.5, policy, µg/m3",23.343433822223584
+C1,2027,co_benefit,"household air pollution deaths, change",0.0
+C1,2027,co_benefit,"health spending saved, USD m",0.0
+C1,2027,co_benefit,"working days lost averted, million",0.0
+C1,2027,co_benefit,road deaths averted,0.0
+C1,2027,co_benefit,"welfare: climate, % of GDP",0.0
+C1,2027,co_benefit,"welfare: air quality, % of GDP",0.0
+C1,2027,co_benefit,"welfare: road transport, % of GDP",0.0
+C1,2027,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+C1,2027,co_benefit,"welfare: total, % of GDP",0.0
+C1,2028,key,"carbon price, USD/tCO2",0.0
+C1,2028,key,"effective carbon price, USD/tCO2",0.0
+C1,2028,key,"energy CO2 (CPAT), %",-0.5550416504530142
+C1,2028,key,"real GDP, %",0.0
+C1,2028,key,"new revenue, USD bn",-0.0035211432989081005
+C1,2028,key,"new revenue, % of GDP",-0.0016466219090057956
+C1,2028,key,"consumer subsidies saved, USD bn",0.001442423777974909
+C1,2028,key,"energy imports, USD bn",-0.0469254111092964
+C1,2028,key,"national welfare, % of GDP",0.03733288400491
+C1,2028,key,air pollution deaths averted,76.93135725012951
+C1,2028,key,road deaths averted,0.0
+C1,2028,gdp_channel,The tax itself (higher prices),-0.0
+C1,2028,gdp_channel,Labor tax cuts,0.0
+C1,2028,gdp_channel,Corporate tax cuts,0.0
+C1,2028,gdp_channel,Public investment,0.0
+C1,2028,gdp_channel,Public goods and services,0.0
+C1,2028,gdp_channel,Transfers to households,0.0
+C1,2028,gdp_channel,Total,0.0
+C1,2028,co_benefit,air pollution deaths averted,76.93135725012951
+C1,2028,co_benefit,"ambient PM2.5, baseline, µg/m3",23.62178089534901
+C1,2028,co_benefit,"ambient PM2.5, policy, µg/m3",23.569218490747627
+C1,2028,co_benefit,"household air pollution deaths, change",0.24829790290834808
+C1,2028,co_benefit,"health spending saved, USD m",1.4045406120492316
+C1,2028,co_benefit,"working days lost averted, million",0.02001447226661071
+C1,2028,co_benefit,road deaths averted,0.0
+C1,2028,co_benefit,"welfare: climate, % of GDP",0.02260912788757
+C1,2028,co_benefit,"welfare: air quality, % of GDP",0.01623071634729
+C1,2028,co_benefit,"welfare: road transport, % of GDP",0.0
+C1,2028,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0015069602299595502
+C1,2028,co_benefit,"welfare: total, % of GDP",0.03733288400491
+C1,2029,key,"carbon price, USD/tCO2",0.0
+C1,2029,key,"effective carbon price, USD/tCO2",0.0
+C1,2029,key,"energy CO2 (CPAT), %",-0.8037173186242974
+C1,2029,key,"real GDP, %",0.0
+C1,2029,key,"new revenue, USD bn",-0.008063848021654848
+C1,2029,key,"new revenue, % of GDP",-0.003646650866001065
+C1,2029,key,"consumer subsidies saved, USD bn",0.0024054075040312456
+C1,2029,key,"energy imports, USD bn",-0.0760430383859822
+C1,2029,key,"national welfare, % of GDP",0.06592085267923
+C1,2029,key,air pollution deaths averted,150.2814656302871
+C1,2029,key,road deaths averted,0.0
+C1,2029,gdp_channel,The tax itself (higher prices),0.0006092501063321442
+C1,2029,gdp_channel,Labor tax cuts,-0.00012349664317543466
+C1,2029,gdp_channel,Corporate tax cuts,-0.0
+C1,2029,gdp_channel,Public investment,-0.0005104527917917965
+C1,2029,gdp_channel,Public goods and services,-0.0
+C1,2029,gdp_channel,Transfers to households,-5.2691901088185446e-05
+C1,2029,gdp_channel,Total,-7.739122972327242e-05
+C1,2029,co_benefit,air pollution deaths averted,150.2814656302871
+C1,2029,co_benefit,"ambient PM2.5, baseline, µg/m3",23.837478583196308
+C1,2029,co_benefit,"ambient PM2.5, policy, µg/m3",23.735294985846227
+C1,2029,co_benefit,"household air pollution deaths, change",0.4901190679786396
+C1,2029,co_benefit,"health spending saved, USD m",2.796605047791445
+C1,2029,co_benefit,"working days lost averted, million",0.03911020502618328
+C1,2029,co_benefit,road deaths averted,0.0
+C1,2029,co_benefit,"welfare: climate, % of GDP",0.036933991056409994
+C1,2029,co_benefit,"welfare: air quality, % of GDP",0.03216161936033
+C1,2029,co_benefit,"welfare: road transport, % of GDP",0.0
+C1,2029,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0031747577375060452
+C1,2029,co_benefit,"welfare: total, % of GDP",0.06592085267923
+C1,2030,key,"carbon price, USD/tCO2",0.0
+C1,2030,key,"effective carbon price, USD/tCO2",0.0
+C1,2030,key,"energy CO2 (CPAT), %",-1.1431484238828005
+C1,2030,key,"real GDP, %",-7.739122971361923e-05
+C1,2030,key,"new revenue, USD bn",-0.011534425838066454
+C1,2030,key,"new revenue, % of GDP",-0.0050459817729200645
+C1,2030,key,"consumer subsidies saved, USD bn",0.004283385971578355
+C1,2030,key,"energy imports, USD bn",-0.1095702013826962
+C1,2030,key,"national welfare, % of GDP",0.09717574768043999
+C1,2030,key,air pollution deaths averted,223.32538153725636
+C1,2030,key,road deaths averted,0.0040304637841472
+C1,2030,gdp_channel,The tax itself (higher prices),0.0016328049762542878
+C1,2030,gdp_channel,Labor tax cuts,-0.00027757002786757304
+C1,2030,gdp_channel,Corporate tax cuts,-0.0
+C1,2030,gdp_channel,Public investment,-0.0011802218866994178
+C1,2030,gdp_channel,Public goods and services,-0.0
+C1,2030,gdp_channel,Transfers to households,-0.0001546555605549587
+C1,2030,gdp_channel,Total,2.0357501132338295e-05
+C1,2030,co_benefit,air pollution deaths averted,223.32538153725636
+C1,2030,co_benefit,"ambient PM2.5, baseline, µg/m3",24.03025965747988
+C1,2030,co_benefit,"ambient PM2.5, policy, µg/m3",23.879409548396723
+C1,2030,co_benefit,"household air pollution deaths, change",0.6314186455055051
+C1,2030,co_benefit,"health spending saved, USD m",4.232189963332871
+C1,2030,co_benefit,"working days lost averted, million",0.058032374693114314
+C1,2030,co_benefit,road deaths averted,0.0040304637841472
+C1,2030,co_benefit,"welfare: climate, % of GDP",0.053277429228269994
+C1,2030,co_benefit,"welfare: air quality, % of GDP",0.048528324461020005
+C1,2030,co_benefit,"welfare: road transport, % of GDP",1.9012421446408491e-06
+C1,2030,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.004631907250992729
+C1,2030,co_benefit,"welfare: total, % of GDP",0.09717574768043999
+C1,2031,key,"carbon price, USD/tCO2",0.0
+C1,2031,key,"effective carbon price, USD/tCO2",0.0
+C1,2031,key,"energy CO2 (CPAT), %",-1.456874986318113
+C1,2031,key,"real GDP, %",2.035750112927559e-05
+C1,2031,key,"new revenue, USD bn",-0.015894966364310675
+C1,2031,key,"new revenue, % of GDP",-0.006729199346871073
+C1,2031,key,"consumer subsidies saved, USD bn",0.005333875584983616
+C1,2031,key,"energy imports, USD bn",-0.141191829670874
+C1,2031,key,"national welfare, % of GDP",0.12762439067672998
+C1,2031,key,air pollution deaths averted,296.4911264658645
+C1,2031,key,road deaths averted,0.0008504850484314
+C1,2031,gdp_channel,The tax itself (higher prices),0.0024409268658618726
+C1,2031,gdp_channel,Labor tax cuts,-0.0003865010603259569
+C1,2031,gdp_channel,Corporate tax cuts,-0.0
+C1,2031,gdp_channel,Public investment,-0.0016755082826935886
+C1,2031,gdp_channel,Public goods and services,-0.0
+C1,2031,gdp_channel,Transfers to households,-0.0002649015557138151
+C1,2031,gdp_channel,Total,0.00011401596712851193
+C1,2031,co_benefit,air pollution deaths averted,296.4911264658645
+C1,2031,co_benefit,"ambient PM2.5, baseline, µg/m3",24.23302859859734
+C1,2031,co_benefit,"ambient PM2.5, policy, µg/m3",24.03397917451891
+C1,2031,co_benefit,"household air pollution deaths, change",0.7794160614969314
+C1,2031,co_benefit,"health spending saved, USD m",5.721951559610602
+C1,2031,co_benefit,"working days lost averted, million",0.0769502651797533
+C1,2031,co_benefit,road deaths averted,0.0008504850484314
+C1,2031,co_benefit,"welfare: climate, % of GDP",0.06894873117283
+C1,2031,co_benefit,"welfare: air quality, % of GDP",0.06490930451073
+C1,2031,co_benefit,"welfare: road transport, % of GDP",4.1390260328407546e-07
+C1,2031,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0062340589094380715
+C1,2031,co_benefit,"welfare: total, % of GDP",0.12762439067672998
+C1,2032,key,"carbon price, USD/tCO2",0.0
+C1,2032,key,"effective carbon price, USD/tCO2",0.0
+C1,2032,key,"energy CO2 (CPAT), %",-1.728235269692846
+C1,2032,key,"real GDP, %",0.0001140159671342289
+C1,2032,key,"new revenue, USD bn",-0.01985072462588505
+C1,2032,key,"new revenue, % of GDP",-0.008135617575576192
+C1,2032,key,"consumer subsidies saved, USD bn",0.006489086407374998
+C1,2032,key,"energy imports, USD bn",-0.1706419300180477
+C1,2032,key,"national welfare, % of GDP",0.153595378261
+C1,2032,key,air pollution deaths averted,361.0971798480771
+C1,2032,key,road deaths averted,0.0002240544863525
+C1,2032,gdp_channel,The tax itself (higher prices),0.003264175378532459
+C1,2032,gdp_channel,Labor tax cuts,-0.0004990326187200308
+C1,2032,gdp_channel,Corporate tax cuts,-0.0
+C1,2032,gdp_channel,Public investment,-0.0021917422155418053
+C1,2032,gdp_channel,Public goods and services,-0.0
+C1,2032,gdp_channel,Transfers to households,-0.00037133400435878847
+C1,2032,gdp_channel,Total,0.00020206653991183474
+C1,2032,co_benefit,air pollution deaths averted,361.0971798480771
+C1,2032,co_benefit,"ambient PM2.5, baseline, µg/m3",24.35230115885712
+C1,2032,co_benefit,"ambient PM2.5, policy, µg/m3",24.111255620805263
+C1,2032,co_benefit,"household air pollution deaths, change",0.9519891387227517
+C1,2032,co_benefit,"health spending saved, USD m",7.091772363996483
+C1,2032,co_benefit,"working days lost averted, million",0.09366175352997519
+C1,2032,co_benefit,road deaths averted,0.0002240544863525
+C1,2032,co_benefit,"welfare: climate, % of GDP",0.08294923564142001
+C1,2032,co_benefit,"welfare: air quality, % of GDP",0.07822107545762999
+C1,2032,co_benefit,"welfare: road transport, % of GDP",6.736179798507924e-08
+C1,2032,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.007575000199865867
+C1,2032,co_benefit,"welfare: total, % of GDP",0.153595378261
+C1,2033,key,"carbon price, USD/tCO2",0.0
+C1,2033,key,"effective carbon price, USD/tCO2",0.0
+C1,2033,key,"energy CO2 (CPAT), %",-1.978136141403808
+C1,2033,key,"real GDP, %",0.0002020665399227184
+C1,2033,key,"new revenue, USD bn",-0.023809905566613453
+C1,2033,key,"new revenue, % of GDP",-0.00945014704634652
+C1,2033,key,"consumer subsidies saved, USD bn",0.007602988535503755
+C1,2033,key,"energy imports, USD bn",-0.1988346474911715
+C1,2033,key,"national welfare, % of GDP",0.17831720509079
+C1,2033,key,air pollution deaths averted,423.46579212207894
+C1,2033,key,road deaths averted,-0.0013343717328098
+C1,2033,gdp_channel,The tax itself (higher prices),0.003968220450044451
+C1,2033,gdp_channel,Labor tax cuts,-0.0005864782220677667
+C1,2033,gdp_channel,Corporate tax cuts,-0.0
+C1,2033,gdp_channel,Public investment,-0.0026503546905739905
+C1,2033,gdp_channel,Public goods and services,-0.0
+C1,2033,gdp_channel,Transfers to households,-0.00046749873360684167
+C1,2033,gdp_channel,Total,0.00026388880379585197
+C1,2033,co_benefit,air pollution deaths averted,423.46579212207894
+C1,2033,co_benefit,"ambient PM2.5, baseline, µg/m3",24.46999097057668
+C1,2033,co_benefit,"ambient PM2.5, policy, µg/m3",24.188871430243204
+C1,2033,co_benefit,"household air pollution deaths, change",1.1166631963726559
+C1,2033,co_benefit,"health spending saved, USD m",8.463160131712925
+C1,2033,co_benefit,"working days lost averted, million",0.10977390922951885
+C1,2033,co_benefit,road deaths averted,-0.0013343717328098
+C1,2033,co_benefit,"welfare: climate, % of GDP",0.09636769356297001
+C1,2033,co_benefit,"welfare: air quality, % of GDP",0.09078640952576
+C1,2033,co_benefit,"welfare: road transport, % of GDP",-7.67482868757858e-07
+C1,2033,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.008836130515077822
+C1,2033,co_benefit,"welfare: total, % of GDP",0.17831720509079
+C1,2034,key,"carbon price, USD/tCO2",0.0
+C1,2034,key,"effective carbon price, USD/tCO2",0.0
+C1,2034,key,"energy CO2 (CPAT), %",-2.2104672374284373
+C1,2034,key,"real GDP, %",0.0002638888037864717
+C1,2034,key,"new revenue, USD bn",-0.027775636078128628
+C1,2034,key,"new revenue, % of GDP",-0.010679921172923292
+C1,2034,key,"consumer subsidies saved, USD bn",0.008685049823643567
+C1,2034,key,"energy imports, USD bn",-0.226047689074456
+C1,2034,key,"national welfare, % of GDP",0.20125127541840002
+C1,2034,key,air pollution deaths averted,481.5258227200005
+C1,2034,key,road deaths averted,-0.0037397968162622
+C1,2034,gdp_channel,The tax itself (higher prices),0.00447413236146403
+C1,2034,gdp_channel,Labor tax cuts,-0.0006744126475716612
+C1,2034,gdp_channel,Corporate tax cuts,-0.0
+C1,2034,gdp_channel,Public investment,-0.0031441965523941713
+C1,2034,gdp_channel,Public goods and services,-0.0
+C1,2034,gdp_channel,Transfers to households,-0.0005584360209986869
+C1,2034,gdp_channel,Total,9.708714049951065e-05
+C1,2034,co_benefit,air pollution deaths averted,481.5258227200005
+C1,2034,co_benefit,"ambient PM2.5, baseline, µg/m3",24.58578298895494
+C1,2034,co_benefit,"ambient PM2.5, policy, µg/m3",24.266170578442672
+C1,2034,co_benefit,"household air pollution deaths, change",1.272752968558848
+C1,2034,co_benefit,"health spending saved, USD m",9.770775607545374
+C1,2034,co_benefit,"working days lost averted, million",0.12540359142681026
+C1,2034,co_benefit,road deaths averted,-0.0037397968162622
+C1,2034,co_benefit,"welfare: climate, % of GDP",0.1093822561761
+C1,2034,co_benefit,"welfare: air quality, % of GDP",0.1018930330795
+C1,2034,co_benefit,"welfare: road transport, % of GDP",-2.054192203458993e-06
+C1,2034,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.010021959645
+C1,2034,co_benefit,"welfare: total, % of GDP",0.20125127541840002
+C1,2035,key,"carbon price, USD/tCO2",0.0
+C1,2035,key,"effective carbon price, USD/tCO2",0.0
+C1,2035,key,"energy CO2 (CPAT), %",-2.428162085085739
+C1,2035,key,"real GDP, %",9.70871405048257e-05
+C1,2035,key,"new revenue, USD bn",-0.03174518213644842
+C1,2035,key,"new revenue, % of GDP",-0.011829365816688078
+C1,2035,key,"consumer subsidies saved, USD bn",0.009750111500764432
+C1,2035,key,"energy imports, USD bn",-0.2524949584885986
+C1,2035,key,"national welfare, % of GDP",0.22221864831372998
+C1,2035,key,air pollution deaths averted,534.3239563992387
+C1,2035,key,road deaths averted,-0.0057113626398859
+C1,2035,gdp_channel,The tax itself (higher prices),0.004929752475519181
+C1,2035,gdp_channel,Labor tax cuts,-0.0007522654095591637
+C1,2035,gdp_channel,Corporate tax cuts,-0.0
+C1,2035,gdp_channel,Public investment,-0.0036721745399830147
+C1,2035,gdp_channel,Public goods and services,-0.0
+C1,2035,gdp_channel,Transfers to households,-0.0006434848739388302
+C1,2035,gdp_channel,Total,-0.00013817234796182696
+C1,2035,co_benefit,air pollution deaths averted,534.3239563992387
+C1,2035,co_benefit,"ambient PM2.5, baseline, µg/m3",24.69939396636171
+C1,2035,co_benefit,"ambient PM2.5, policy, µg/m3",24.34259788218447
+C1,2035,co_benefit,"household air pollution deaths, change",1.4201641925176318
+C1,2035,co_benefit,"health spending saved, USD m",10.976731589425981
+C1,2035,co_benefit,"working days lost averted, million",0.14064398081949353
+C1,2035,co_benefit,road deaths averted,-0.0057113626398859
+C1,2035,co_benefit,"welfare: climate, % of GDP",0.12212804044658
+C1,2035,co_benefit,"welfare: air quality, % of GDP",0.11122865122671
+C1,2035,co_benefit,"welfare: road transport, % of GDP",-3.057608442055305e-06
+C1,2035,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01113498575112
+C1,2035,co_benefit,"welfare: total, % of GDP",0.22221864831372998
+C1,2036,key,"carbon price, USD/tCO2",0.0
+C1,2036,key,"effective carbon price, USD/tCO2",0.0
+C1,2036,key,"energy CO2 (CPAT), %",-2.537931906487223
+C1,2036,key,"real GDP, %",-0.00013817234796320577
+C1,2036,key,"new revenue, USD bn",-0.033864855046169394
+C1,2036,key,"new revenue, % of GDP",-0.012234014375612352
+C1,2036,key,"consumer subsidies saved, USD bn",0.010375114655777907
+C1,2036,key,"energy imports, USD bn",-0.2673915011490835
+C1,2036,key,"national welfare, % of GDP",0.23341821385327
+C1,2036,key,air pollution deaths averted,561.8667450912037
+C1,2036,key,road deaths averted,-0.0051399490675976
+C1,2036,gdp_channel,The tax itself (higher prices),0.005278178725470555
+C1,2036,gdp_channel,Labor tax cuts,-0.0008322746431185885
+C1,2036,gdp_channel,Corporate tax cuts,-0.0
+C1,2036,gdp_channel,Public investment,-0.004242550486978766
+C1,2036,gdp_channel,Public goods and services,-0.0
+C1,2036,gdp_channel,Transfers to households,-0.0007235728852113863
+C1,2036,gdp_channel,Total,-0.0005202192898381854
+C1,2036,co_benefit,air pollution deaths averted,561.8667450912037
+C1,2036,co_benefit,"ambient PM2.5, baseline, µg/m3",24.810563522696963
+C1,2036,co_benefit,"ambient PM2.5, policy, µg/m3",24.433420305452728
+C1,2036,co_benefit,"household air pollution deaths, change",1.4952003375270806
+C1,2036,co_benefit,"health spending saved, USD m",11.686281026595225
+C1,2036,co_benefit,"working days lost averted, million",0.14932966571564413
+C1,2036,co_benefit,road deaths averted,-0.0051399490675976
+C1,2036,co_benefit,"welfare: climate, % of GDP",0.12982253203929
+C1,2036,co_benefit,"welfare: air quality, % of GDP",0.1151303268506
+C1,2036,co_benefit,"welfare: road transport, % of GDP",-2.7014759564158393e-06
+C1,2036,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01153194356066
+C1,2036,co_benefit,"welfare: total, % of GDP",0.23341821385327
+C1,2037,key,"carbon price, USD/tCO2",0.0
+C1,2037,key,"effective carbon price, USD/tCO2",0.0
+C1,2037,key,"energy CO2 (CPAT), %",-2.643393753281098
+C1,2037,key,"real GDP, %",-0.0005202192898456914
+C1,2037,key,"new revenue, USD bn",-0.03597600833119213
+C1,2037,key,"new revenue, % of GDP",-0.012604494828558936
+C1,2037,key,"consumer subsidies saved, USD bn",0.011003892604463545
+C1,2037,key,"energy imports, USD bn",-0.2821646773143179
+C1,2037,key,"national welfare, % of GDP",0.24460806555152
+C1,2037,key,air pollution deaths averted,589.1680335121089
+C1,2037,key,road deaths averted,-0.0005293019066812
+C1,2037,gdp_channel,The tax itself (higher prices),0.005267091321069548
+C1,2037,gdp_channel,Labor tax cuts,-0.0008580793286135035
+C1,2037,gdp_channel,Corporate tax cuts,-0.0
+C1,2037,gdp_channel,Public investment,-0.004704307680577537
+C1,2037,gdp_channel,Public goods and services,-0.0
+C1,2037,gdp_channel,Transfers to households,-0.0007818321664259807
+C1,2037,gdp_channel,Total,-0.0010771278545474725
+C1,2037,co_benefit,air pollution deaths averted,589.1680335121089
+C1,2037,co_benefit,"ambient PM2.5, baseline, µg/m3",24.919031330672457
+C1,2037,co_benefit,"ambient PM2.5, policy, µg/m3",24.52186657359193
+C1,2037,co_benefit,"household air pollution deaths, change",1.5635923093158226
+C1,2037,co_benefit,"health spending saved, USD m",12.409430045577778
+C1,2037,co_benefit,"working days lost averted, million",0.15794058090095223
+C1,2037,co_benefit,road deaths averted,-0.0005293019066812
+C1,2037,co_benefit,"welfare: climate, % of GDP",0.13759094072282
+C1,2037,co_benefit,"welfare: air quality, % of GDP",0.11891373830867
+C1,2037,co_benefit,"welfare: road transport, % of GDP",-1.1097602775518965e-07
+C1,2037,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.011896502503939999
+C1,2037,co_benefit,"welfare: total, % of GDP",0.24460806555152
+C1,2038,key,"carbon price, USD/tCO2",0.0
+C1,2038,key,"effective carbon price, USD/tCO2",0.0
+C1,2038,key,"energy CO2 (CPAT), %",-2.745501961170038
+C1,2038,key,"real GDP, %",-0.0010771278545429475
+C1,2038,key,"new revenue, USD bn",-0.03809060758502892
+C1,2038,key,"new revenue, % of GDP",-0.012947314790939525
+C1,2038,key,"consumer subsidies saved, USD bn",0.011640747468200062
+C1,2038,key,"energy imports, USD bn",-0.2968949337234599
+C1,2038,key,"national welfare, % of GDP",0.25711895964923004
+C1,2038,key,air pollution deaths averted,620.2892885355449
+C1,2038,key,road deaths averted,0.0105700450712902
+C1,2038,gdp_channel,The tax itself (higher prices),0.005082178961138852
+C1,2038,gdp_channel,Labor tax cuts,-0.0008740177439533916
+C1,2038,gdp_channel,Corporate tax cuts,-0.0
+C1,2038,gdp_channel,Public investment,-0.005225272391446594
+C1,2038,gdp_channel,Public goods and services,-0.0
+C1,2038,gdp_channel,Transfers to households,-0.0008125542108815504
+C1,2038,gdp_channel,Total,-0.001829665385142684
+C1,2038,co_benefit,air pollution deaths averted,620.2892885355449
+C1,2038,co_benefit,"ambient PM2.5, baseline, µg/m3",25.02454750297508
+C1,2038,co_benefit,"ambient PM2.5, policy, µg/m3",24.607577599004784
+C1,2038,co_benefit,"household air pollution deaths, change",1.6251985855149087
+C1,2038,co_benefit,"health spending saved, USD m",13.27037146556529
+C1,2038,co_benefit,"working days lost averted, million",0.1665172189187296
+C1,2038,co_benefit,road deaths averted,0.0105700450712902
+C1,2038,co_benefit,"welfare: climate, % of GDP",0.14547955609954
+C1,2038,co_benefit,"welfare: air quality, % of GDP",0.12386810299046
+C1,2038,co_benefit,"welfare: road transport, % of GDP",6.113524788617471e-06
+C1,2038,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01223481296556
+C1,2038,co_benefit,"welfare: total, % of GDP",0.25711895964923004
+C1,2039,key,"carbon price, USD/tCO2",0.0
+C1,2039,key,"effective carbon price, USD/tCO2",0.0
+C1,2039,key,"energy CO2 (CPAT), %",-2.8467089241774324
+C1,2039,key,"real GDP, %",-0.0018296653851335165
+C1,2039,key,"new revenue, USD bn",-0.04025659616161465
+C1,2039,key,"new revenue, % of GDP",-0.013280208278310853
+C1,2039,key,"consumer subsidies saved, USD bn",0.012297478290271101
+C1,2039,key,"energy imports, USD bn",-0.3118607224428003
+C1,2039,key,"national welfare, % of GDP",0.27023514345696
+C1,2039,key,air pollution deaths averted,652.8990185374727
+C1,2039,key,road deaths averted,0.031230276919814
+C1,2039,gdp_channel,The tax itself (higher prices),0.00489520009485339
+C1,2039,gdp_channel,Labor tax cuts,-0.0008883202147914274
+C1,2039,gdp_channel,Corporate tax cuts,-0.0
+C1,2039,gdp_channel,Public investment,-0.005781441990191058
+C1,2039,gdp_channel,Public goods and services,-0.0
+C1,2039,gdp_channel,Transfers to households,-0.0008302855931122228
+C1,2039,gdp_channel,Total,-0.0026048477032413185
+C1,2039,co_benefit,air pollution deaths averted,652.8990185374727
+C1,2039,co_benefit,"ambient PM2.5, baseline, µg/m3",25.126986914275765
+C1,2039,co_benefit,"ambient PM2.5, policy, µg/m3",24.69003834536521
+C1,2039,co_benefit,"household air pollution deaths, change",1.6810590296810233
+C1,2039,co_benefit,"health spending saved, USD m",14.204992503190624
+C1,2039,co_benefit,"working days lost averted, million",0.17521389459212497
+C1,2039,co_benefit,road deaths averted,0.031230276919814
+C1,2039,co_benefit,"welfare: climate, % of GDP",0.15362469189789998
+C1,2039,co_benefit,"welfare: air quality, % of GDP",0.12915665423045
+C1,2039,co_benefit,"welfare: road transport, % of GDP",1.7746869893736243e-05
+C1,2039,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.012563949541280001
+C1,2039,co_benefit,"welfare: total, % of GDP",0.27023514345696
+C1,2040,key,"carbon price, USD/tCO2",0.0
+C1,2040,key,"effective carbon price, USD/tCO2",0.0
+C1,2040,key,"energy CO2 (CPAT), %",-2.947316250974241
+C1,2040,key,"real GDP, %",-0.0026048477032358797
+C1,2040,key,"new revenue, USD bn",-0.042485074017553415
+C1,2040,key,"new revenue, % of GDP",-0.013607144282749204
+C1,2040,key,"consumer subsidies saved, USD bn",0.012967919012031415
+C1,2040,key,"energy imports, USD bn",-0.3270774045987973
+C1,2040,key,"national welfare, % of GDP",0.28364666101932
+C1,2040,key,air pollution deaths averted,685.9864068909342
+C1,2040,key,road deaths averted,0.0635728918859968
+C1,2040,gdp_channel,The tax itself (higher prices),0.0047202407422547304
+C1,2040,gdp_channel,Labor tax cuts,-0.0009099583681623215
+C1,2040,gdp_channel,Corporate tax cuts,-0.0
+C1,2040,gdp_channel,Public investment,-0.006374379674943905
+C1,2040,gdp_channel,Public goods and services,-0.0
+C1,2040,gdp_channel,Transfers to households,-0.000855592604619677
+C1,2040,gdp_channel,Total,-0.003419689905471174
+C1,2040,co_benefit,air pollution deaths averted,685.9864068909342
+C1,2040,co_benefit,"ambient PM2.5, baseline, µg/m3",25.22613170976059
+C1,2040,co_benefit,"ambient PM2.5, policy, µg/m3",24.769019527341054
+C1,2040,co_benefit,"household air pollution deaths, change",1.730804374156719
+C1,2040,co_benefit,"health spending saved, USD m",15.164550077680587
+C1,2040,co_benefit,"working days lost averted, million",0.18403535211162084
+C1,2040,co_benefit,road deaths averted,0.0635728918859968
+C1,2040,co_benefit,"welfare: climate, % of GDP",0.16204713557875
+C1,2040,co_benefit,"welfare: air quality, % of GDP",0.13445130549467
+C1,2040,co_benefit,"welfare: road transport, % of GDP",3.601022841705939e-05
+C1,2040,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01288779028253
+C1,2040,co_benefit,"welfare: total, % of GDP",0.28364666101932
+C1,2041,key,"carbon price, USD/tCO2",0.0
+C1,2041,key,"effective carbon price, USD/tCO2",0.0
+C1,2041,key,"energy CO2 (CPAT), %",-3.049298063865069
+C1,2041,key,"real GDP, %",-0.003419689905470591
+C1,2041,key,"new revenue, USD bn",-0.04481450011321249
+C1,2041,key,"new revenue, % of GDP",-0.013935159447708257
+C1,2041,key,"consumer subsidies saved, USD bn",0.013663273939666397
+C1,2041,key,"energy imports, USD bn",-0.3427989764774499
+C1,2041,key,"national welfare, % of GDP",0.29701225906242
+C1,2041,key,air pollution deaths averted,717.0788555732553
+C1,2041,key,road deaths averted,0.10819462911968
+C1,2041,gdp_channel,The tax itself (higher prices),0.004610772432828455
+C1,2041,gdp_channel,Labor tax cuts,-0.0009353422091971473
+C1,2041,gdp_channel,Corporate tax cuts,-0.0
+C1,2041,gdp_channel,Public investment,-0.006934288713745254
+C1,2041,gdp_channel,Public goods and services,-0.0
+C1,2041,gdp_channel,Transfers to households,-0.00087922241961067
+C1,2041,gdp_channel,Total,-0.004138080909724615
+C1,2041,co_benefit,air pollution deaths averted,717.0788555732553
+C1,2041,co_benefit,"ambient PM2.5, baseline, µg/m3",25.3240480455478
+C1,2041,co_benefit,"ambient PM2.5, policy, µg/m3",24.84622348573243
+C1,2041,co_benefit,"household air pollution deaths, change",1.7952260724579219
+C1,2041,co_benefit,"health spending saved, USD m",15.851676556315397
+C1,2041,co_benefit,"working days lost averted, million",0.19229678033233247
+C1,2041,co_benefit,road deaths averted,0.10819462911968
+C1,2041,co_benefit,"welfare: climate, % of GDP",0.17081592207664
+C1,2041,co_benefit,"welfare: air quality, % of GDP",0.13934799826339
+C1,2041,co_benefit,"welfare: road transport, % of GDP",6.151529376473736e-05
+C1,2041,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.013213176571379999
+C1,2041,co_benefit,"welfare: total, % of GDP",0.29701225906242
+C1,2025,revenue,New revenue,0.0
+C1,2025,revenue,of which consumer subsidies saved,0.0
+C1,2025,revenue,Labor tax cuts,0.0
+C1,2025,revenue,Corporate tax cuts,0.0
+C1,2025,revenue,Public investment,0.0
+C1,2025,revenue,Public goods and services,0.0
+C1,2025,revenue,Transfers to households,0.0
+C1,2025,revenue,Deficit reduction,0.0
+C1,2026,revenue,New revenue,0.0
+C1,2026,revenue,of which consumer subsidies saved,0.0
+C1,2026,revenue,Labor tax cuts,0.0
+C1,2026,revenue,Corporate tax cuts,0.0
+C1,2026,revenue,Public investment,0.0
+C1,2026,revenue,Public goods and services,0.0
+C1,2026,revenue,Transfers to households,0.0
+C1,2026,revenue,Deficit reduction,0.0
+C1,2027,revenue,New revenue,0.0
+C1,2027,revenue,of which consumer subsidies saved,0.0
+C1,2027,revenue,Labor tax cuts,0.0
+C1,2027,revenue,Corporate tax cuts,0.0
+C1,2027,revenue,Public investment,0.0
+C1,2027,revenue,Public goods and services,0.0
+C1,2027,revenue,Transfers to households,0.0
+C1,2027,revenue,Deficit reduction,0.0
+C1,2028,revenue,New revenue,-0.0035211432989081005
+C1,2028,revenue,of which consumer subsidies saved,0.001442423777974909
+C1,2028,revenue,Labor tax cuts,-0.0010563429896724302
+C1,2028,revenue,Corporate tax cuts,-0.0
+C1,2028,revenue,Public investment,-0.0017605716494540503
+C1,2028,revenue,Public goods and services,-0.0
+C1,2028,revenue,Transfers to households,-0.0007042286597816201
+C1,2028,revenue,Deficit reduction,-0.0
+C1,2029,revenue,New revenue,-0.008063848021654848
+C1,2029,revenue,of which consumer subsidies saved,0.0024054075040312456
+C1,2029,revenue,Labor tax cuts,-0.0024191544064964547
+C1,2029,revenue,Corporate tax cuts,-0.0
+C1,2029,revenue,Public investment,-0.004031924010827424
+C1,2029,revenue,Public goods and services,-0.0
+C1,2029,revenue,Transfers to households,-0.0016127696043309698
+C1,2029,revenue,Deficit reduction,-0.0
+C1,2030,revenue,New revenue,-0.011534425838066454
+C1,2030,revenue,of which consumer subsidies saved,0.004283385971578355
+C1,2030,revenue,Labor tax cuts,-0.003460327751419936
+C1,2030,revenue,Corporate tax cuts,-0.0
+C1,2030,revenue,Public investment,-0.005767212919033227
+C1,2030,revenue,Public goods and services,-0.0
+C1,2030,revenue,Transfers to households,-0.0023068851676132907
+C1,2030,revenue,Deficit reduction,-0.0
+C1,2031,revenue,New revenue,-0.015894966364310675
+C1,2031,revenue,of which consumer subsidies saved,0.005333875584983616
+C1,2031,revenue,Labor tax cuts,-0.004768489909293202
+C1,2031,revenue,Corporate tax cuts,-0.0
+C1,2031,revenue,Public investment,-0.007947483182155338
+C1,2031,revenue,Public goods and services,-0.0
+C1,2031,revenue,Transfers to households,-0.003178993272862135
+C1,2031,revenue,Deficit reduction,-0.0
+C1,2032,revenue,New revenue,-0.01985072462588505
+C1,2032,revenue,of which consumer subsidies saved,0.006489086407374998
+C1,2032,revenue,Labor tax cuts,-0.005955217387765515
+C1,2032,revenue,Corporate tax cuts,-0.0
+C1,2032,revenue,Public investment,-0.009925362312942524
+C1,2032,revenue,Public goods and services,-0.0
+C1,2032,revenue,Transfers to households,-0.00397014492517701
+C1,2032,revenue,Deficit reduction,-0.0
+C1,2033,revenue,New revenue,-0.023809905566613453
+C1,2033,revenue,of which consumer subsidies saved,0.007602988535503755
+C1,2033,revenue,Labor tax cuts,-0.007142971669984036
+C1,2033,revenue,Corporate tax cuts,-0.0
+C1,2033,revenue,Public investment,-0.011904952783306727
+C1,2033,revenue,Public goods and services,-0.0
+C1,2033,revenue,Transfers to households,-0.004761981113322691
+C1,2033,revenue,Deficit reduction,-0.0
+C1,2034,revenue,New revenue,-0.027775636078128628
+C1,2034,revenue,of which consumer subsidies saved,0.008685049823643567
+C1,2034,revenue,Labor tax cuts,-0.008332690823438588
+C1,2034,revenue,Corporate tax cuts,-0.0
+C1,2034,revenue,Public investment,-0.013887818039064314
+C1,2034,revenue,Public goods and services,-0.0
+C1,2034,revenue,Transfers to households,-0.005555127215625726
+C1,2034,revenue,Deficit reduction,-0.0
+C1,2035,revenue,New revenue,-0.03174518213644842
+C1,2035,revenue,of which consumer subsidies saved,0.009750111500764432
+C1,2035,revenue,Labor tax cuts,-0.009523554640934526
+C1,2035,revenue,Corporate tax cuts,-0.0
+C1,2035,revenue,Public investment,-0.01587259106822421
+C1,2035,revenue,Public goods and services,-0.0
+C1,2035,revenue,Transfers to households,-0.006349036427289683
+C1,2035,revenue,Deficit reduction,-0.0
+C1,2036,revenue,New revenue,-0.033864855046169394
+C1,2036,revenue,of which consumer subsidies saved,0.010375114655777907
+C1,2036,revenue,Labor tax cuts,-0.010159456513850817
+C1,2036,revenue,Corporate tax cuts,-0.0
+C1,2036,revenue,Public investment,-0.016932427523084697
+C1,2036,revenue,Public goods and services,-0.0
+C1,2036,revenue,Transfers to households,-0.006772971009233879
+C1,2036,revenue,Deficit reduction,-0.0
+C1,2037,revenue,New revenue,-0.03597600833119213
+C1,2037,revenue,of which consumer subsidies saved,0.011003892604463545
+C1,2037,revenue,Labor tax cuts,-0.01079280249935764
+C1,2037,revenue,Corporate tax cuts,-0.0
+C1,2037,revenue,Public investment,-0.017988004165596067
+C1,2037,revenue,Public goods and services,-0.0
+C1,2037,revenue,Transfers to households,-0.0071952016662384264
+C1,2037,revenue,Deficit reduction,-0.0
+C1,2038,revenue,New revenue,-0.03809060758502892
+C1,2038,revenue,of which consumer subsidies saved,0.011640747468200062
+C1,2038,revenue,Labor tax cuts,-0.011427182275508676
+C1,2038,revenue,Corporate tax cuts,-0.0
+C1,2038,revenue,Public investment,-0.01904530379251446
+C1,2038,revenue,Public goods and services,-0.0
+C1,2038,revenue,Transfers to households,-0.007618121517005784
+C1,2038,revenue,Deficit reduction,-0.0
+C1,2039,revenue,New revenue,-0.04025659616161465
+C1,2039,revenue,of which consumer subsidies saved,0.012297478290271101
+C1,2039,revenue,Labor tax cuts,-0.012076978848484394
+C1,2039,revenue,Corporate tax cuts,-0.0
+C1,2039,revenue,Public investment,-0.020128298080807325
+C1,2039,revenue,Public goods and services,-0.0
+C1,2039,revenue,Transfers to households,-0.00805131923232293
+C1,2039,revenue,Deficit reduction,-0.0
+C1,2040,revenue,New revenue,-0.042485074017553415
+C1,2040,revenue,of which consumer subsidies saved,0.012967919012031415
+C1,2040,revenue,Labor tax cuts,-0.012745522205266025
+C1,2040,revenue,Corporate tax cuts,-0.0
+C1,2040,revenue,Public investment,-0.02124253700877671
+C1,2040,revenue,Public goods and services,-0.0
+C1,2040,revenue,Transfers to households,-0.008497014803510682
+C1,2040,revenue,Deficit reduction,-0.0
+C1,2041,revenue,New revenue,-0.04481450011321249
+C1,2041,revenue,of which consumer subsidies saved,0.013663273939666397
+C1,2041,revenue,Labor tax cuts,-0.013444350033963746
+C1,2041,revenue,Corporate tax cuts,-0.0
+C1,2041,revenue,Public investment,-0.022407250056606244
+C1,2041,revenue,Public goods and services,-0.0
+C1,2041,revenue,Transfers to households,-0.008962900022642497
+C1,2041,revenue,Deficit reduction,-0.0
+all,2025,key,"carbon price, USD/tCO2",0.0
+all,2025,key,"effective carbon price, USD/tCO2",0.0
+all,2025,key,"energy CO2 (CPAT), %",0.0
+all,2025,key,"real GDP, %",0.0
+all,2025,key,"new revenue, USD bn",0.0
+all,2025,key,"new revenue, % of GDP",0.0
+all,2025,key,"consumer subsidies saved, USD bn",0.0
+all,2025,key,"energy imports, USD bn",0.0
+all,2025,key,"national welfare, % of GDP",0.0
+all,2025,key,air pollution deaths averted,0.0
+all,2025,key,road deaths averted,0.0
+all,2025,gdp_channel,The tax itself (higher prices),-0.0
+all,2025,gdp_channel,Labor tax cuts,0.0
+all,2025,gdp_channel,Corporate tax cuts,0.0
+all,2025,gdp_channel,Public investment,0.0
+all,2025,gdp_channel,Public goods and services,0.0
+all,2025,gdp_channel,Transfers to households,0.0
+all,2025,gdp_channel,Total,0.0
+all,2025,co_benefit,air pollution deaths averted,0.0
+all,2025,co_benefit,"ambient PM2.5, baseline, µg/m3",23.078592626340026
+all,2025,co_benefit,"ambient PM2.5, policy, µg/m3",23.078592626340026
+all,2025,co_benefit,"household air pollution deaths, change",0.0
+all,2025,co_benefit,"health spending saved, USD m",0.0
+all,2025,co_benefit,"working days lost averted, million",0.0
+all,2025,co_benefit,road deaths averted,0.0
+all,2025,co_benefit,"welfare: climate, % of GDP",0.0
+all,2025,co_benefit,"welfare: air quality, % of GDP",0.0
+all,2025,co_benefit,"welfare: road transport, % of GDP",0.0
+all,2025,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.0
+all,2025,co_benefit,"welfare: total, % of GDP",0.0
+all,2026,key,"carbon price, USD/tCO2",2.0
+all,2026,key,"effective carbon price, USD/tCO2",1.9999999999999996
+all,2026,key,"energy CO2 (CPAT), %",-0.40907003435972644
+all,2026,key,"real GDP, %",0.0
+all,2026,key,"new revenue, USD bn",0.18532764805454624
+all,2026,key,"new revenue, % of GDP",0.0926365277992154
+all,2026,key,"consumer subsidies saved, USD bn",0.02863494514202466
+all,2026,key,"energy imports, USD bn",-0.0677099995676959
+all,2026,key,"national welfare, % of GDP",0.03869445304475
+all,2026,key,air pollution deaths averted,64.74739880489463
+all,2026,key,road deaths averted,6.320657463293173
+all,2026,gdp_channel,The tax itself (higher prices),-0.0
+all,2026,gdp_channel,Labor tax cuts,0.0
+all,2026,gdp_channel,Corporate tax cuts,0.0
+all,2026,gdp_channel,Public investment,0.0
+all,2026,gdp_channel,Public goods and services,0.0
+all,2026,gdp_channel,Transfers to households,0.0
+all,2026,gdp_channel,Total,0.0
+all,2026,co_benefit,air pollution deaths averted,64.74739880489463
+all,2026,co_benefit,"ambient PM2.5, baseline, µg/m3",22.75085597072802
+all,2026,co_benefit,"ambient PM2.5, policy, µg/m3",22.706102978017693
+all,2026,co_benefit,"household air pollution deaths, change",0.20496734572714104
+all,2026,co_benefit,"health spending saved, USD m",1.1410808166081097
+all,2026,co_benefit,"working days lost averted, million",0.01689599456766993
+all,2026,co_benefit,road deaths averted,6.320657463293173
+all,2026,co_benefit,"welfare: climate, % of GDP",0.012623027872480002
+all,2026,co_benefit,"welfare: air quality, % of GDP",0.01316453995993
+all,2026,co_benefit,"welfare: road transport, % of GDP",0.002804281162262399
+all,2026,co_benefit,"welfare: energy use (efficiency), % of GDP",0.01010260405008
+all,2026,co_benefit,"welfare: total, % of GDP",0.03869445304475
+all,2027,key,"carbon price, USD/tCO2",4.0
+all,2027,key,"effective carbon price, USD/tCO2",1.6227682554862053
+all,2027,key,"energy CO2 (CPAT), %",-1.8681237654882166
+all,2027,key,"real GDP, %",0.0
+all,2027,key,"new revenue, USD bn",0.67788915452736
+all,2027,key,"new revenue, % of GDP",0.32771868413548355
+all,2027,key,"consumer subsidies saved, USD bn",0.12019013086249287
+all,2027,key,"energy imports, USD bn",-0.2904389551981146
+all,2027,key,"national welfare, % of GDP",0.14330422967723
+all,2027,key,air pollution deaths averted,209.65723477105485
+all,2027,key,road deaths averted,55.92103967708272
+all,2027,gdp_channel,The tax itself (higher prices),-0.0342755152857
+all,2027,gdp_channel,Labor tax cuts,0.006947739584941153
+all,2027,gdp_channel,Corporate tax cuts,0.0
+all,2027,gdp_channel,Public investment,0.028717323617750003
+all,2027,gdp_channel,Public goods and services,0.0
+all,2027,gdp_channel,Transfers to households,0.0029643688895748927
+all,2027,gdp_channel,Total,0.004353916806563124
+all,2027,co_benefit,air pollution deaths averted,209.65723477105485
+all,2027,co_benefit,"ambient PM2.5, baseline, µg/m3",23.343433822223584
+all,2027,co_benefit,"ambient PM2.5, policy, µg/m3",23.200485398727537
+all,2027,co_benefit,"household air pollution deaths, change",0.6646117689017501
+all,2027,co_benefit,"health spending saved, USD m",3.7415858401623154
+all,2027,co_benefit,"working days lost averted, million",0.05417594805575162
+all,2027,co_benefit,road deaths averted,55.92103967708272
+all,2027,co_benefit,"welfare: climate, % of GDP",0.05516277387934
+all,2027,co_benefit,"welfare: air quality, % of GDP",0.04370664063824
+all,2027,co_benefit,"welfare: road transport, % of GDP",0.025895476098889997
+all,2027,co_benefit,"welfare: energy use (efficiency), % of GDP",0.01853933906075
+all,2027,co_benefit,"welfare: total, % of GDP",0.14330422967723
+all,2028,key,"carbon price, USD/tCO2",6.0
+all,2028,key,"effective carbon price, USD/tCO2",2.3170106028545874
+all,2028,key,"energy CO2 (CPAT), %",-5.9027171294041665
+all,2028,key,"real GDP, %",0.0043539168065764855
+all,2028,key,"new revenue, USD bn",1.8516007089432223
+all,2028,key,"new revenue, % of GDP",0.8658796405764079
+all,2028,key,"consumer subsidies saved, USD bn",0.48054674241111023
+all,2028,key,"energy imports, USD bn",-1.02957143711555
+all,2028,key,"national welfare, % of GDP",0.47284340367965
+all,2028,key,air pollution deaths averted,558.4424158543582
+all,2028,key,road deaths averted,108.6217717773502
+all,2028,gdp_channel,The tax itself (higher prices),-0.13720320246793
+all,2028,gdp_channel,Labor tax cuts,0.024807032031090002
+all,2028,gdp_channel,Corporate tax cuts,0.0
+all,2028,gdp_channel,Public investment,0.10438846295117
+all,2028,gdp_channel,Public goods and services,0.0
+all,2028,gdp_channel,Transfers to households,0.012622337278179999
+all,2028,gdp_channel,Total,0.0046146297925117085
+all,2028,co_benefit,air pollution deaths averted,558.4424158543582
+all,2028,co_benefit,"ambient PM2.5, baseline, µg/m3",23.62178089534901
+all,2028,co_benefit,"ambient PM2.5, policy, µg/m3",23.243065906291253
+all,2028,co_benefit,"household air pollution deaths, change",1.7935660823845865
+all,2028,co_benefit,"health spending saved, USD m",10.119791637337926
+all,2028,co_benefit,"working days lost averted, million",0.14431359745645708
+all,2028,co_benefit,road deaths averted,108.6217717773502
+all,2028,co_benefit,"welfare: climate, % of GDP",0.18368369698928
+all,2028,co_benefit,"welfare: air quality, % of GDP",0.1176438699006
+all,2028,co_benefit,"welfare: road transport, % of GDP",0.05140019547894
+all,2028,co_benefit,"welfare: energy use (efficiency), % of GDP",0.12011564131080998
+all,2028,co_benefit,"welfare: total, % of GDP",0.47284340367965
+all,2029,key,"carbon price, USD/tCO2",8.0
+all,2029,key,"effective carbon price, USD/tCO2",2.9284423666411725
+all,2029,key,"energy CO2 (CPAT), %",-8.006451936999504
+all,2029,key,"real GDP, %",0.004614629792509817
+all,2029,key,"new revenue, USD bn",2.852474308899946
+all,2029,key,"new revenue, % of GDP",1.289952127180728
+all,2029,key,"consumer subsidies saved, USD bn",0.7393097172547987
+all,2029,key,"energy imports, USD bn",-1.5194779471498867
+all,2029,key,"national welfare, % of GDP",0.66403355866032
+all,2029,key,air pollution deaths averted,876.0895394205203
+all,2029,key,road deaths averted,157.25818017512483
+all,2029,gdp_channel,The tax itself (higher prices),-0.37375407067526
+all,2029,gdp_channel,Labor tax cuts,0.06569456921366999
+all,2029,gdp_channel,Corporate tax cuts,0.0
+all,2029,gdp_channel,Public investment,0.27837508895819
+all,2029,gdp_channel,Public goods and services,0.0
+all,2029,gdp_channel,Transfers to households,0.03635135229386
+all,2029,gdp_channel,Total,0.0066669397904732105
+all,2029,co_benefit,air pollution deaths averted,876.0895394205203
+all,2029,co_benefit,"ambient PM2.5, baseline, µg/m3",23.837478583196308
+all,2029,co_benefit,"ambient PM2.5, policy, µg/m3",23.246482570746643
+all,2029,co_benefit,"household air pollution deaths, change",2.8459238161630083
+all,2029,co_benefit,"health spending saved, USD m",16.174635406294897
+all,2029,co_benefit,"working days lost averted, million",0.22645496594617515
+all,2029,co_benefit,road deaths averted,157.25818017512483
+all,2029,co_benefit,"welfare: climate, % of GDP",0.26427045604793997
+all,2029,co_benefit,"welfare: air quality, % of GDP",0.18719943829283
+all,2029,co_benefit,"welfare: road transport, % of GDP",0.07629009905072
+all,2029,co_benefit,"welfare: energy use (efficiency), % of GDP",0.13627356526881002
+all,2029,co_benefit,"welfare: total, % of GDP",0.66403355866032
+all,2030,key,"carbon price, USD/tCO2",10.0
+all,2030,key,"effective carbon price, USD/tCO2",3.5972060432705293
+all,2030,key,"energy CO2 (CPAT), %",-9.348323711535688
+all,2030,key,"real GDP, %",0.006666939790478388
+all,2030,key,"new revenue, USD bn",3.73525790599227
+all,2030,key,"new revenue, % of GDP",1.6340686199211898
+all,2030,key,"consumer subsidies saved, USD bn",0.9344149525476987
+all,2030,key,"energy imports, USD bn",-1.8759441693995016
+all,2030,key,"national welfare, % of GDP",0.7731554113346499
+all,2030,key,air pollution deaths averted,1179.8170344500522
+all,2030,key,road deaths averted,203.01526468859993
+all,2030,gdp_channel,The tax itself (higher prices),-0.61713587174115
+all,2030,gdp_channel,Labor tax cuts,0.09781485166789
+all,2030,gdp_channel,Corporate tax cuts,0.0
+all,2030,gdp_channel,Public investment,0.42357718359838
+all,2030,gdp_channel,Public goods and services,0.0
+all,2030,gdp_channel,Transfers to households,0.06492099435405
+all,2030,gdp_channel,Total,-0.03082284212081
+all,2030,co_benefit,air pollution deaths averted,1179.8170344500522
+all,2030,co_benefit,"ambient PM2.5, baseline, µg/m3",24.03025965747988
+all,2030,co_benefit,"ambient PM2.5, policy, µg/m3",23.23923693991763
+all,2030,co_benefit,"household air pollution deaths, change",3.1297652835538656
+all,2030,co_benefit,"health spending saved, USD m",22.19698320546661
+all,2030,co_benefit,"working days lost averted, million",0.3047567649499793
+all,2030,co_benefit,road deaths averted,203.01526468859993
+all,2030,co_benefit,"welfare: climate, % of GDP",0.31728611246869
+all,2030,co_benefit,"welfare: air quality, % of GDP",0.25601386165715
+all,2030,co_benefit,"welfare: road transport, % of GDP",0.10077637760467001
+all,2030,co_benefit,"welfare: energy use (efficiency), % of GDP",0.09907905960412
+all,2030,co_benefit,"welfare: total, % of GDP",0.7731554113346499
+all,2031,key,"carbon price, USD/tCO2",12.0
+all,2031,key,"effective carbon price, USD/tCO2",4.296898025036548
+all,2031,key,"energy CO2 (CPAT), %",-11.149945219899182
+all,2031,key,"real GDP, %",-0.030822842120814542
+all,2031,key,"new revenue, USD bn",4.552092361797261
+all,2031,key,"new revenue, % of GDP",1.9271470128229717
+all,2031,key,"consumer subsidies saved, USD bn",1.0875187131254815
+all,2031,key,"energy imports, USD bn",-2.2083366392027064
+all,2031,key,"national welfare, % of GDP",0.8629057906705101
+all,2031,key,air pollution deaths averted,1490.7582889699147
+all,2031,key,road deaths averted,247.11083289190856
+all,2031,gdp_channel,The tax itself (higher prices),-0.79851770408988
+all,2031,gdp_channel,Labor tax cuts,0.12199728265948
+all,2031,gdp_channel,Corporate tax cuts,0.0
+all,2031,gdp_channel,Public investment,0.53826191831212
+all,2031,gdp_channel,Public goods and services,0.0
+all,2031,gdp_channel,Transfers to households,0.09158769436704
+all,2031,gdp_channel,Total,-0.04667080875123
+all,2031,co_benefit,air pollution deaths averted,1490.7582889699147
+all,2031,co_benefit,"ambient PM2.5, baseline, µg/m3",24.23302859859734
+all,2031,co_benefit,"ambient PM2.5, policy, µg/m3",23.23936324935699
+all,2031,co_benefit,"household air pollution deaths, change",3.9176157848922912
+all,2031,co_benefit,"health spending saved, USD m",28.56428759410312
+all,2031,co_benefit,"working days lost averted, million",0.3848428548456747
+all,2031,co_benefit,road deaths averted,247.11083289190856
+all,2031,co_benefit,"welfare: climate, % of GDP",0.38589250820137
+all,2031,co_benefit,"welfare: air quality, % of GDP",0.32591471911637
+all,2031,co_benefit,"welfare: road transport, % of GDP",0.12496107289006
+all,2031,co_benefit,"welfare: energy use (efficiency), % of GDP",0.026137490462700003
+all,2031,co_benefit,"welfare: total, % of GDP",0.8629057906705101
+all,2032,key,"carbon price, USD/tCO2",14.0
+all,2032,key,"effective carbon price, USD/tCO2",5.030350065785499
+all,2032,key,"energy CO2 (CPAT), %",-12.284459689027194
+all,2032,key,"real GDP, %",-0.046670808751225756
+all,2032,key,"new revenue, USD bn",4.931787289658965
+all,2032,key,"new revenue, % of GDP",2.0212428568190792
+all,2032,key,"consumer subsidies saved, USD bn",1.2199477026913537
+all,2032,key,"energy imports, USD bn",-2.446162012203903
+all,2032,key,"national welfare, % of GDP",0.91034031492715
+all,2032,key,air pollution deaths averted,1699.478959045884
+all,2032,key,road deaths averted,251.8160094342993
+all,2032,gdp_channel,The tax itself (higher prices),-0.94340057737738
+all,2032,gdp_channel,Labor tax cuts,0.13927435461546
+all,2032,gdp_channel,Corporate tax cuts,0.0
+all,2032,gdp_channel,Public investment,0.63093983223888
+all,2032,gdp_channel,Public goods and services,0.0
+all,2032,gdp_channel,Transfers to households,0.11281901980291
+all,2032,gdp_channel,Total,-0.060367370720109996
+all,2032,co_benefit,air pollution deaths averted,1699.478959045884
+all,2032,co_benefit,"ambient PM2.5, baseline, µg/m3",24.35230115885712
+all,2032,co_benefit,"ambient PM2.5, policy, µg/m3",23.22565115194824
+all,2032,co_benefit,"household air pollution deaths, change",4.484631121790812
+all,2032,co_benefit,"health spending saved, USD m",33.14703705975285
+all,2032,co_benefit,"working days lost averted, million",0.4386693441036772
+all,2032,co_benefit,road deaths averted,251.8160094342993
+all,2032,co_benefit,"welfare: climate, % of GDP",0.43196904774662004
+all,2032,co_benefit,"welfare: air quality, % of GDP",0.36765467540739
+all,2032,co_benefit,"welfare: road transport, % of GDP",0.12911228017773
+all,2032,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.01839568840459
+all,2032,co_benefit,"welfare: total, % of GDP",0.91034031492715
+all,2033,key,"carbon price, USD/tCO2",16.0
+all,2033,key,"effective carbon price, USD/tCO2",5.833497449739613
+all,2033,key,"energy CO2 (CPAT), %",-12.818886512740967
+all,2033,key,"real GDP, %",-0.060367370720115776
+all,2033,key,"new revenue, USD bn",5.058219950056236
+all,2033,key,"new revenue, % of GDP",2.0076065479160077
+all,2033,key,"consumer subsidies saved, USD bn",1.244851131883912
+all,2033,key,"energy imports, USD bn",-2.5493163738480287
+all,2033,key,"national welfare, % of GDP",0.94972893870011
+all,2033,key,air pollution deaths averted,1842.6969865080073
+all,2033,key,road deaths averted,254.93609438101976
+all,2033,gdp_channel,The tax itself (higher prices),-0.98151018821505
+all,2033,gdp_channel,Labor tax cuts,0.14243090036203
+all,2033,gdp_channel,Corporate tax cuts,0.0
+all,2033,gdp_channel,Public investment,0.67762327633741
+all,2033,gdp_channel,Public goods and services,0.0
+all,2033,gdp_channel,Transfers to households,0.12588396012612
+all,2033,gdp_channel,Total,-0.03557205138948
+all,2033,co_benefit,air pollution deaths averted,1842.6969865080073
+all,2033,co_benefit,"ambient PM2.5, baseline, µg/m3",24.46999097057668
+all,2033,co_benefit,"ambient PM2.5, policy, µg/m3",23.255092191685662
+all,2033,co_benefit,"household air pollution deaths, change",4.866838626916092
+all,2033,co_benefit,"health spending saved, USD m",36.5747713495125
+all,2033,co_benefit,"working days lost averted, million",0.47542438977879287
+all,2033,co_benefit,road deaths averted,254.93609438101976
+all,2033,co_benefit,"welfare: climate, % of GDP",0.45965071106386
+all,2033,co_benefit,"welfare: air quality, % of GDP",0.39453330328696995
+all,2033,co_benefit,"welfare: road transport, % of GDP",0.13254260293186002
+all,2033,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.03699767858258
+all,2033,co_benefit,"welfare: total, % of GDP",0.94972893870011
+all,2034,key,"carbon price, USD/tCO2",18.0
+all,2034,key,"effective carbon price, USD/tCO2",6.660040126451214
+all,2034,key,"energy CO2 (CPAT), %",-13.331303906271009
+all,2034,key,"real GDP, %",-0.03557205138949859
+all,2034,key,"new revenue, USD bn",5.189832607943647
+all,2034,key,"new revenue, % of GDP",1.995525970947969
+all,2034,key,"consumer subsidies saved, USD bn",1.2686780752093656
+all,2034,key,"energy imports, USD bn",-2.652418823210176
+all,2034,key,"national welfare, % of GDP",0.9871881131884299
+all,2034,key,air pollution deaths averted,1979.8534838478472
+all,2034,key,road deaths averted,258.5101243166364
+all,2034,gdp_channel,The tax itself (higher prices),-0.93129383323562
+all,2034,gdp_channel,Labor tax cuts,0.13872842707376
+all,2034,gdp_channel,Corporate tax cuts,0.0
+all,2034,gdp_channel,Public investment,0.70353976725993
+all,2034,gdp_channel,Public goods and services,0.0
+all,2034,gdp_channel,Transfers to households,0.13063834465266
+all,2034,gdp_channel,Total,0.04161270575073
+all,2034,co_benefit,air pollution deaths averted,1979.8534838478472
+all,2034,co_benefit,"ambient PM2.5, baseline, µg/m3",24.58578298895494
+all,2034,co_benefit,"ambient PM2.5, policy, µg/m3",23.28580332607254
+all,2034,co_benefit,"household air pollution deaths, change",5.223889283783137
+all,2034,co_benefit,"health spending saved, USD m",39.97018816684249
+all,2034,co_benefit,"working days lost averted, million",0.5112140397593956
+all,2034,co_benefit,road deaths averted,258.5101243166364
+all,2034,co_benefit,"welfare: climate, % of GDP",0.48736633700265997
+all,2034,co_benefit,"welfare: air quality, % of GDP",0.41932268519328997
+all,2034,co_benefit,"welfare: road transport, % of GDP",0.13619397135125
+all,2034,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.05569488035877
+all,2034,co_benefit,"welfare: total, % of GDP",0.9871881131884299
+all,2035,key,"carbon price, USD/tCO2",20.0
+all,2035,key,"effective carbon price, USD/tCO2",7.510412734309469
+all,2035,key,"energy CO2 (CPAT), %",-13.81919680364967
+all,2035,key,"real GDP, %",0.04161270575073761
+all,2035,key,"new revenue, USD bn",5.325527534559122
+all,2035,key,"new revenue, % of GDP",1.984477931245313
+all,2035,key,"consumer subsidies saved, USD bn",1.2906199906632319
+all,2035,key,"energy imports, USD bn",-2.754594513153925
+all,2035,key,"national welfare, % of GDP",1.02172097520034
+all,2035,key,air pollution deaths averted,2108.5370040943226
+all,2035,key,road deaths averted,261.7080555636476
+all,2035,gdp_channel,The tax itself (higher prices),-0.8630715939347601
+all,2035,gdp_channel,Labor tax cuts,0.13553857572684
+all,2035,gdp_channel,Corporate tax cuts,0.0
+all,2035,gdp_channel,Public investment,0.7494051546987
+all,2035,gdp_channel,Public goods and services,0.0
+all,2035,gdp_channel,Transfers to households,0.13156602537764
+all,2035,gdp_channel,Total,0.15343816186844
+all,2035,co_benefit,air pollution deaths averted,2108.5370040943226
+all,2035,co_benefit,"ambient PM2.5, baseline, µg/m3",24.69939396636171
+all,2035,co_benefit,"ambient PM2.5, policy, µg/m3",23.318133217961616
+all,2035,co_benefit,"household air pollution deaths, change",5.551049193864856
+all,2035,co_benefit,"health spending saved, USD m",43.26147477229097
+all,2035,co_benefit,"working days lost averted, million",0.5457587881830912
+all,2035,co_benefit,road deaths averted,261.7080555636476
+all,2035,co_benefit,"welfare: climate, % of GDP",0.51503010304005
+all,2035,co_benefit,"welfare: air quality, % of GDP",0.4414269283941
+all,2035,co_benefit,"welfare: road transport, % of GDP",0.13962762433019
+all,2035,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.074363680564
+all,2035,co_benefit,"welfare: total, % of GDP",1.02172097520034
+all,2036,key,"carbon price, USD/tCO2",22.0
+all,2036,key,"effective carbon price, USD/tCO2",8.37630829597746
+all,2036,key,"energy CO2 (CPAT), %",-14.200512276859245
+all,2036,key,"real GDP, %",0.1534381618684355
+all,2036,key,"new revenue, USD bn",5.468978264628512
+all,2036,key,"new revenue, % of GDP",1.975722577821721
+all,2036,key,"consumer subsidies saved, USD bn",1.310850102057735
+all,2036,key,"energy imports, USD bn",-2.8463137442644593
+all,2036,key,"national welfare, % of GDP",1.0467444904118302
+all,2036,key,air pollution deaths averted,2211.6715049783425
+all,2036,key,road deaths averted,263.60825748844036
+all,2036,gdp_channel,The tax itself (higher prices),-0.78335634792444
+all,2036,gdp_channel,Labor tax cuts,0.13557206827884
+all,2036,gdp_channel,Corporate tax cuts,0.0
+all,2036,gdp_channel,Public investment,0.82002227359525
+all,2036,gdp_channel,Public goods and services,0.0
+all,2036,gdp_channel,Transfers to households,0.1313501855223
+all,2036,gdp_channel,Total,0.30358817947196
+all,2036,co_benefit,air pollution deaths averted,2211.6715049783425
+all,2036,co_benefit,"ambient PM2.5, baseline, µg/m3",24.810563522696963
+all,2036,co_benefit,"ambient PM2.5, policy, µg/m3",23.36538643423155
+all,2036,co_benefit,"household air pollution deaths, change",5.787957948514304
+all,2036,co_benefit,"health spending saved, USD m",46.10257865360518
+all,2036,co_benefit,"working days lost averted, million",0.573625486658588
+all,2036,co_benefit,road deaths averted,263.60825748844036
+all,2036,co_benefit,"welfare: climate, % of GDP",0.53845565535949
+all,2036,co_benefit,"welfare: air quality, % of GDP",0.45781963804154
+all,2036,co_benefit,"welfare: road transport, % of GDP",0.14234610160931999
+all,2036,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.09187690459853
+all,2036,co_benefit,"welfare: total, % of GDP",1.0467444904118302
+all,2037,key,"carbon price, USD/tCO2",24.0
+all,2037,key,"effective carbon price, USD/tCO2",9.26433877835208
+all,2037,key,"energy CO2 (CPAT), %",-14.565044759636049
+all,2037,key,"real GDP, %",0.3035881794719586
+all,2037,key,"new revenue, USD bn",5.617318136351421
+all,2037,key,"new revenue, % of GDP",1.9680742996332747
+all,2037,key,"consumer subsidies saved, USD bn",1.3294582236032766
+all,2037,key,"energy imports, USD bn",-2.9370507797501086
+all,2037,key,"national welfare, % of GDP",1.0702629528679701
+all,2037,key,air pollution deaths averted,2311.8137099578657
+all,2037,key,road deaths averted,263.3129122575274
+all,2037,gdp_channel,The tax itself (higher prices),-0.70341134913627
+all,2037,gdp_channel,Labor tax cuts,0.13579833442814
+all,2037,gdp_channel,Corporate tax cuts,0.0
+all,2037,gdp_channel,Public investment,0.91788760881681
+all,2037,gdp_channel,Public goods and services,0.0
+all,2037,gdp_channel,Transfers to households,0.13171095052618
+all,2037,gdp_channel,Total,0.48198554463486
+all,2037,co_benefit,air pollution deaths averted,2311.8137099578657
+all,2037,co_benefit,"ambient PM2.5, baseline, µg/m3",24.919031330672457
+all,2037,co_benefit,"ambient PM2.5, policy, µg/m3",23.41236344777741
+all,2037,co_benefit,"household air pollution deaths, change",5.994993624710787
+all,2037,co_benefit,"health spending saved, USD m",48.95457281596498
+all,2037,co_benefit,"working days lost averted, million",0.600688923965441
+all,2037,co_benefit,road deaths averted,263.3129122575274
+all,2037,co_benefit,"welfare: climate, % of GDP",0.56207964647519
+all,2037,co_benefit,"welfare: air quality, % of GDP",0.47332127468233
+all,2037,co_benefit,"welfare: road transport, % of GDP",0.14383657011097
+all,2037,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.10897453840053001
+all,2037,co_benefit,"welfare: total, % of GDP",1.0702629528679701
+all,2038,key,"carbon price, USD/tCO2",26.0
+all,2038,key,"effective carbon price, USD/tCO2",10.173702285230462
+all,2038,key,"energy CO2 (CPAT), %",-14.91501859902572
+all,2038,key,"real GDP, %",0.4819855446348775
+all,2038,key,"new revenue, USD bn",5.769411744429004
+all,2038,key,"new revenue, % of GDP",1.9610711078031005
+all,2038,key,"consumer subsidies saved, USD bn",1.3465223997448847
+all,2038,key,"energy imports, USD bn",-3.026894157069454
+all,2038,key,"national welfare, % of GDP",1.09220558186887
+all,2038,key,air pollution deaths averted,2409.772834565205
+all,2038,key,road deaths averted,260.1084969100957
+all,2038,gdp_channel,The tax itself (higher prices),-0.6365227716893901
+all,2038,gdp_channel,Labor tax cuts,0.13518903983193
+all,2038,gdp_channel,Corporate tax cuts,0.0
+all,2038,gdp_channel,Public investment,1.01710588890909
+all,2038,gdp_channel,Public goods and services,0.0
+all,2038,gdp_channel,Transfers to households,0.13014766486001
+all,2038,gdp_channel,Total,0.64591982191164
+all,2038,co_benefit,air pollution deaths averted,2409.772834565205
+all,2038,co_benefit,"ambient PM2.5, baseline, µg/m3",25.02454750297508
+all,2038,co_benefit,"ambient PM2.5, policy, µg/m3",23.458253588719188
+all,2038,co_benefit,"household air pollution deaths, change",6.17271282775755
+all,2038,co_benefit,"health spending saved, USD m",51.820568841101476
+all,2038,co_benefit,"working days lost averted, million",0.6271574798280858
+all,2038,co_benefit,road deaths averted,260.1084969100957
+all,2038,co_benefit,"welfare: climate, % of GDP",0.58599455716008
+all,2038,co_benefit,"welfare: air quality, % of GDP",0.48812779725708
+all,2038,co_benefit,"welfare: road transport, % of GDP",0.14368647746606
+all,2038,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.12560325001435999
+all,2038,co_benefit,"welfare: total, % of GDP",1.09220558186887
+all,2039,key,"carbon price, USD/tCO2",28.0
+all,2039,key,"effective carbon price, USD/tCO2",11.103927213923155
+all,2039,key,"energy CO2 (CPAT), %",-15.259114179948096
+all,2039,key,"real GDP, %",0.6459198219116447
+all,2039,key,"new revenue, USD bn",5.925832161030757
+all,2039,key,"new revenue, % of GDP",1.9548668497670847
+all,2039,key,"consumer subsidies saved, USD bn",1.3634708403051536
+all,2039,key,"energy imports, USD bn",-3.117146654627976
+all,2039,key,"national welfare, % of GDP",1.11379587178702
+all,2039,key,air pollution deaths averted,2509.4192441618193
+all,2039,key,road deaths averted,253.63956466103173
+all,2039,gdp_channel,The tax itself (higher prices),-0.58447138730003
+all,2039,gdp_channel,Labor tax cuts,0.13455985910909
+all,2039,gdp_channel,Corporate tax cuts,0.0
+all,2039,gdp_channel,Public investment,1.10931791623246
+all,2039,gdp_channel,Public goods and services,0.0
+all,2039,gdp_channel,Transfers to households,0.12951960765461998
+all,2039,gdp_channel,Total,0.78892599569614
+all,2039,co_benefit,air pollution deaths averted,2509.4192441618193
+all,2039,co_benefit,"ambient PM2.5, baseline, µg/m3",25.126986914275765
+all,2039,co_benefit,"ambient PM2.5, policy, µg/m3",23.50041394109017
+all,2039,co_benefit,"household air pollution deaths, change",6.32982762503741
+all,2039,co_benefit,"health spending saved, USD m",54.827083082273816
+all,2039,co_benefit,"working days lost averted, million",0.6540350190866049
+all,2039,co_benefit,road deaths averted,253.63956466103173
+all,2039,co_benefit,"welfare: climate, % of GDP",0.6106571422521601
+all,2039,co_benefit,"welfare: air quality, % of GDP",0.50304565990718
+all,2039,co_benefit,"welfare: road transport, % of GDP",0.14166100349636
+all,2039,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.14156793386868
+all,2039,co_benefit,"welfare: total, % of GDP",1.11379587178702
+all,2040,key,"carbon price, USD/tCO2",30.0
+all,2040,key,"effective carbon price, USD/tCO2",12.053466521134345
+all,2040,key,"energy CO2 (CPAT), %",-15.600422369641054
+all,2040,key,"real GDP, %",0.7889259956961547
+all,2040,key,"new revenue, USD bn",6.085791699237851
+all,2040,key,"new revenue, % of GDP",1.9491609145384206
+all,2040,key,"consumer subsidies saved, USD bn",1.380500352819784
+all,2040,key,"energy imports, USD bn",-3.2082227235022427
+all,2040,key,"national welfare, % of GDP",1.13513698649568
+all,2040,key,air pollution deaths averted,2611.2976578830117
+all,2040,key,road deaths averted,243.92685468306536
+all,2040,gdp_channel,The tax itself (higher prices),-0.55158436841842
+all,2040,gdp_channel,Labor tax cuts,0.13426291471975998
+all,2040,gdp_channel,Corporate tax cuts,0.0
+all,2040,gdp_channel,Public investment,1.18448517622526
+all,2040,gdp_channel,Public goods and services,0.0
+all,2040,gdp_channel,Transfers to households,0.12970914437162
+all,2040,gdp_channel,Total,0.89687286689824
+all,2040,co_benefit,air pollution deaths averted,2611.2976578830117
+all,2040,co_benefit,"ambient PM2.5, baseline, µg/m3",25.22613170976059
+all,2040,co_benefit,"ambient PM2.5, policy, µg/m3",23.53829742747972
+all,2040,co_benefit,"household air pollution deaths, change",6.466457726700696
+all,2040,co_benefit,"health spending saved, USD m",57.92025031149274
+all,2040,co_benefit,"working days lost averted, million",0.6814572489027697
+all,2040,co_benefit,road deaths averted,243.92685468306536
+all,2040,co_benefit,"welfare: climate, % of GDP",0.6362003159253
+all,2040,co_benefit,"welfare: air quality, % of GDP",0.51818536276359
+all,2040,co_benefit,"welfare: road transport, % of GDP",0.13772527951765
+all,2040,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.15697397171086
+all,2040,co_benefit,"welfare: total, % of GDP",1.13513698649568
+all,2041,key,"carbon price, USD/tCO2",32.0
+all,2041,key,"effective carbon price, USD/tCO2",13.021348219493824
+all,2041,key,"energy CO2 (CPAT), %",-15.945500693708093
+all,2041,key,"real GDP, %",0.8968728668982351
+all,2041,key,"new revenue, USD bn",6.249437966663804
+all,2041,key,"new revenue, % of GDP",1.943275375247269
+all,2041,key,"consumer subsidies saved, USD bn",1.398429698226045
+all,2041,key,"energy imports, USD bn",-3.301433765704303
+all,2041,key,"national welfare, % of GDP",1.15536627271041
+all,2041,key,air pollution deaths averted,2705.6481354109296
+all,2041,key,road deaths averted,231.55803133571953
+all,2041,gdp_channel,The tax itself (higher prices),-0.53618581922398
+all,2041,gdp_channel,Labor tax cuts,0.13450695640397
+all,2041,gdp_channel,Corporate tax cuts,0.0
+all,2041,gdp_channel,Public investment,1.23987158596539
+all,2041,gdp_channel,Public goods and services,0.0
+all,2041,gdp_channel,Transfers to households,0.13003249576919002
+all,2041,gdp_channel,Total,0.9682252189145699
+all,2041,co_benefit,air pollution deaths averted,2705.6481354109296
+all,2041,co_benefit,"ambient PM2.5, baseline, µg/m3",25.3240480455478
+all,2041,co_benefit,"ambient PM2.5, policy, µg/m3",23.572655094122695
+all,2041,co_benefit,"household air pollution deaths, change",6.66001078101408
+all,2041,co_benefit,"health spending saved, USD m",59.96269412404956
+all,2041,co_benefit,"working days lost averted, million",0.7069038836052548
+all,2041,co_benefit,road deaths averted,231.55803133571953
+all,2041,co_benefit,"welfare: climate, % of GDP",0.66276435309325
+all,2041,co_benefit,"welfare: air quality, % of GDP",0.5318888602737499
+all,2041,co_benefit,"welfare: road transport, % of GDP",0.13250443887748
+all,2041,co_benefit,"welfare: energy use (efficiency), % of GDP",-0.17179137953409002
+all,2041,co_benefit,"welfare: total, % of GDP",1.15536627271041
+all,2025,revenue,New revenue,0.0
+all,2025,revenue,of which consumer subsidies saved,0.0
+all,2025,revenue,Labor tax cuts,0.0
+all,2025,revenue,Corporate tax cuts,0.0
+all,2025,revenue,Public investment,0.0
+all,2025,revenue,Public goods and services,0.0
+all,2025,revenue,Transfers to households,0.0
+all,2025,revenue,Deficit reduction,0.0
+all,2026,revenue,New revenue,0.18532764805454624
+all,2026,revenue,of which consumer subsidies saved,0.02863494514202466
+all,2026,revenue,Labor tax cuts,0.05559829441636387
+all,2026,revenue,Corporate tax cuts,0.0
+all,2026,revenue,Public investment,0.0926638240272731
+all,2026,revenue,Public goods and services,0.0
+all,2026,revenue,Transfers to households,0.03706552961090925
+all,2026,revenue,Deficit reduction,0.0
+all,2027,revenue,New revenue,0.67788915452736
+all,2027,revenue,of which consumer subsidies saved,0.12019013086249287
+all,2027,revenue,Labor tax cuts,0.20336674635820798
+all,2027,revenue,Corporate tax cuts,0.0
+all,2027,revenue,Public investment,0.33894457726367994
+all,2027,revenue,Public goods and services,0.0
+all,2027,revenue,Transfers to households,0.135577830905472
+all,2027,revenue,Deficit reduction,0.0
+all,2028,revenue,New revenue,1.8516007089432223
+all,2028,revenue,of which consumer subsidies saved,0.48054674241111023
+all,2028,revenue,Labor tax cuts,0.5554802126829667
+all,2028,revenue,Corporate tax cuts,0.0
+all,2028,revenue,Public investment,0.9258003544716111
+all,2028,revenue,Public goods and services,0.0
+all,2028,revenue,Transfers to households,0.3703201417886444
+all,2028,revenue,Deficit reduction,0.0
+all,2029,revenue,New revenue,2.852474308899946
+all,2029,revenue,of which consumer subsidies saved,0.7393097172547987
+all,2029,revenue,Labor tax cuts,0.8557422926699839
+all,2029,revenue,Corporate tax cuts,0.0
+all,2029,revenue,Public investment,1.4262371544499728
+all,2029,revenue,Public goods and services,0.0
+all,2029,revenue,Transfers to households,0.5704948617799892
+all,2029,revenue,Deficit reduction,0.0
+all,2030,revenue,New revenue,3.73525790599227
+all,2030,revenue,of which consumer subsidies saved,0.9344149525476987
+all,2030,revenue,Labor tax cuts,1.120577371797681
+all,2030,revenue,Corporate tax cuts,0.0
+all,2030,revenue,Public investment,1.867628952996135
+all,2030,revenue,Public goods and services,0.0
+all,2030,revenue,Transfers to households,0.7470515811984539
+all,2030,revenue,Deficit reduction,0.0
+all,2031,revenue,New revenue,4.552092361797261
+all,2031,revenue,of which consumer subsidies saved,1.0875187131254815
+all,2031,revenue,Labor tax cuts,1.3656277085391781
+all,2031,revenue,Corporate tax cuts,0.0
+all,2031,revenue,Public investment,2.2760461808986303
+all,2031,revenue,Public goods and services,0.0
+all,2031,revenue,Transfers to households,0.9104184723594522
+all,2031,revenue,Deficit reduction,0.0
+all,2032,revenue,New revenue,4.931787289658965
+all,2032,revenue,of which consumer subsidies saved,1.2199477026913537
+all,2032,revenue,Labor tax cuts,1.4795361868976895
+all,2032,revenue,Corporate tax cuts,0.0
+all,2032,revenue,Public investment,2.4658936448294826
+all,2032,revenue,Public goods and services,0.0
+all,2032,revenue,Transfers to households,0.986357457931793
+all,2032,revenue,Deficit reduction,0.0
+all,2033,revenue,New revenue,5.058219950056236
+all,2033,revenue,of which consumer subsidies saved,1.244851131883912
+all,2033,revenue,Labor tax cuts,1.5174659850168706
+all,2033,revenue,Corporate tax cuts,0.0
+all,2033,revenue,Public investment,2.529109975028118
+all,2033,revenue,Public goods and services,0.0
+all,2033,revenue,Transfers to households,1.011643990011247
+all,2033,revenue,Deficit reduction,0.0
+all,2034,revenue,New revenue,5.189832607943647
+all,2034,revenue,of which consumer subsidies saved,1.2686780752093656
+all,2034,revenue,Labor tax cuts,1.5569497823830942
+all,2034,revenue,Corporate tax cuts,0.0
+all,2034,revenue,Public investment,2.5949163039718233
+all,2034,revenue,Public goods and services,0.0
+all,2034,revenue,Transfers to households,1.0379665215887295
+all,2034,revenue,Deficit reduction,0.0
+all,2035,revenue,New revenue,5.325527534559122
+all,2035,revenue,of which consumer subsidies saved,1.2906199906632319
+all,2035,revenue,Labor tax cuts,1.5976582603677365
+all,2035,revenue,Corporate tax cuts,0.0
+all,2035,revenue,Public investment,2.662763767279561
+all,2035,revenue,Public goods and services,0.0
+all,2035,revenue,Transfers to households,1.0651055069118245
+all,2035,revenue,Deficit reduction,0.0
+all,2036,revenue,New revenue,5.468978264628512
+all,2036,revenue,of which consumer subsidies saved,1.310850102057735
+all,2036,revenue,Labor tax cuts,1.6406934793885535
+all,2036,revenue,Corporate tax cuts,0.0
+all,2036,revenue,Public investment,2.734489132314256
+all,2036,revenue,Public goods and services,0.0
+all,2036,revenue,Transfers to households,1.0937956529257022
+all,2036,revenue,Deficit reduction,0.0
+all,2037,revenue,New revenue,5.617318136351421
+all,2037,revenue,of which consumer subsidies saved,1.3294582236032766
+all,2037,revenue,Labor tax cuts,1.6851954409054264
+all,2037,revenue,Corporate tax cuts,0.0
+all,2037,revenue,Public investment,2.8086590681757104
+all,2037,revenue,Public goods and services,0.0
+all,2037,revenue,Transfers to households,1.1234636272702843
+all,2037,revenue,Deficit reduction,0.0
+all,2038,revenue,New revenue,5.769411744429004
+all,2038,revenue,of which consumer subsidies saved,1.3465223997448847
+all,2038,revenue,Labor tax cuts,1.730823523328701
+all,2038,revenue,Corporate tax cuts,0.0
+all,2038,revenue,Public investment,2.884705872214502
+all,2038,revenue,Public goods and services,0.0
+all,2038,revenue,Transfers to households,1.1538823488858008
+all,2038,revenue,Deficit reduction,0.0
+all,2039,revenue,New revenue,5.925832161030757
+all,2039,revenue,of which consumer subsidies saved,1.3634708403051536
+all,2039,revenue,Labor tax cuts,1.7777496483092272
+all,2039,revenue,Corporate tax cuts,0.0
+all,2039,revenue,Public investment,2.9629160805153787
+all,2039,revenue,Public goods and services,0.0
+all,2039,revenue,Transfers to households,1.1851664322061515
+all,2039,revenue,Deficit reduction,0.0
+all,2040,revenue,New revenue,6.085791699237851
+all,2040,revenue,of which consumer subsidies saved,1.380500352819784
+all,2040,revenue,Labor tax cuts,1.8257375097713555
+all,2040,revenue,Corporate tax cuts,0.0
+all,2040,revenue,Public investment,3.0428958496189256
+all,2040,revenue,Public goods and services,0.0
+all,2040,revenue,Transfers to households,1.2171583398475703
+all,2040,revenue,Deficit reduction,0.0
+all,2041,revenue,New revenue,6.249437966663804
+all,2041,revenue,of which consumer subsidies saved,1.398429698226045
+all,2041,revenue,Labor tax cuts,1.8748313899991411
+all,2041,revenue,Corporate tax cuts,0.0
+all,2041,revenue,Public investment,3.1247189833319013
+all,2041,revenue,Public goods and services,0.0
+all,2041,revenue,Transfers to households,1.249887593332761
+all,2041,revenue,Deficit reduction,0.0

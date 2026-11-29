@@ -1,0 +1,91 @@
+run,sample,indicator,value
+A1,ove,Gini before,0.3281022076112923
+B1,ove,Gini before,0.3281022076112923
+B4,ove,Gini before,0.3281022076112923
+C1,ove,Gini before,0.3281022076112923
+all,ove,Gini before,0.3281022076112923
+A1,urb,Gini before,0.3068759911220328
+B1,urb,Gini before,0.3068759911220328
+B4,urb,Gini before,0.3068759911220328
+C1,urb,Gini before,0.3068759911220328
+all,urb,Gini before,0.3068759911220328
+A1,rur,Gini before,0.2899182589501229
+B1,rur,Gini before,0.2899182589501229
+B4,rur,Gini before,0.2899182589501229
+C1,rur,Gini before,0.2899182589501229
+all,rur,Gini before,0.2899182589501229
+A1,ove,Gini after the price changes,0.3286236197338726
+B1,ove,Gini after the price changes,0.3300779553372879
+B4,ove,Gini after the price changes,0.3284971269158132
+C1,ove,Gini after the price changes,0.3281022076112923
+all,ove,Gini after the price changes,0.3304281065880085
+A1,urb,Gini after the price changes,0.307416817700052
+B1,urb,Gini after the price changes,0.3085660612771558
+B4,urb,Gini after the price changes,0.3071800345951266
+C1,urb,Gini after the price changes,0.3068759911220328
+all,urb,Gini after the price changes,0.3088106919815182
+A1,rur,Gini after the price changes,0.2904076339264375
+B1,rur,Gini after the price changes,0.291718018326395
+B4,rur,Gini after the price changes,0.2902976054380393
+C1,rur,Gini after the price changes,0.2899182589501229
+all,rur,Gini after the price changes,0.2920570729474583
+A1,ove,Gini after recycling,0.3253434240133931
+B1,ove,Gini after recycling,0.3300779553372879
+B4,ove,Gini after recycling,0.3218169864583955
+C1,ove,Gini after recycling,0.3281022076112923
+all,ove,Gini after recycling,0.3224073338381938
+A1,urb,Gini after recycling,0.3049690706759056
+B1,urb,Gini after recycling,0.3085660612771558
+B4,urb,Gini after recycling,0.3022031805501032
+C1,urb,Gini after recycling,0.3068759911220328
+all,urb,Gini after recycling,0.3028491998848797
+A1,rur,Gini after recycling,0.2862562875662179
+B1,rur,Gini after recycling,0.291718018326395
+B4,rur,Gini after recycling,0.2818931446423027
+C1,rur,Gini after recycling,0.2899182589501229
+all,rur,Gini after recycling,0.2819565046776998
+A1,ove,"change before recycling, points",0.052141212258033365
+B1,ove,"change before recycling, points",0.19757477259956246
+B4,ove,"change before recycling, points",0.03949193045209021
+C1,ove,"change before recycling, points",0.0
+all,ove,"change before recycling, points",0.23258989767162008
+A1,urb,"change before recycling, points",0.054082657801923784
+B1,urb,"change before recycling, points",0.16900701551230135
+B4,urb,"change before recycling, points",0.030404347309381796
+C1,urb,"change before recycling, points",0.0
+all,urb,"change before recycling, points",0.19347008594854387
+A1,rur,"change before recycling, points",0.04893749763145716
+B1,rur,"change before recycling, points",0.1799759376272081
+B4,rur,"change before recycling, points",0.03793464879163766
+C1,rur,"change before recycling, points",0.0
+all,rur,"change before recycling, points",0.2138813997335398
+A1,ove,"change after recycling, points",-0.27587835978991615
+B1,ove,"change after recycling, points",0.19757477259956246
+B4,ove,"change after recycling, points",-0.6285221152896758
+C1,ove,"change after recycling, points",0.0
+all,ove,"change after recycling, points",-0.5694873773098463
+A1,urb,"change after recycling, points",-0.19069204461271694
+B1,urb,"change after recycling, points",0.16900701551230135
+B4,urb,"change after recycling, points",-0.46728105719295865
+C1,urb,"change after recycling, points",0.0
+all,urb,"change after recycling, points",-0.40267912371531045
+A1,rur,"change after recycling, points",-0.3661971383905005
+B1,rur,"change after recycling, points",0.1799759376272081
+B4,rur,"change after recycling, points",-0.8025114307820214
+C1,rur,"change after recycling, points",0.0
+all,rur,"change after recycling, points",-0.7961754272423127
+A1,ove,share of the cost borne by the poorest 40%,24.477078537355
+B1,ove,share of the cost borne by the poorest 40%,28.60139039186493
+B4,ove,share of the cost borne by the poorest 40%,22.458405752863335
+C1,ove,share of the cost borne by the poorest 40%,20.48864083682025
+all,ove,share of the cost borne by the poorest 40%,25.422636029885098
+A1,urb,share of the cost borne by the poorest 40%,26.086014451938432
+B1,urb,share of the cost borne by the poorest 40%,29.510689229440377
+B4,urb,share of the cost borne by the poorest 40%,23.22428598041523
+C1,urb,share of the cost borne by the poorest 40%,21.52126693327645
+all,urb,share of the cost borne by the poorest 40%,26.13905087479147
+A1,rur,share of the cost borne by the poorest 40%,26.26366748785063
+B1,rur,share of the cost borne by the poorest 40%,28.56413767961188
+B4,rur,share of the cost borne by the poorest 40%,24.22489827233184
+C1,rur,share of the cost borne by the poorest 40%,21.85938806949905
+all,rur,share of the cost borne by the poorest 40%,26.437445716578708

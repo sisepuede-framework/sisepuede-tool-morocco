@@ -1,0 +1,18 @@
+citations:
+description: 'Increase annual sequestration in forests '
+identifiers:
+  transformation_code: "TX:FRST:INCREASE_SEQUESTRATION_STRATEGY_LEDS"
+  transformation_name: "Scaled Default Max Parameters by 1.0 - LNDU: Increase Sequestration"
+parameters:
+  cats_frst:
+  magnitude: 0.5
+  return_cats_forest: false
+  vec_implementation_ramp:
+    tp_0_ramp: 11
+    n_tp_ramp: 5
+    alpha_logistic: 0.0
+    #alpha_logistic: 0.9
+    window_logistic:
+    - -6.75
+    - 6.5
+transformer: "TFR:FRST:INCREASE_SEQUESTRATION"

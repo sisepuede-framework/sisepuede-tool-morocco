@@ -1,0 +1,100 @@
+# UI text, French (Morocco). Draft: needs review by a Moroccan reviewer (see README.md).
+# Sidebar, topbar, page names, sector names.
+
+shell:
+  workspace: "Espace de travail"
+  workspace_saved: "Votre travail (situations de référence, trajectoires, exécutions et coûts et bénéfices) est enregistré automatiquement sur le serveur et revient quand vous rechargez la page. Téléchargez-le pour en garder une copie ou l'ouvrir sur un autre ordinateur."
+  workspace_download: "Télécharger l'espace de travail (.zip)"
+  workspace_open: "Ouvrir un espace de travail"
+  workspace_choose: "Choisir un .zip"
+  workspace_new: "Vider l'espace de travail"
+  workspace_new_title: "Vider cet espace de travail ?"
+  workspace_new_body: "Vider l'espace supprime les exécutions, leur historique et les coûts et bénéfices. Les situations de référence, trajectoires et réglages sont conservés, et les données par défaut sont rechargées si elles avaient été retirées. Téléchargez d'abord l'espace de travail pour garder une copie des exécutions."
+  workspace_new_confirm: "Supprimer les exécutions"
+  workspace_cleared: "Espace de travail vidé : les exécutions sont supprimées, les données sont conservées."
+  workspace_clear_busy: "Des exécutions sont en cours : attendez qu'elles se terminent avant de vider l'espace de travail."
+  workspace_open_failed: "Impossible d'ouvrir ce fichier : {error}"
+  workspace_restored: "Votre espace de travail est revenu : situations de référence, trajectoires et exécutions."
+  workspace_restore_failed: "Votre espace de travail enregistré n'a pas pu être ouvert ; un nouveau a été créé. L'ancien est toujours sur le serveur."
+  workspace_outdated: "Votre espace de travail enregistré a été créé avec une version antérieure des données (autres années) ; un nouveau a été créé avec les données actuelles. L'ancien est toujours sur le serveur."
+  workspace_data_updated: "Les données du pays ont été mises à jour depuis l'enregistrement de cet espace de travail : les données d'exemple, les transformations prêtes à l'emploi et les trajectoires prêtes à l'emploi sont maintenant les versions actuelles, et les exécutions faites avec les anciennes données ont été supprimées. Exécutez de nouveau les trajectoires."
+  workspace_data_kept: "Transformations prêtes à l'emploi que vous aviez modifiées, conservées telles quelles : {n}."
+  cancel: "Annuler"
+  close: "Fermer"
+  console: "Console MRV"
+  pin: "Garder le menu ouvert"
+  advanced: "Options avancées"
+  advanced_on: "Les options avancées sont activées"
+  advanced_note: "Affiche tous les paramètres et réglages de sisepuede."
+  engine_note: "Moteur SISEPUEDE · module CB"
+  language: "Langue"
+  baselines_loaded:
+    one: "{n} situation de référence chargée"
+    other: "{n} situations de référence chargées"
+
+nav:
+  groups:
+    workflow: "Flux de travail"
+    results: "Résultats"
+    mrv: "MRV"
+    portfolio: "Portefeuille · facultatif"
+    system: "Système"
+  meta:
+    no_baseline: "Pas encore de situation de référence"
+    pathways:
+      one: "{n} trajectoire"
+      other: "{n} trajectoires"
+    transformations:  # short: the sidebar doesn't wrap
+      one: "{n} transf."
+      other: "{n} transf."
+    not_run: "Pas encore exécuté"
+    last_run: "Exécution {time} · {ok} ✓"
+  data_input:
+    label: "Données de référence"
+    description: "La situation de référence des émissions sur laquelle repose chaque scénario."
+    crumb: "Configuration / 1"
+  pathways:
+    label: "Trajectoires"
+    description: "Ouvrez un transformateur, réutilisez ou créez des transformations et ajoutez-les à une trajectoire."
+    crumb: "Construction / 2"
+  run:
+    label: "Exécuter"
+    description: "Choisissez les situations de référence et les trajectoires, puis exécutez."
+    crumb: "Exécution / 3"
+  output_explorer:
+    label: "Émissions et facteurs"
+    description: "D'où viennent les émissions, comment les trajectoires les modifient et quels facteurs les déterminent."
+  cost_benefits:
+    label: "Coûts et bénéfices"
+    description: "Par rapport au scénario tendanciel."
+  mac:
+    label: "Coûts de réduction"
+  macroeconomic_impacts:
+    label: "Impacts macroéconomiques"
+    description: "PIB et emplois par rapport au scénario tendanciel."
+  article_6:
+    label: "Article 6"
+  jobs:
+    label: "Emplois"
+  skills:
+    label: "Emplois et compétences"
+    description: "Emplois que demande chaque transformation par million d'USD investi, et les métiers et compétences des transformations du LEP par rapport à la main-d'œuvre actuelle."
+  fiscal_policies:
+    label: "Politiques fiscales"
+    description: "Jusqu'où les politiques fiscales de CPAT mènent seules vers la trajectoire, ce qu'elles coûtent, qui paie, et leur effet sur l'économie, les ménages et la santé (démonstratif)."
+  validation:
+    label: "Suivi"
+    description: "Comparez les résultats du modèle aux données observées de l'inventaire."
+  projects:
+    label: "Projets"
+    description: "Consultez les projets annoncés et associez chacun à une transformation."
+  persistence:
+    label: "Fichiers du projet"
+    description: "Exportez le projet sous forme de fichiers sisepuede, ou importez-en un."
+
+sectors:
+  afolu: "AFAT"
+  energy: "Énergie"
+  circular_economy: "Économie circulaire"
+  ippu: "PIUP"
+  socioeconomic: "Socio-économique"

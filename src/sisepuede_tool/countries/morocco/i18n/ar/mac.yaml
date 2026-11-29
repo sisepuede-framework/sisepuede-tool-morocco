@@ -1,0 +1,7 @@
+# MAC page texts that name the country's own pathways and files (ar).
+# The other MAC texts are in resources/i18n/ar/mac.yaml.
+
+"mac":
+  "by_transformation_tip": "التحولات التي تخفض في كل قطاع فرعي، الأرخص أولًا، بترتيب القطاعات الفرعية في الرسم أعلاه. التحول الذي يخفض في عدة قطاعات فرعية يظهر تحت كل منها، بتكلفته لكل طن في ذلك القطاع الفرعي (كما يوردها ملف ssp_morocco للقطاع الفرعي) وما يخفضه هناك (بعد العمود، MtCO₂e). التحولات التي تزيد انبعاثات القطاع الفرعي تأتي في النهاية، مع ما تزيده هناك ومن دون عمود؛ وتُحتسب في التكلفة الصافية للرسم أعلاه. نسختا LEDS وLEDS with Extra Ambition من التحول تتشاركان صفًا واحدًا."
+  "names":
+    "TX:TRNS:SHIFT_FUEL_PUBLIC_STRATEGY_LEDS": "TRNS: كهربة النقل العام الحضري"

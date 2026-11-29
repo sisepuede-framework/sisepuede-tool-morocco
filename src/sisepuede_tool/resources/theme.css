@@ -1,0 +1,1267 @@
+/* MRV Console theme. Tokens follow the Claude Design "Papyrus" prototype
+   (info/Emissions Modeling Console-4); layout classes were first adapted from
+   mockups/baseline_data_dashboard.html.
+   Base tokens/classes below are copied close to verbatim from that mockup;
+   the "Shiny widget integration" section at the bottom maps Shiny's real
+   generated markup (buttons, inputs, selects, data grids, notifications)
+   onto the same tokens -- those rules are `.app-shell`-scoped so they win
+   over Bootstrap's same-specificity defaults without relying on !important
+   or on winning a load-order race against Shiny's own bootstrap.css. */
+
+:root {
+  /* every font size is multiplied by this (one knob for the whole interface) */
+  --font-scale: 1.1;
+  --bg: #F6F2E9;
+  --surface: #FFFDF8;
+  --surface-2: #FBF8F1;
+  --surface-3: #F1EBDF;
+  --track: #EFE9DC;
+  --sidebar-bg: #0E3B2E;
+  --sidebar-bg-2: #175340;
+  --sidebar-text: #C9D8CF;
+  --sidebar-text-active: #EEF3EF;
+  --sidebar-muted: #8AA89A;
+  --sidebar-border: rgba(255,255,255,0.12);
+  --gold: #D1A84A;
+  --border: #DDD4C2;
+  --border-soft: #E8E1D2;
+  --border-strong: #D3C9B5;
+  --text: #1C2B33;
+  --text-2: #2A3940;
+  --text-secondary: #45545A;
+  --text-label: #6F7A78;
+  --text-muted: #8A948F;
+  --accent: #0F6E6E;
+  --accent-hover: #0A5050;
+  --accent-soft: rgba(15,110,110,0.08);
+  --accent-soft-2: rgba(15,110,110,0.14);
+  --accent-contrast: #FFFFFF;
+  --rust: #B4532A;
+  --rust-soft: rgba(180,83,42,0.08);
+  --amber: #A8641F;
+  --danger: #B4532A;
+  --danger-soft: rgba(180,83,42,0.08);
+  --success: #0F6E6E;
+  --warning: #A8641F;
+  --shadow: rgba(28, 43, 51, 0.06);
+  --focus-ring: rgba(15, 110, 110, 0.30);
+  --sec-afolu: oklch(0.62 0.09 145);
+  --sec-energy: oklch(0.60 0.09 245);
+  --sec-ce: oklch(0.66 0.11 55);
+  --sec-ippu: oklch(0.72 0.11 90);
+  --sec-other: #8A948F;
+}
+
+/* Always light, like the Claude Design prototype (it has no dark mode).
+   The dark palette below applies only with <html data-theme="dark">. */
+:root[data-theme="dark"] {
+  --bg: #121815;
+  --surface: #18201C;
+  --surface-2: #1D2622;
+  --surface-3: #232D28;
+  --track: #232D28;
+  --sidebar-bg: #0A231B;
+  --sidebar-bg-2: #12382B;
+  --sidebar-text: #B4C7BC;
+  --sidebar-text-active: #EEF3EF;
+  --sidebar-muted: #7E9A8D;
+  --sidebar-border: rgba(255,255,255,0.08);
+  --gold: #D9B45E;
+  --border: #2E3833;
+  --border-soft: #26302B;
+  --border-strong: #3B4741;
+  --text: #E8ECE6;
+  --text-2: #D5DCD6;
+  --text-secondary: #A9B5AF;
+  --text-label: #8F9C96;
+  --text-muted: #77837D;
+  --accent: #4FB3A8;
+  --accent-hover: #6CC6BC;
+  --accent-soft: rgba(79,179,168,0.12);
+  --accent-soft-2: rgba(79,179,168,0.20);
+  --accent-contrast: #06231D;
+  --rust: #E0875E;
+  --rust-soft: rgba(224,135,94,0.12);
+  --amber: #D9A15A;
+  --danger: #E0875E;
+  --danger-soft: rgba(224,135,94,0.12);
+  --success: #4FB3A8;
+  --warning: #D9A15A;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --focus-ring: rgba(79, 179, 168, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+  border-radius: 6px;
+}
+
+/* ---------- Shell ---------- */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  background: var(--sidebar-bg);
+  border-inline-end: 1px solid var(--sidebar-border);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.brand {
+  padding: 4px 10px 22px;
+  border-bottom: 1px solid var(--sidebar-border);
+  margin-bottom: 18px;
+}
+
+.brand-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.flag-icon {
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px var(--sidebar-border);
+}
+.flag-icon svg { display: block; width: 100%; height: 100%; }
+
+.brand-eyebrow {
+  font-size: calc(12px * var(--font-scale));
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #7A8778;
+}
+
+.brand-title {
+  font-size: calc(22px * var(--font-scale));
+  font-weight: 600;
+  color: var(--sidebar-text-active);
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: calc(12.5px * var(--font-scale));
+  color: #9CA79A;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--sidebar-border);
+  padding: 3px 8px;
+  border-radius: 100px;
+}
+
+.brand-sub .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #4CAE9B;
+}
+
+nav { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.nav-group-label {
+  font-size: calc(11.5px * var(--font-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6E7B6C;
+  padding: 0 10px 6px;
+}
+
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 500;
+  color: var(--sidebar-text);
+  transition: background 120ms ease, color 120ms ease;
+  cursor: pointer;
+}
+
+.nav-item svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.85; }
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.055);
+  color: var(--sidebar-text-active);
+}
+
+.nav-item.active {
+  color: #EAF6F2;
+  background: rgba(76, 174, 155, 0.18);
+}
+.nav-item.active svg { opacity: 1; color: #6FCBB8; }
+
+.sidebar-foot {
+  border-top: 1px solid var(--sidebar-border);
+  padding-top: 14px;
+  margin-top: 8px;
+  font-size: calc(12.5px * var(--font-scale));
+  color: #6E7B6C;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ---------- Main ---------- */
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.topbar-crumb {
+  font-size: calc(12.5px * var(--font-scale));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.topbar-title {
+  font-size: calc(26.5px * var(--font-scale));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.topbar-desc {
+  color: var(--text-secondary);
+  font-size: calc(15px * var(--font-scale));
+  margin-top: 4px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); }
+
+/* Generic padding wrapper around whichever page is currently active in the
+   hidden navset -- pages that opt into the two-column .content grid below
+   (currently just Baseline Data) get their padding from here, not from
+   .content itself, so the two don't double up when nested. */
+.page-wrap { padding: 28px 32px 48px; }
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(380px, 1.15fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header .icon-badge {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-header .icon-badge svg { width: 17px; height: 17px; }
+
+.card-header h2 {
+  font-size: calc(17px * var(--font-scale));
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-header p {
+  font-size: calc(14px * var(--font-scale));
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+
+/* ---------- Form elements ---------- */
+
+.field { display: flex; flex-direction: column; gap: 7px; }
+
+.field-label {
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-hint { font-size: calc(13px * var(--font-scale)); color: var(--text-muted); }
+
+.dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: var(--surface-2);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.dropzone:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.dropzone svg { width: 22px; height: 22px; color: var(--text-muted); }
+
+.dropzone-name { font-size: calc(13px * var(--font-scale)); color: var(--text-muted); }
+
+/* ---------- Empty states ---------- */
+
+.empty-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: calc(14px * var(--font-scale));
+  color: var(--text-muted);
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.empty-note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+.empty-note.text-danger { color: var(--danger); background: var(--danger-soft); border-color: var(--danger); }
+.empty-note.text-success { color: var(--success); background: var(--accent-soft); border-color: var(--accent); }
+
+.preview-box {
+  border: 1px dashed var(--border-strong);
+  border-radius: 7px;
+  padding: 20px;
+  text-align: center;
+  font-size: calc(14px * var(--font-scale));
+  color: var(--text-muted);
+}
+
+.table-wrap { overflow-x: auto; }
+
+.divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 980px) {
+  .content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: relative;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    padding: 14px 16px;
+  }
+  .brand { border-bottom: none; border-inline-end: 1px solid var(--sidebar-border); padding-block: 0; padding-inline: 4px 18px; margin-bottom: 0; margin-inline-end: 6px; }
+  nav { flex-direction: row; gap: 14px; }
+  .nav-group { flex-direction: row; gap: 4px; }
+  .nav-group-label { display: none; }
+  .sidebar-foot { display: none; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   Shiny widget integration -- maps Shiny's real generated markup onto the
+   tokens/classes above. Scoped under .app-shell so these win over
+   Bootstrap's same-specificity defaults regardless of stylesheet load order.
+   ========================================================================== */
+
+.app-shell .container-fluid,
+body > .container-fluid { padding: 0; margin: 0; max-width: none; }
+
+/* Card content: real Shiny widgets rendered inside .card-body. The base
+   color here covers plain, unclassed text (p/li/span/ul) that pages built
+   with bare ui.card()/ui.p() -- most pages besides Baseline Data -- rely on
+   inheriting; without it that text falls back to Bootstrap's light-theme
+   body color, which is unreadable on this dark background. */
+.app-shell .card-body { color: var(--text); }
+.app-shell .card-body .shiny-input-container { width: 100%; padding: 0; }
+.app-shell .card-body label { font-size: calc(14px * var(--font-scale)); font-weight: 600; color: var(--text); margin-bottom: 7px; }
+.app-shell .card-body h6 { font-size: calc(14px * var(--font-scale)); font-weight: 600; color: var(--text); margin: 4px 0 7px; }
+
+.app-shell .form-control,
+.app-shell .form-select,
+.app-shell input[type="text"],
+.app-shell select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+.app-shell .form-control:focus,
+.app-shell .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* File input: Shiny renders an input-group (text field + Browse button +
+   progress bar) rather than the mockup's custom dropzone div -- restyle
+   that group to read as a dropzone instead of trying to replace its markup
+   (replacing it would risk breaking the upload JS binding). */
+.app-shell .input-group:has(input[type="file"]) {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--surface-2);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app-shell .input-group:has(input[type="file"]):hover { border-color: var(--accent); background: var(--accent-soft); }
+.app-shell input[type="file"] { color: var(--text-muted); font-size: calc(14px * var(--font-scale)); }
+.app-shell .input-group .btn {
+  width: auto;
+  height: 34px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: calc(14px * var(--font-scale));
+  font-weight: 600;
+}
+.app-shell .input-group .btn:hover { border-color: var(--accent); color: var(--accent); }
+.app-shell .progress { background: var(--border); border-radius: 100px; height: 6px; }
+.app-shell .progress-bar { background: var(--accent); }
+
+/* Buttons: ui.input_action_button already carries class_="btn-primary" /
+   "btn-outline-danger" alongside Shiny's own "btn btn-default action-button" */
+.app-shell .btn {
+  height: 40px;
+  border-radius: 7px;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border-strong);
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+}
+.app-shell .btn .action-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.app-shell .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.app-shell .btn-primary,
+.app-shell .btn.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+.app-shell .btn-primary:hover,
+.app-shell .btn.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.app-shell .btn-outline-danger,
+.app-shell .btn.btn-outline-danger {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+.app-shell .btn-outline-danger:hover,
+.app-shell .btn.btn-outline-danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.app-shell .btn:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.app-shell .btn-sm { height: 32px; font-size: calc(14px * var(--font-scale)); }
+.app-shell .btn-outline-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text); width: auto; }
+
+/* Data grid (render.DataGrid): light theming only, not a full rebuild */
+.app-shell .shiny-data-grid,
+.app-shell .shiny-data-frame {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: calc(14px * var(--font-scale));
+  --shiny-datagrid-border-color: var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
+.app-shell .shiny-data-grid th,
+.app-shell .shiny-data-grid td {
+  color: var(--text);
+}
+.app-shell .shiny-data-grid th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+/* Notifications */
+.app-shell ~ .shiny-notification,
+#shiny-notification-panel .shiny-notification {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   MRV Console components (Papyrus prototype)
+   ========================================================================== */
+
+.mono, .num { font-family: "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, Menlo, monospace; }
+.section-label {
+  font: 500 calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-label);
+}
+.muted { color: var(--text-muted); }
+.small { font-size: calc(13px * var(--font-scale)); }
+.code { font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace; color: var(--text-label); }
+
+/* ---- Sidebar (workflow steps, gold active bar) ---- */
+.sidebar { padding: 18px 12px; gap: 18px; }
+.brand { padding: 0 4px 14px; margin-bottom: 0; }
+.brand-eyebrow { font: 500 calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .14em; color: var(--sidebar-muted); }
+.brand-title { font-size: calc(16.5px * var(--font-scale)); }
+.region-box {
+  margin-top: 8px; padding: 7px 10px; border: 1px solid var(--sidebar-border); border-radius: 6px;
+  font-size: calc(14px * var(--font-scale)); color: var(--sidebar-text-active); display: flex; justify-content: space-between;
+}
+nav { gap: 16px; }
+.nav-group-label { font: 500 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .12em; color: var(--sidebar-muted); }
+.nav-item { position: relative; font-size: calc(14.5px * var(--font-scale)); padding: 7px 10px; border-radius: 6px; align-items: flex-start; }
+.nav-item:hover { background: rgba(255,255,255,0.06); }
+.nav-item.active { background: var(--sidebar-bg-2); color: var(--sidebar-text-active); }
+.nav-item.active::before {
+  content: ""; position: absolute; inset-inline-start: -12px; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--gold);
+}
+.nav-item.active svg { color: var(--gold); }
+.nav-item .nav-text { display: flex; flex-direction: column; min-width: 0; }
+.nav-item .nav-meta { font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--sidebar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-step {
+  width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1px solid var(--sidebar-muted);
+  font: 600 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.nav-step.done { background: var(--gold); border-color: var(--gold); color: #0E3B2E; }
+.sidebar-foot { gap: 10px; }
+.sidebar-foot .form-check, .sidebar-foot .shiny-input-container { margin: 0; color: var(--sidebar-text); font-size: calc(14px * var(--font-scale)); }
+.sidebar-foot .form-check-label { color: var(--sidebar-text); font-size: calc(14px * var(--font-scale)); font-weight: 500; }
+.sidebar-foot .form-check-input:checked { background-color: var(--gold); border-color: var(--gold); }
+.sidebar-foot .foot-note { font: calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--sidebar-muted); }
+.sidebar-foot .foot-link { display: inline-block; margin-top: 6px; font-size: calc(12.5px * var(--font-scale)); color: var(--sidebar-text); text-decoration: underline; text-underline-offset: 2px; }
+.sidebar-foot .foot-link:hover { color: var(--sidebar-text-active); }
+
+/* ---- Topbar ---- */
+.topbar { padding: 14px 24px; min-height: 64px; align-items: center; }
+.topbar-crumb { font: 500 calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .1em; margin-bottom: 2px; }
+.topbar-title { font-size: calc(20px * var(--font-scale)); }
+.topbar-desc { font-size: calc(14px * var(--font-scale)); color: var(--text-label); margin-top: 1px; }
+.page-wrap { padding: 20px 24px 40px; }
+.page-wrap.flush { padding: 0; }
+
+/* ---- Advanced mode: anything .adv-only is hidden until the switch is on ---- */
+.adv-only { display: none !important; }
+body.advanced-on .adv-only { display: block !important; }
+body.advanced-on .adv-only.d-flex-adv { display: flex !important; }
+.adv-tag {
+  display: inline-block; font: 500 calc(10.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .08em;
+  color: var(--amber); border: 1px solid var(--amber); border-radius: 4px; padding: 0 4px; margin-inline-start: 6px;
+}
+.adv-box { border: 1px dashed var(--border-strong); border-radius: 8px; padding: 12px 14px; background: var(--surface-2); }
+
+/* ---- Small building blocks ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 12px;
+  border: 1px solid var(--border-strong); background: transparent; font-size: calc(13px * var(--font-scale)); color: var(--text-secondary);
+  cursor: pointer; white-space: nowrap;
+}
+.chip.active { background: var(--track); color: var(--text); border-color: var(--border-strong); font-weight: 500; }
+.chip .n { font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-label); }
+.pill { display: inline-flex; align-items: center; gap: 5px; font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.pill-ok { background: var(--accent-soft-2); color: var(--accent); }
+.pill-err { background: var(--rust-soft); color: var(--rust); }
+.pill-warn { background: rgba(168,100,31,0.10); color: var(--amber); }
+.pill-mute { background: var(--track); color: var(--text-label); }
+.pill-run { background: var(--track); color: var(--text); font-weight: 500; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.dot.off { background: transparent; border: 1px solid var(--border-strong); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.sector-afolu { background: var(--sec-afolu); }
+.sector-energy { background: var(--sec-energy); }
+.sector-circular-economy { background: var(--sec-ce); }
+.sector-ippu { background: var(--sec-ippu); }
+.sector-other, .sector-socioeconomic, .sector-zz---cross { background: var(--sec-other); }
+.link-btn {
+  background: none; border: none; padding: 0; color: var(--accent); font-size: calc(14px * var(--font-scale)); font-weight: 500; cursor: pointer;
+}
+.link-btn:hover { color: var(--accent-hover); text-decoration: underline; }
+.link-btn.danger { color: var(--rust); }
+.x-btn { background: none; border: none; color: var(--text-muted); font-size: calc(15.5px * var(--font-scale)); line-height: 1; cursor: pointer; padding: 0 2px; }
+.x-btn:hover { color: var(--rust); }
+.warn-box {
+  border: 1px solid rgba(180,83,42,0.35); background: var(--rust-soft); color: var(--text-2);
+  border-radius: 7px; padding: 10px 12px; font-size: calc(14px * var(--font-scale));
+}
+.warn-box b, .warn-box strong { color: var(--rust); }
+.info-box { border: 1px solid var(--border); background: var(--surface-2); border-radius: 7px; padding: 10px 12px; font-size: calc(14px * var(--font-scale)); color: var(--text-secondary); }
+.ok-box { border: 1px solid rgba(15,110,110,0.30); background: var(--accent-soft); border-radius: 7px; padding: 10px 12px; font-size: calc(14px * var(--font-scale)); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: calc(14px * var(--font-scale)); }
+.kv .k { color: var(--text-label); }
+.kv .v { font-family: "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text); }
+
+/* Buttons that should size to content (the base .btn rule is full width) */
+.app-shell .btn.btn-inline, .app-shell .btn-row .btn { width: auto; padding: 0 14px; height: 34px; font-size: calc(14px * var(--font-scale)); }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.app-shell .btn.btn-ghost { background: transparent; border: 1px dashed var(--border-strong); color: var(--text-2); }
+.app-shell .btn.btn-rust { background: var(--rust); border-color: var(--rust); color: #fff; }
+
+/* Segmented control: ui.input_radio_buttons(..., inline=True) wrapped in .seg.
+   Shiny 1.8 markup: .shiny-options-group > label.radio-inline > input + span */
+.seg .shiny-options-group { display: inline-flex; background: var(--track); border-radius: 7px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg label.radio-inline { margin: 0; padding: 0; cursor: pointer; font-weight: 500; }
+.seg label.radio-inline input[type=radio] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+.seg label.radio-inline span { display: inline-block; padding: 4px 11px; border-radius: 5px; font-size: calc(13px * var(--font-scale)); color: var(--text-secondary); }
+.seg label.radio-inline input:checked + span { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px var(--shadow); }
+.seg label.radio-inline input:focus-visible + span { box-shadow: 0 0 0 2px var(--focus-ring); }
+
+/* ---- Pathways page: three columns ---- */
+.pw-strip {
+  height: 56px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 20px;
+  border-bottom: 1px solid var(--border); background: var(--bg);
+}
+.pw-tabs { display: flex; gap: 6px; align-items: center; min-width: 0; overflow-x: auto; flex: 1; }
+.pw-tab {
+  display: flex; gap: 7px; align-items: center; padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border);
+  background: transparent; font-size: calc(14px * var(--font-scale)); font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap;
+}
+.pw-tab .n { font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-label); }
+.pw-tab.active { background: var(--surface); border-color: var(--accent); color: var(--text); box-shadow: 0 1px 2px var(--shadow); }
+.pw-tab.new { border-style: dashed; border-color: #C2B7A1; color: var(--text-2); }
+.pw-root { display: flex; flex-direction: column; height: 100%; }
+.pw-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr) 330px; flex: 1; min-height: 0; }
+.pw-col { overflow-y: auto; min-height: 0; }
+.pw-left { border-inline-end: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; }
+.pw-right { border-inline-start: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; }
+.pw-center { background: var(--bg); display: flex; flex-direction: column; }
+.pw-pad { padding: 14px 16px; }
+.pw-center-body { padding: 20px 26px 24px; display: flex; flex-direction: column; gap: 20px; flex: 1; }
+.pw-footer {
+  position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--border);
+  padding: 10px 26px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  z-index: 3; margin-top: auto;
+}
+.pw-footer .note { font-size: calc(13px * var(--font-scale)); color: var(--text-label); }
+
+.tf-sector { margin-top: 10px; }
+.tf-sector > .section-label { display: flex; align-items: center; gap: 6px; padding: 4px 4px 6px; }
+.tf-row {
+  display: flex; gap: 8px; align-items: flex-start; padding: 7px 8px; border-radius: 6px; cursor: pointer;
+  border-inline-start: 2px solid transparent;
+}
+.tf-row:hover { background: var(--surface-3); }
+.tf-row.active { background: var(--accent-soft); border-inline-start-color: var(--accent); }
+.tf-row .chev { color: var(--text-muted); font-size: calc(11px * var(--font-scale)); width: 10px; margin-top: 3px; }
+.tf-row .name { font-size: calc(14px * var(--font-scale)); font-weight: 500; color: var(--text); line-height: 1.3; }
+.tf-row .meta { font-size: calc(12px * var(--font-scale)); color: var(--text-label); }
+.tf-row.broken .name { color: var(--text-muted); }
+.tx-list { margin-block: 2px 6px; margin-inline: 22px 0; border-inline-start: 1px solid var(--border); padding-inline-start: 8px; display: flex; flex-direction: column; gap: 1px; }
+.tx-item { display: flex; gap: 6px; align-items: center; padding: 5px 6px; border-radius: 5px; cursor: pointer; font-size: calc(13px * var(--font-scale)); }
+.tx-item:hover { background: var(--surface-3); }
+.tx-item.active { background: var(--accent-soft-2); }
+.tx-item .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.tx-item .spec { font: calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-label); white-space: nowrap; }
+.tx-item.add { color: var(--accent); font-weight: 500; }
+.tx-src { font: calc(10.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--amber); border: 1px solid rgba(168,100,31,0.45); border-radius: 3px; padding: 0 3px; }
+
+.tf-head .crumb { font: 500 calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .1em; color: var(--text-label); }
+.tf-head h2 { font-size: calc(23px * var(--font-scale)); font-weight: 600; margin: 4px 0 6px; letter-spacing: -0.01em; }
+.tf-head p { font-size: calc(14.5px * var(--font-scale)); color: var(--text-secondary); margin: 0; max-width: 72ch; }
+.emis-badge { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; background: var(--surface); min-width: 170px; }
+.emis-badge .v { font-weight: 600; font-size: calc(15px * var(--font-scale)); margin-top: 2px; }
+.dir-down { color: var(--accent); }
+.dir-up { color: var(--rust); }
+.dir-mixed, .dir-flat { color: var(--text-label); }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+.panel-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; flex-wrap: wrap; }
+.panel-head .hint { font-size: calc(12.5px * var(--font-scale)); color: var(--text-muted); }
+.moves-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border-soft); }
+.moves-row:first-of-type { border-top: none; }
+.moves-row .vname { font-size: calc(14px * var(--font-scale)); color: var(--text); }
+.moves-row .vcode { font: calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.moves-row .vdir { font-size: calc(13px * var(--font-scale)); font-weight: 500; text-align: end; }
+.moves-row.emissions .vname { font-weight: 600; }
+.kind-tag { font: calc(10.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-label); border: 1px solid var(--border); border-radius: 3px; padding: 0 3px; margin-inline-end: 6px; }
+
+.tray-group { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); }
+.tray-group .tname { font-size: calc(14px * var(--font-scale)); font-weight: 500; cursor: pointer; }
+.tray-group .tname:hover { color: var(--accent); }
+.tray-tx { display: flex; gap: 6px; align-items: center; font-size: calc(12.5px * var(--font-scale)); color: var(--text-secondary); padding-block: 3px 0; padding-inline: 16px 0; }
+.tray-tx .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tray-foot { margin-top: auto; padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+
+.editor-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; }
+.editor-grid .shiny-input-container { width: 100% !important; }
+.ramp-chart svg { width: 100%; height: auto; display: block; }
+
+/* irs (Shiny slider) in the accent color */
+.app-shell .irs--shiny .irs-bar { background: var(--accent); border-color: var(--accent); }
+.app-shell .irs--shiny .irs-single, .app-shell .irs--shiny .irs-from, .app-shell .irs--shiny .irs-to { background: var(--accent); }
+.app-shell .irs--shiny .irs-handle { border-color: var(--accent); }
+
+/* ---- Run page ---- */
+.run-grid { display: grid; grid-template-columns: minmax(420px, 1.1fr) minmax(380px, 1fr); gap: 18px; align-items: start; }
+.matrix { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--font-scale)); }
+.matrix th { font: 500 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-label); text-align: center; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.matrix th:first-child, .matrix td:first-child { text-align: start; }
+.matrix td { padding: 8px; border-bottom: 1px solid var(--border-soft); text-align: center; }
+.matrix td .form-check { display: inline-flex; justify-content: center; margin: 0; padding: 0; min-height: 0; }
+.matrix td .form-check-input { margin: 0; width: 18px; height: 18px; }
+.matrix td .shiny-input-container { width: auto !important; margin: 0; }
+.matrix td.bau { background: var(--track); color: var(--text-label); font-size: calc(12px * var(--font-scale)); }
+.history { width: 100%; border-collapse: collapse; font-size: calc(14px * var(--font-scale)); }
+.history th { font: 500 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-label); text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.history td { padding: 9px 8px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+.history .err { color: var(--rust); font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+
+/* simple card used by redesigned pages */
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.box-head { display: flex; justify-content: flex-start; align-items: baseline; gap: 10px; }
+/* title, ⓘ and unit together on the left; the last control (export, picker,
+   switch) on the right. With space-between the ⓘ and the unit floated in the middle. */
+.box-head > :last-child:not(:first-child):not(.info-tip) { margin-inline-start: auto; }
+.box-title { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.box-head .btn-row .shiny-input-container { margin-bottom: 0; width: auto; }
+
+@media (max-width: 1180px) {
+  .pw-grid { grid-template-columns: 330px minmax(0, 1fr); height: auto; }
+  .pw-right { grid-column: 1 / -1; border-inline-start: none; border-top: 1px solid var(--border); }
+  .run-grid { grid-template-columns: 1fr; }
+}
+
+/* The main area is a fixed-height column: the topbar stays put and each page
+   scrolls inside it. The Pathways page (flush) scrolls per column instead. */
+.main { height: 100vh; overflow: hidden; }
+.main > .tab-content { flex: 1; min-height: 0; overflow-y: auto; }
+.main > .tab-content > .tab-pane.active { height: 100%; }
+.page-wrap.flush { height: 100%; padding: 0; overflow: hidden; }
+.topbar { position: static; flex: none; }
+@media (max-width: 860px) {
+  .main { height: auto; overflow: visible; }
+  .page-wrap.flush { height: auto; overflow: visible; }
+}
+
+/* ---- Projects page ---- */
+.proj-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+.proj-grid > .box:last-child { position: sticky; top: 0; }
+.kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.kpi-strip .kpi { padding: 8px 10px; border-inline-start: 1px solid var(--border); min-width: 0; }
+.kpi-strip .kpi:first-child { border-inline-start: none; }
+.kpi-strip .kpi .mono { overflow: hidden; text-overflow: ellipsis; }
+.scope-box {
+  width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: #fff; font-size: calc(12px * var(--font-scale)); line-height: 16px; padding: 0; cursor: pointer;
+}
+.scope-box.on { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 1180px) { .proj-grid { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Sidebar as an icon rail (desktop): 60px of icons and step badges; opens
+   over the page on hover or keyboard focus. body.sidebar-pinned keeps it open.
+   ========================================================================== */
+.rail-mark, .rail-adv { display: none; }
+
+@media (min-width: 861px) {
+  .app-shell { grid-template-columns: 60px minmax(0, 1fr); }
+  body.sidebar-pinned .app-shell { grid-template-columns: 236px minmax(0, 1fr); }
+
+  .sidebar {
+    width: 60px;
+    overflow-x: hidden;
+    z-index: 40;
+    transition: width 160ms ease 150ms, box-shadow 160ms ease 150ms;
+  }
+  .sidebar:hover, .sidebar:focus-within {
+    width: 236px;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22);
+    transition-delay: 0ms;
+  }
+  body.sidebar-pinned .sidebar { width: 236px; box-shadow: none; }
+
+  .sidebar .brand, .sidebar .nav-group-label, .sidebar .nav-text, .sidebar .sidebar-foot {
+    white-space: nowrap;
+    transition: opacity 120ms ease 150ms;
+  }
+  .sidebar .nav-item { overflow: hidden; }
+  /* fixed widths so the text doesn't re-wrap while the rail opens */
+  .sidebar .brand, .sidebar .sidebar-foot { min-width: 212px; }
+  .sidebar .sidebar-foot .foot-note { white-space: normal; }
+
+  body:not(.sidebar-pinned) .sidebar:not(:hover):not(:focus-within) .brand,
+  body:not(.sidebar-pinned) .sidebar:not(:hover):not(:focus-within) .nav-group-label,
+  body:not(.sidebar-pinned) .sidebar:not(:hover):not(:focus-within) .nav-text,
+  body:not(.sidebar-pinned) .sidebar:not(:hover):not(:focus-within) .sidebar-foot {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* collapsed-only markers: menu glyph over the brand, ADV when advanced is on */
+  .sidebar { position: sticky; }
+  .rail-mark {
+    display: flex; position: absolute; top: 18px; inset-inline-start: 0; width: 60px; justify-content: center;
+    color: var(--sidebar-muted); pointer-events: none;
+  }
+  .rail-mark .flag-icon { width: 27px; height: 18px; box-shadow: 0 0 0 1px var(--sidebar-border); }
+  body.advanced-on .rail-adv {
+    display: block; align-self: flex-start; margin-inline-start: -2px;
+    font: 600 calc(10.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .06em; color: var(--gold);
+    border: 1px solid var(--gold); border-radius: 4px; padding: 1px 4px;
+  }
+  .sidebar:hover .rail-mark, .sidebar:focus-within .rail-mark, body.sidebar-pinned .rail-mark,
+  .sidebar:hover .rail-adv, .sidebar:focus-within .rail-adv, body.sidebar-pinned .rail-adv { display: none !important; }
+}
+
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pin-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0;
+  border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--sidebar-muted);
+}
+.pin-btn svg { width: 15px; height: 15px; }
+.pin-btn:hover { color: var(--sidebar-text-active); border-color: var(--sidebar-border); }
+.pin-btn[aria-pressed="true"] { color: var(--gold); border-color: var(--sidebar-border); background: rgba(255,255,255,0.06); }
+@media (max-width: 860px) { .pin-btn { display: none; } }
+
+/* ---- ⓘ with the sisepuede name: only with Advanced options on ---- */
+.code-tip { display: none !important; }
+body.advanced-on .code-tip { display: inline-flex !important; }
+
+/* ---- Magnitude range (native input; see param_widget._range_with_exact) ---- */
+.mrv-range-row { display: flex; align-items: center; gap: 12px; margin: 2px 0 8px; }
+.mrv-range {
+  --fill: 0%;
+  flex: 1; min-width: 0; height: 22px; margin: 0; background: transparent;
+  -webkit-appearance: none; appearance: none; cursor: pointer; touch-action: none;
+}
+.mrv-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 100px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+}
+.mrv-range::-moz-range-track { height: 6px; border-radius: 100px; background: var(--track); }
+.mrv-range::-moz-range-progress { height: 6px; border-radius: 100px; background: var(--accent); }
+.mrv-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--accent); box-shadow: 0 1px 3px var(--shadow);
+}
+.mrv-range::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent);
+}
+.mrv-range:focus-visible { box-shadow: none; }
+.mrv-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--focus-ring); }
+.mrv-range-out { min-width: 64px; text-align: end; font-size: calc(14.5px * var(--font-scale)); font-weight: 600; color: var(--text); }
+
+/* ---- Dict tables (param_schemas.yaml) ---- */
+.dict-table { border: 1px solid var(--border-soft); border-radius: 7px; padding: 10px 12px; background: var(--surface-2); }
+.dict-title { font-size: calc(14px * var(--font-scale)); font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.dict-rows { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; }
+.dict-row { display: flex; align-items: center; gap: 8px; }
+.dict-row .shiny-input-container { width: auto !important; margin: 0; }
+.dict-row .shiny-input-container > label:empty { display: none; }
+.dict-row input[type=number] { width: 78px; height: 30px; padding: 2px 8px; text-align: end; }
+.dict-key { flex: 1; min-width: 0; font-size: calc(14px * var(--font-scale)); color: var(--text-2); }
+.dict-unit { width: 22px; font-size: calc(13px * var(--font-scale)); color: var(--text-muted); }
+.dict-bounds input[type=number] { width: 96px; }
+.dict-bound-head { width: 96px; text-align: end; }
+.dict-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 80px; gap: 6px; }
+.dict-pair input[type=number] { width: 80px; }
+.dict-pair .shiny-input-container { width: 100% !important; }
+.dict-pair select { width: 100%; height: 30px; padding: 2px 8px; font-size: calc(14px * var(--font-scale)); }
+.dict-pair-head { margin-top: 6px; }
+.dict-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0; }
+.dict-total { font: 500 calc(13px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-secondary); }
+.dict-total.bad { color: var(--danger); font-weight: 600; }
+
+/* ---- Sector filter chips (Pathways, left column) ---- */
+.chip-filter > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 2px; margin-bottom: 6px; }
+.chip-filter > summary::-webkit-details-marker { display: none; }
+.chip-filter > summary::before { content: "▸"; color: var(--text-muted); font-size: calc(11px * var(--font-scale)); margin-inline-end: 5px; }
+.chip-filter[open] > summary::before { content: "▾"; }
+.sector-chips { display: flex; flex-direction: column; gap: 5px; }
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.chip-sector {
+  display: inline-flex; align-items: center; gap: 5px; margin-inline-end: 2px;
+  font: 500 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-label);
+}
+.region-box .region-name { display: inline-flex; align-items: center; gap: 8px; }
+.region-box .flag-icon { width: 21px; height: 14px; }
+.sector-chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px;
+  border: 1.5px dotted var(--border-strong); border-radius: 100px; background: transparent;
+  font-size: calc(12.5px * var(--font-scale)); font-weight: 500; color: var(--text-2);
+}
+.sector-chip .n { font: calc(12px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text-muted); }
+.sector-chip:hover { background: var(--surface-2); }
+.sector-chip.on { border-style: solid; background: var(--accent-soft-2); color: var(--text); font-weight: 600; }
+.sector-chip.on .n { color: var(--text-secondary); }
+.sector-chip.all.on { border-color: var(--accent); color: var(--accent); }
+.sector-afolu-chip { border-color: var(--sec-afolu); }
+.sector-energy-chip { border-color: var(--sec-energy); }
+.sector-circular-economy-chip { border-color: var(--sec-ce); }
+.sector-ippu-chip { border-color: var(--sec-ippu); }
+.sector-socioeconomic-chip, .sector-other-chip { border-color: var(--sec-other); }
+
+/* ---- Results pages (Emissions & drivers, Costs & benefits) ---- */
+.res-page { display: flex; flex-direction: column; gap: 16px; }
+.res-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px;
+}
+.res-bar .btn { width: auto; }
+.res-bar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.res-bar-row .shiny-input-container { margin: 0; }
+.res-nemomod-warn { margin-top: 8px; }
+.res-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.res-controls .shiny-input-container { margin: 0; width: auto; }
+/* Occupations and skills: each filter's label above it, the filters side by side */
+.skills-controls { align-items: flex-end; gap: 10px 18px; margin: 4px 0 6px; }
+.skills-controls .control-label { display: block; margin-bottom: 4px; font-size: calc(12.5px * var(--font-scale)); color: var(--text-secondary); }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.kpi-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.kpi-head { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.kpi-vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kpi-vals .k { font: 500 calc(11px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-label); }
+.kpi-vals .v { font: 500 calc(17px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; color: var(--text); white-space: nowrap; }
+.kpi-vals .v .pct { font-size: calc(12.5px * var(--font-scale)); color: var(--accent); margin-inline-start: 4px; }
+.kpi-vals .v.pos { color: var(--accent); }
+.kpi-vals .v.neg { color: var(--rust); }
+.drv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.drv-card { border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px 8px; background: var(--surface-2); min-width: 0; }
+.drv-card.wide { grid-column: 1 / -1; }
+.drv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.drv-title { font-weight: 500; }
+.drv-sum { margin-top: 2px; }
+.drv-card.dim { opacity: .62; }
+.drv-divider { grid-column: 1 / -1; margin-top: 4px; }
+/* drivers header: pinned to the top of the page while the drivers scroll (above Plotly's modebar) */
+.drv-sticky {
+  position: sticky; top: 0; z-index: 1002;
+  margin: -16px -18px 0; padding: 12px 18px 10px;
+  background: var(--surface); border-bottom: 1px solid var(--border-soft); border-radius: 8px 8px 0 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.drv-sticky-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.drv-sticky-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.drv-sticky-title { font-weight: 600; font-size: calc(15.5px * var(--font-scale)); }
+.drv-sticky .shiny-input-container { margin-bottom: 0; width: auto; }
+.drv-vals { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.drv-val { display: inline-flex; align-items: center; gap: 5px; font-family: "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; }
+.chip-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  border-radius: 999px; padding: 2px 10px; font: calc(12.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", monospace; cursor: pointer;
+}
+.chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+.cb-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+.cb-side { position: sticky; top: 0; }
+/* C&B: total by CB type on the left of the yearly chart on very wide screens,
+   above it otherwise (side by side on a laptop the long names were cut and the
+   yearly chart got a sliver) */
+.cb-split { display: grid; grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+.cb-breakdown { border-inline-end: 1px solid var(--border); padding-inline-end: 12px; }
+.cb-breakdown .box-head { margin-bottom: 4px; }
+.cb-filters { align-items: flex-end; }
+.cb-filters .shiny-input-container > label { font-size: calc(12px * var(--font-scale)); color: var(--text-secondary); margin-bottom: 4px; }
+.cb-item-filters { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 1919px) {
+  .cb-split { grid-template-columns: 1fr; }
+  .cb-breakdown { border-inline-end: none; padding-inline-end: 0; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+}
+.cb-kpis .v { font-size: calc(18px * var(--font-scale)); }
+.npv-list { display: flex; flex-direction: column; gap: 7px; }
+.npv-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 92px; gap: 8px; align-items: center; font-size: calc(13px * var(--font-scale)); }
+.npv-name { color: var(--text-secondary); line-height: 1.2; }
+.npv-track { height: 10px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.npv-bar { height: 100%; border-radius: 3px; }
+.npv-val { text-align: end; font-size: calc(12.5px * var(--font-scale)); }
+.cb-flip { display: flex; align-items: center; gap: 4px; }
+.cb-flip .form-group, .cb-flip .shiny-input-container { margin-bottom: 0; }
+.cb-compare-wrap { overflow-x: auto; }
+.cb-compare { width: 100%; border-collapse: collapse; font-size: calc(13px * var(--font-scale)); }
+.cb-compare th, .cb-compare td { padding: 5px 6px; white-space: nowrap; border-bottom: 1px solid var(--border); text-align: end; vertical-align: top; }
+.cb-compare thead th { font-weight: 600; white-space: nowrap; }
+.cb-compare thead .swatch { margin-inline-end: 5px; }
+.cb-compare tbody th { white-space: normal; text-align: start; font-weight: 500; color: var(--text-secondary); }
+.cb-compare .cb-cmp-key td { font-size: calc(15px * var(--font-scale)); font-weight: 600; }
+.cb-compare .cb-cmp-sep th, .cb-compare .cb-cmp-sep td { border-bottom: 2px solid var(--border); }
+.cb-compare .cb-cmp-name { font-weight: 400; line-height: 1.2; }
+.cb-compare thead th.cb-cmp-unit { font-weight: 400; color: var(--text-secondary); text-align: start; white-space: normal; }
+.cb-compare td.pos { color: var(--accent); }
+.cb-compare td.neg { color: var(--rust); }
+@media (max-width: 1180px) {
+  .cb-grid { grid-template-columns: 1fr; }
+  .drv-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Modals (ui.modal): Shiny appends them to <body>, outside .app-shell,
+   so the form and button rules above don't reach them ---- */
+.modal-backdrop.show { background: #0E3B2E; opacity: .35; }
+.modal-content {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 18px 48px rgba(28, 43, 51, 0.18);
+  font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+.modal-header { border-bottom: 1px solid var(--border-soft); padding: 16px 20px 12px; }
+.modal-title { font-size: calc(18px * var(--font-scale)); font-weight: 600; color: var(--text); }
+.modal-body { padding: 16px 20px; }
+.modal-footer { border-top: 1px solid var(--border-soft); padding: 12px 20px; background: var(--surface-2); border-radius: 0 0 10px 10px; }
+.modal-body .shiny-input-container > label, .modal-body .control-label {
+  font: 500 calc(11.5px * var(--font-scale)) "IBM Plex Mono", "IBM Plex Sans Arabic", ui-monospace, monospace; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--text-label); margin-bottom: 6px;
+}
+.modal-body .shiny-input-container { width: 100%; margin-bottom: 14px; }
+.modal-body .form-control, .modal-body .form-select, .modal-body input[type="text"], .modal-body select, .modal-body textarea {
+  height: 38px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); width: 100%; font-size: calc(14.5px * var(--font-scale));
+}
+.modal-body textarea { height: auto; padding: 8px 12px; }
+.modal-body .form-control:focus, .modal-body .form-select:focus, .modal-body textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); outline: none;
+}
+.modal-body .form-check { padding-inline-start: 1.7em; margin-bottom: 4px; }
+.modal-body .radio label, .modal-body .checkbox label {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 6px; cursor: pointer;
+  font: calc(14.5px * var(--font-scale)) "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif; color: var(--text);
+}
+.modal-body input[type="radio"], .modal-body input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.modal-body input[type="radio"], .modal-body input[type="checkbox"] { border-color: var(--border-strong); }
+.modal-body input[type="radio"]:checked, .modal-body input[type="checkbox"]:checked { background-color: var(--accent); border-color: var(--accent); }
+.modal-body input[type="radio"]:focus, .modal-body input[type="checkbox"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+.modal-body .form-check-label {
+  font: calc(14.5px * var(--font-scale)) "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif; letter-spacing: 0; text-transform: none; color: var(--text);
+}
+.modal-body .form-check-input { border-color: var(--border-strong); background-color: var(--surface); }
+.modal-body .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+.modal-body .form-check-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+.modal .btn {
+  height: 36px; padding: 0 16px; border-radius: 7px; font-size: calc(14.5px * var(--font-scale)); font-weight: 600;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); width: auto;
+}
+.modal .btn:hover { border-color: var(--accent); color: var(--accent); }
+.modal .btn-primary, .modal .btn.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.modal .btn-primary:hover, .modal .btn.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); }
+.modal .btn-rust, .modal .btn-outline-danger { background: var(--rust); border-color: var(--rust); color: #fff; }
+.modal .btn-close:focus { box-shadow: 0 0 0 3px var(--focus-ring); }
+
+/* ---- ⓘ info bubbles (ui/components/info_tip.py; click handling in app_shell) ---- */
+.info-tip {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: none; padding: 0 2px; margin: 0; margin-inline-start: 4px; line-height: 1;
+  font-size: calc(13px * var(--font-scale)); font-weight: 400; color: var(--text-label); cursor: pointer; vertical-align: baseline;
+}
+.info-tip:hover, .info-tip.open, .info-tip:focus-visible { color: var(--accent); outline: none; }
+.info-tip::after {
+  content: attr(data-tip);
+  position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%);
+  width: max-content; max-width: 280px; white-space: normal; text-align: start;
+  background: var(--text); color: var(--surface); border-radius: 6px; padding: 7px 10px;
+  font: 400 calc(12.5px * var(--font-scale))/1.4 "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif; letter-spacing: 0; text-transform: none;
+  box-shadow: 0 6px 18px rgba(28, 43, 51, 0.18);
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 1060; transition: opacity .12s;
+}
+.info-tip.tip-left::after { left: auto; right: -4px; transform: none; }
+.info-tip.tip-right::after { left: -4px; transform: none; }
+.info-tip:hover::after, .info-tip:focus-visible::after, .info-tip.open::after { opacity: 1; visibility: visible; }
+
+/* ---- Topbar tools: status pill + language selector ---- */
+.topbar-tools { display: flex; align-items: center; gap: 10px; flex: none; }
+.app-shell select.lang-select {
+  width: auto; height: 32px; font-size: calc(13.5px * var(--font-scale)); color: var(--text-secondary);
+  padding-inline: 10px; border-radius: 100px; cursor: pointer;
+}
+
+/* ---- Article 6 (ui/page_article_6.py) ---- */
+.a6-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 10px; font-size: calc(12.5px * var(--font-scale)); color: var(--text-secondary); }
+.a6-legend { align-items: center; }
+.a6-legend-item { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; margin: 0 -6px; border: 0; border-radius: 4px; background: none; font: inherit; color: inherit; cursor: pointer; }
+.a6-legend-item:hover { background: var(--track); }
+.a6-legend-item:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus-ring); }
+/* a group switched off: faded and struck through */
+.a6-legend-item.off { opacity: 0.45; text-decoration: line-through; }
+.a6-price-all { align-items: flex-end; }
+.a6-price-years { margin: 6px 0 8px; }
+.a6-price-years summary { cursor: pointer; font-size: calc(13px * var(--font-scale)); color: var(--accent); margin-bottom: 6px; }
+.a6-price-all .btn { margin-bottom: 1rem; }
+/* carbon price benchmarks (World Bank), inside the advanced price box */
+.a6-bench { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--border-strong); }
+.a6-bench > summary { cursor: pointer; font-size: calc(13px * var(--font-scale)); font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.a6-bench-controls { align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+.a6-bench-controls .shiny-input-container { margin-bottom: 0; }
+.a6-bench-table td, .a6-bench-table th { white-space: nowrap; }
+.a6-bench-table td:first-child { white-space: normal; }
+.a6-bench-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 6px; vertical-align: baseline; }
+.a6-bench-notes { display: grid; gap: 2px; margin-top: 6px; }
+.btn-xs { padding: 1px 8px; font-size: calc(12px * var(--font-scale)); }
+
+/* MAC page: the filters have a label above them: line the segmented ones up with the select */
+.mac-controls { align-items: flex-end; }
+.mac-controls .shiny-input-container > label { font-size: calc(12px * var(--font-scale)); color: var(--text-secondary); margin-bottom: 4px; }
+/* pathway toggles (checkboxes) that are also the charts' legend: an unticked one is faded */
+.mac-toggles .shiny-options-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.mac-toggles label.checkbox-inline { margin: 0; padding: 0; cursor: pointer; font-weight: 500; }
+.mac-toggles .shiny-options-group > label { margin-inline: 0 !important; padding-inline: 0 !important; }
+.mac-toggles label.checkbox-inline input[type=checkbox] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+.mac-toggles label.checkbox-inline > span {
+  display: inline-flex; align-items: center; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: calc(13px * var(--font-scale)); color: var(--text-secondary); opacity: 0.55;
+}
+.mac-toggles label.checkbox-inline input:checked + span { opacity: 1; color: var(--text); background: var(--surface); border-color: var(--text-secondary); }
+.mac-toggles label.checkbox-inline input:focus-visible + span { box-shadow: 0 0 0 2px var(--focus-ring); }
+.mac-pathway { display: inline-flex; align-items: center; gap: 6px; }
+/* projects behind each transformation */
+.mac-projects-table td { vertical-align: top; }
+.mac-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mac-projects-table summary { cursor: pointer; color: var(--accent); }
+.mac-projects { margin: 6px 0 0; padding-inline-start: 18px; }
+.mac-projects li { margin-bottom: 4px; }
+
+/* ---------- results: year range in the results bar, chart export (ui/components/chart_export.py) ---------- */
+.res-years { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 10px; }
+.res-years .irs { margin-top: -6px; }
+.res-years .shiny-input-container { margin-bottom: 0; }
+.chart-export {
+  background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text-secondary);
+  font-size: calc(14px * var(--font-scale)); line-height: 1; padding: 4px 8px; cursor: pointer; flex: none;
+}
+.chart-export:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.exp-dialog {
+  border: 1px solid var(--border); border-radius: 10px; padding: 0; width: min(560px, calc(100vw - 32px));
+  background: var(--surface); color: var(--text); box-shadow: 0 18px 50px rgba(28,43,51,0.22);
+}
+.exp-dialog::backdrop { background: rgba(28,43,51,0.35); }
+.exp-dialog form { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; }
+.exp-head { font-weight: 600; font-size: calc(16px * var(--font-scale)); margin-bottom: 2px; }
+.exp-row { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.exp-row input, .exp-row select {
+  font: inherit; font-size: calc(14px * var(--font-scale)); padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface-2); color: var(--text); width: 100%;
+}
+.exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 520px) { .exp-grid { grid-template-columns: 1fr 1fr; } }
+.exp-check { display: flex; align-items: center; gap: 8px; font-size: calc(14px * var(--font-scale)); margin: 0; }
+.exp-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.exp-actions button {
+  font: inherit; font-size: calc(14px * var(--font-scale)); height: 34px; padding: 0 16px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text-2);
+}
+.exp-actions #mrv-export-go { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.exp-actions #mrv-export-go:hover { background: var(--accent-hover); }
+.exp-actions #mrv-export-go:disabled { opacity: .6; cursor: wait; }
+
+.pw-base-year { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Hover panel (hover_panel.py): the details of the bar under the cursor, above the chart */
+.hover-panel { height: 6.4em; overflow-y: auto; box-sizing: border-box; margin: 2px 0 6px; padding: 6px 10px; border-left: 3px solid var(--border-strong); border-radius: 4px; background: var(--track); color: var(--text-secondary); }
+.hover-panel .hover-panel-body:empty { display: none; }
+.hover-panel.on .hover-panel-hint { display: none; }
+.hover-panel-head b { color: var(--text); }
+.hover-panel-count { font-style: italic; margin-top: 2px; }
+/* the names in a row, separated by a dot, wrapping */
+.hover-panel ul { margin: 2px 0 0; padding: 0; list-style: none; line-height: 1.4; }
+.hover-panel li { display: inline; color: var(--text); }
+.hover-panel li + li::before { content: " · "; color: var(--text-secondary); }
+
+/* Article 6: the transformations legend, grouped by sector (page_article_6.ranked_legend) */
+.a6-legend-grouped { margin: 6px 0 10px; font-size: calc(12px * var(--font-scale)); color: var(--text-secondary); }
+/* row by row (left to right), not down columns */
+.a6-legend-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); column-gap: 24px; align-items: start; }
+.a6-legend-group { break-inside: avoid; margin-bottom: 2px; }
+/* a sector: its arrow opens the list; its name switches it off */
+.a6-legend-group > summary { list-style: none; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.a6-legend-group > summary::-webkit-details-marker { display: none; }
+.a6-caret { width: 14px; flex: none; text-align: center; color: var(--text-secondary); }
+.a6-caret::before { content: "▸"; font-size: calc(13px * var(--font-scale)); }
+.a6-legend-group[open] .a6-caret::before { content: "▾"; }
+[dir="rtl"] .a6-legend-group:not([open]) .a6-caret::before { content: "◂"; }
+.a6-legend-parts { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding-inline-start: 28px; margin: 2px 0 6px; }
+.a6-legend-part { font-size: calc(11.5px * var(--font-scale)); text-align: start; }
+.a6-legend-grouped > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 4px; }

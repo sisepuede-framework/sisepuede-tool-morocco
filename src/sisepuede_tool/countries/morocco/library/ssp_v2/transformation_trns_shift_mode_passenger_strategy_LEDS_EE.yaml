@@ -1,0 +1,17 @@
+citations: null
+description: Missing
+identifiers:
+  transformation_code: "TX:TRNS:SHIFT_MODE_PASSENGER_STRATEGY_LEDS_EE"
+  transformation_name: "Scaled Default Max Parameters by 1.0 - TRNS: Mode shift passenger\
+    \ vehicles to others"
+parameters:
+  categories_out:
+  - road_light
+  dict_categories_target: null
+  magnitude: 0.4
+  vec_implementation_ramp:
+    alpha_logistic: 1.0
+    tp_0_ramp: 10
+    n_tp_ramp: 20
+    window_logistic: [-2, 2]
+transformer: "TFR:TRNS:SHIFT_MODE_PASSENGER"

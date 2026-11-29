@@ -1,0 +1,24 @@
+# Morocco's texts (en): the UI text that names the country. Shared text is in
+# resources/i18n/en; a key is in one place only.
+
+"cost_benefits":
+  "breakdown_tip": "Each CB type added up over 2025–2050, grouped by CB sector (cb_data.csv). Positive = benefit, negative = cost, relative to business as usual. Colours match the yearly chart split by CB type."
+"data_input":
+  "label_placeholder": "e.g. Morocco BAU 2024"
+"emissions":
+  "note_breakdown": "Emission sources follow an IPCC-style breakdown. Negative areas are removals."
+"jobs":
+  "baseline_tip": "Morocco's jobs without the low-emission pathway."
+"nav":
+  "mac":
+    "description": "Cost per tonne of CO₂e abated, by subsector and by transformation, for the LEDS and LEDS with Extra Ambition pathways."
+  "article_6":
+    "description": "Mitigation beyond the NDC target that could be transferred."
+  "jobs":
+    "description": "Jobs demanded by the pathways' investments, and how a low-emission pathway changes Morocco's baseline jobs."
+"pathways":
+  "no_effect": "With its default settings this transformer does not change the Morocco baseline (the variables it targets are zero there). Check its parameters under Advanced options."
+  "where_from_text": "Computed by scripts/build_transformer_metadata.py with default parameters on the Morocco baseline. 'input' rows are levers the transformer sets; 'result' rows are model outputs that move most. Emissions are from a run without the electricity model (NemoMod)."
+"shell":
+  "country": "Morocco"
+  "title": "Morocco: MRV with SISEPUEDE"

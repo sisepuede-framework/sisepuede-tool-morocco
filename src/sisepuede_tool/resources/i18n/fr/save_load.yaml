@@ -1,0 +1,16 @@
+# UI text, French (Morocco). Draft: needs review by a Moroccan reviewer (see README.md).
+# Project files page (hidden in the NDC version).
+
+save_load:
+  export_title: "Exporter la session"
+  export_text: "Téléchargez les transformations et stratégies de la session en cours sous forme de projet sisepuede .zip (config_general.yaml, transformation_*.yaml, strategy_definitions.csv), chargeable sans modification par la CLI ou les notebooks sisepuede."
+  download: "Télécharger le .zip"
+  import_title: "Importer une session"
+  import_text: "Chargez un projet .zip exporté précédemment (ou créé avec la CLI). Il remplace les transformations et stratégies de la session en cours ; exportez-les d'abord si vous souhaitez les conserver."
+  project_zip: "Projet .zip"
+  import_button: "Importer"
+  choose_zip: "Choisissez d'abord un fichier .zip de projet."
+  add_baseline_first: "Ajoutez d'abord une situation de référence sur la page Données de référence."
+  import_failed: "Échec de l'importation : {error}"
+  imported: "Importation réussie. Transformations : {transformations}. Stratégies : {strategies}."
+  session_imported: "Session importée."

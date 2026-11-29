@@ -1,0 +1,165 @@
+# Parameter labels and help from resources/param_schemas.yaml (fr, Morocco). Draft: needs review by a Moroccan reviewer.
+# data.params.<transformer code>.<parameter>.{label,help}; English is param_schemas.yaml.
+
+"data":
+  "params":
+    "TFR:AGRC:TARGET_RESIDUE_MANAGEMENT":
+      "dict_categories_to_magnitude":
+        "label": "Part des terres cultivées en semis direct en fin de période"
+        "help": "Part minimale des terres de chaque culture en semis direct (agriculture de conservation). Seules ces six cultures disposent d'une variable de semis direct ; les cultures non renseignées conservent leur part actuelle."
+      "include_conservation_agriculture":
+        "label": "Appliquer l'agriculture de conservation"
+        "help": "Laissez cette option activée ; si elle est désactivée, la version installée de sisepuede échoue."
+      "magnitude_burned":
+        "label": "Résidus brûlés"
+        "help": "Sans effet dans la version installée de sisepuede (le code qui l'utilise est désactivé)."
+      "magnitude_removed":
+        "label": "Résidus retirés"
+        "help": "Sans effet dans la version installée de sisepuede (le code qui l'utilise est désactivé)."
+    "TFR:LNDU:BOUND_CLASSES":
+      "dict_directional_categories_to_magnitude":
+        "label": "Limites de superficie par classe d'utilisation des terres"
+        "help": "Superficie minimale et/ou maximale (hectares) de chaque classe d'utilisation des terres au cours de la dernière année. Laissez une cellule vide pour ne fixer aucune limite. Sans aucune limite, la transformation est sans effet."
+      "delim_key":
+        "label": "Séparateur de clés"
+        "help": "Défini par l'application."
+    "TFR:LNDU:DEC_CLASS_LOSS":
+      "cat_lndu":
+        "label": "Classe d'utilisation des terres à protéger"
+    "TFR:LNDU:INC_REFORESTATION":
+      "cats_inflow_restriction":
+        "label": "Terres dont la nouvelle forêt ne peut pas provenir"
+    "TFR:LSMM:INC_MANAGEMENT_CATTLE_PIGS":
+      "dict_lsmm_pathways":
+        "label": "Systèmes de gestion du fumier en fin de période"
+        "help": "Part du fumier des animaux sélectionnés gérée par chaque système au cours de la dernière année. Les systèmes non renseignés perdent des parts au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+      "vec_cats_lvst":
+        "label": "Animaux"
+    "TFR:LSMM:INC_MANAGEMENT_OTHER":
+      "dict_lsmm_pathways":
+        "label": "Systèmes de gestion du fumier en fin de période"
+        "help": "Part du fumier des animaux sélectionnés gérée par chaque système au cours de la dernière année. Les systèmes non renseignés perdent des parts au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+      "vec_cats_lvst":
+        "label": "Animaux"
+    "TFR:LSMM:INC_MANAGEMENT_POULTRY":
+      "dict_lsmm_pathways":
+        "label": "Systèmes de gestion du fumier en fin de période"
+        "help": "Part du fumier des animaux sélectionnés gérée par chaque système au cours de la dernière année. Les systèmes non renseignés perdent des parts au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+      "vec_cats_lvst":
+        "label": "Animaux"
+    "TFR:LVST:DEC_ENTERIC_FERMENTATION":
+      "dict_lvst_reductions":
+        "label": "Réduction du méthane entérique par animal"
+        "help": "Réduction du facteur d'émission de méthane de chaque type d'animal en fin de période. Les animaux non renseignés ne changent pas."
+    "TFR:LVST:SHIFT_DIETARY_BOUNDS":
+      "dict_lvst_shifts":
+        "label": "Modifications de l'alimentation du cheptel"
+        "help": "Non mis en œuvre dans la version installée de sisepuede ; ce transformateur laisse la situation de référence inchangée."
+    "TFR:WALI:INC_TREATMENT_INDUSTRIAL":
+      "dict_magnitude":
+        "label": "Filières de traitement en fin de période"
+        "help": "Part de ce flux d'eaux usées traitée par chaque filière au cours de la dernière année. Les filières non renseignées diminuent au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+    "TFR:WALI:INC_TREATMENT_RURAL":
+      "dict_magnitude":
+        "label": "Filières de traitement en fin de période"
+        "help": "Part de ce flux d'eaux usées traitée par chaque filière au cours de la dernière année. Les filières non renseignées diminuent au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+    "TFR:WALI:INC_TREATMENT_URBAN":
+      "dict_magnitude":
+        "label": "Filières de traitement en fin de période"
+        "help": "Part de ce flux d'eaux usées traitée par chaque filière au cours de la dernière année. Les filières non renseignées diminuent au prorata. Le total ne peut pas dépasser 100 % : s'il le dépasse, sisepuede ignore l'ensemble de la transformation."
+    "TFR:ENTC:INCREASE_EFFICIENCY_FUEL_PROD":
+      "dict_magnitudes":
+        "label": "Rendement de la production de combustibles"
+        "help": "Pour un combustible produit, la production cible par unité d'un combustible d'entrée (p. ex. hydrogène par unité d'électricité). Seule la première technologie qui produit le combustible est modifiée. Sans aucune ligne, la transformation est sans effet."
+      "kwargs":
+        "label": "Options supplémentaires"
+        "help": "Non utilisé par l'application."
+    "TFR:ENTC:TARGET_RENEWABLE_ELEC":
+      "dict_entc_renewable_target_msp":
+        "label": "Part minimale de chaque technologie dans la production"
+        "help": "Plancher facultatif de la part de chaque énergie renouvelable dans la production de la dernière année. Si le total dépasse l'objectif global d'énergies renouvelables, sisepuede les réduit pour s'y conformer."
+      "categories_entc_renewable":
+        "label": "Technologies considérées comme renouvelables"
+        "help": "Laissez vide pour utiliser la liste de sisepuede (géothermie, hydroélectricité, énergie marine, solaire, éolien). Si vous fixez une liste, seules les technologies ayant également une part minimale fixée ci-dessus sont considérées comme renouvelables."
+      "categories_entc_max_investment_ramp":
+        "label": "Technologies à croissance de l'investissement plafonnée"
+    "TFR:ENTC:TARGET_CLEAN_HYDROGEN":
+      "categories_source":
+        "label": "Production d'hydrogène à remplacer"
+      "categories_target":
+        "label": "Production d'hydrogène propre"
+    "TFR:INEN:INC_EFFICIENCY_PRODUCTION":
+      "categories":
+        "label": "Industries"
+        "help": "Laissez vide pour toutes les industries."
+    "TFR:INEN:SHIFT_FUEL_HEAT":
+      "frac_high_given_high":
+        "label": "Part de la demande de chaleur à haute température"
+        "help": "Par industrie. Seules ces six industries bénéficient aussi de la substitution de la chaleur à basse température ; toute industrie non renseignée est exclue des deux substitutions."
+    "TFR:SCOE:INC_EFFICIENCY_HEAT":
+      "dict_cats_to_magnitude":
+        "label": "Gain d'efficacité du chauffage par combustible"
+        "help": "Augmentation de l'efficacité de la chaleur produite par chaque combustible en fin de période. Les combustibles non renseignés ne changent pas."
+    "TFR:SCOE:SHIFT_FUEL_HEAT":
+      "cat_enfu_target":
+        "label": "Combustible de destination"
+      "cats_enfu_source":
+        "label": "Combustibles d'origine"
+        "help": "Laissez vide pour tous. N'incluez pas le combustible de destination."
+      "cats_scoe_apply":
+        "label": "Types de bâtiments"
+        "help": "Laissez vide pour tous."
+    "TFR:TRNS:SHIFT_FUEL_LIGHT_DUTY":
+      "dict_fuel_allocation":
+        "label": "Nouveau mix de combustibles pour la part substituée"
+        "help": "Répartition de la consommation de combustible substituée entre les nouveaux combustibles. Le total doit être exactement de 100 % ; sinon, sisepuede applique sans avertissement sa répartition par défaut."
+      "categories":
+        "label": "Types de véhicules"
+    "TFR:TRNS:SHIFT_FUEL_RAIL":
+      "dict_fuel_allocation":
+        "label": "Nouveau mix de combustibles pour la part substituée"
+        "help": "Répartition de la consommation de combustible substituée entre les nouveaux combustibles. Le total doit être exactement de 100 % ; sinon, sisepuede applique sans avertissement sa répartition par défaut."
+      "categories":
+        "label": "Types de véhicules"
+    "TFR:TRNS:SHIFT_FUEL_MARITIME":
+      "dict_allocation_fuels_target":
+        "label": "Nouveau mix de combustibles pour la part substituée"
+        "help": "Répartition de la consommation de combustible substituée entre les nouveaux combustibles. Le total doit être exactement de 100 % ; sinon, sisepuede applique sans avertissement sa valeur par défaut. La consommation non substituée passe ensuite à l'électricité."
+      "fuels_source":
+        "label": "Combustibles d'origine"
+      "categories":
+        "label": "Types de véhicules"
+    "TFR:TRNS:SHIFT_FUEL_MEDIUM_DUTY":
+      "dict_allocation_fuels_target":
+        "label": "Nouveau mix de combustibles pour la part substituée"
+        "help": "Répartition de la consommation de combustible substituée entre les nouveaux combustibles. Le total doit être exactement de 100 % ; sinon, sisepuede applique sans avertissement sa valeur par défaut. La consommation non substituée passe ensuite à l'hydrogène."
+      "fuels_source":
+        "label": "Combustibles d'origine"
+      "categories":
+        "label": "Types de véhicules"
+    "TFR:TRNS:SHIFT_MODE_FREIGHT":
+      "dict_categories_target":
+        "label": "Destination du fret"
+        "help": "Par défaut : tout vers le fret ferroviaire lourd. Remarque : sisepuede ignore actuellement ce paramètre (erreur connue de sisepuede) ; il ne peut donc pas être modifié ici."
+      "categories_out":
+        "label": "Modes d'origine"
+    "TFR:TRNS:SHIFT_MODE_PASSENGER":
+      "dict_categories_target":
+        "label": "Destination des passagers"
+        "help": "Par défaut : 1/6 mobilité active, 2/6 vélos électriques, 1/2 transport public routier. Remarque : sisepuede ignore actuellement ce paramètre (erreur connue de sisepuede) ; il ne peut donc pas être modifié ici."
+      "categories_out":
+        "label": "Modes d'origine"
+    "TFR:TRNS:SHIFT_MODE_REGIONAL":
+      "dict_categories_out":
+        "label": "Part des déplacements de chaque mode à transférer"
+        "help": "Fraction des déplacements régionaux de passagers de chaque mode transférée vers d'autres modes en fin de période. Total de 100 % au maximum."
+      "dict_categories_target":
+        "label": "Destination des déplacements"
+        "help": "Par défaut : tout vers le transport routier régional. Remarque : sisepuede ignore actuellement ce paramètre (erreur connue de sisepuede) ; il ne peut donc pas être modifié ici."
+    "TFR:PFLO:INC_IND_CCS":
+      "dict_magnitude_prev":
+        "label": "Part des installations équipées du captage du carbone"
+        "help": "Part minimale de la production de chaque industrie dotée du captage du carbone en fin de période. Les industries non renseignées ne changent pas."
+      "dict_magnitude_eff":
+        "label": "Part du CO₂ captée dans les installations équipées"
+        "help": "Efficacité minimale de captage par industrie. Les industries non renseignées conservent leur efficacité actuelle."

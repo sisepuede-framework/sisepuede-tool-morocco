@@ -1,0 +1,100 @@
+# UI text, Spanish. Draft: review before release (see README.md).
+# Sidebar, topbar, page names, sector names.
+
+shell:
+  workspace: "Espacio de trabajo"
+  workspace_saved: "Tu trabajo (líneas base, trayectorias, ejecuciones y costos y beneficios) se guarda automáticamente en el servidor y vuelve al recargar la página. Descárgalo para guardar una copia o para abrirlo en otra computadora."
+  workspace_download: "Descargar espacio de trabajo (.zip)"
+  workspace_open: "Abrir un espacio de trabajo"
+  workspace_choose: "Elegir .zip"
+  workspace_new: "Limpiar el espacio de trabajo"
+  workspace_new_title: "¿Limpiar este espacio de trabajo?"
+  workspace_new_body: "Al limpiarlo se borran las ejecuciones, su historial y los costos y beneficios. Las líneas base, trayectorias y ajustes se mantienen, y los datos predeterminados se vuelven a cargar si se habían quitado. Descarga antes el espacio de trabajo si quieres guardar una copia de las ejecuciones."
+  workspace_new_confirm: "Borrar las ejecuciones"
+  workspace_cleared: "Espacio de trabajo limpio: se borraron las ejecuciones, los datos se mantienen."
+  workspace_clear_busy: "Hay ejecuciones en curso: espera a que terminen antes de limpiar el espacio de trabajo."
+  workspace_open_failed: "No se pudo abrir ese archivo: {error}"
+  workspace_restored: "Tu espacio de trabajo volvió: líneas base, trayectorias y ejecuciones."
+  workspace_restore_failed: "No se pudo abrir tu espacio de trabajo guardado, así que se empezó uno nuevo. El anterior sigue en el servidor."
+  workspace_outdated: "Tu espacio de trabajo guardado se hizo con una versión anterior de los datos (otros años), así que se empezó uno nuevo con los datos actuales. El anterior sigue en el servidor."
+  workspace_data_updated: "Los datos del país se actualizaron desde que se guardó este espacio de trabajo: la entrada de ejemplo, las transformaciones predefinidas y las trayectorias predefinidas ahora son las actuales, y se borraron las ejecuciones hechas con los datos anteriores. Vuelve a ejecutar las trayectorias."
+  workspace_data_kept: "Transformaciones predefinidas que habías editado, conservadas tal como las dejaste: {n}."
+  cancel: "Cancelar"
+  close: "Cerrar"
+  console: "Consola MRV"
+  pin: "Mantener el menú abierto"
+  advanced: "Opciones avanzadas"
+  advanced_on: "Las opciones avanzadas están activadas"
+  advanced_note: "Muestra todos los parámetros y ajustes de sisepuede."
+  engine_note: "Motor SISEPUEDE · módulo CB"
+  language: "Idioma"
+  baselines_loaded:
+    one: "{n} línea base cargada"
+    other: "{n} líneas base cargadas"
+
+nav:
+  groups:
+    workflow: "Flujo de trabajo"
+    results: "Resultados"
+    mrv: "MRV"
+    portfolio: "Cartera · opcional"
+    system: "Sistema"
+  meta:
+    no_baseline: "Aún no hay línea base"
+    pathways:
+      one: "{n} trayectoria"
+      other: "{n} trayectorias"
+    transformations:  # short: the sidebar doesn't wrap
+      one: "{n} transf."
+      other: "{n} transf."
+    not_run: "Aún sin ejecutar"
+    last_run: "Ejecución {time} · {ok} ✓"
+  data_input:
+    label: "Datos de línea base"
+    description: "La línea base de emisiones de la que parte cada escenario."
+    crumb: "Configuración / 1"
+  pathways:
+    label: "Trayectorias"
+    description: "Abra un transformador, reutilice o cree transformaciones y agréguelas a una trayectoria."
+    crumb: "Construcción / 2"
+  run:
+    label: "Ejecutar"
+    description: "Elija líneas base y trayectorias, y luego ejecute."
+    crumb: "Ejecución / 3"
+  output_explorer:
+    label: "Emisiones y factores"
+    description: "De dónde vienen las emisiones, cómo las cambian las trayectorias y qué las impulsa."
+  cost_benefits:
+    label: "Costos y beneficios"
+    description: "En relación con el escenario tendencial."
+  mac:
+    label: "Costos de abatimiento"
+  macroeconomic_impacts:
+    label: "Impactos macroeconómicos"
+    description: "PIB y empleo en relación con el escenario tendencial."
+  article_6:
+    label: "Artículo 6"
+  jobs:
+    label: "Empleos"
+  skills:
+    label: "Empleos y habilidades"
+    description: "Empleos que demanda cada transformación por millón de USD invertido, y las ocupaciones y habilidades de las transformaciones del LEP frente a la fuerza laboral actual."
+  fiscal_policies:
+    label: "Políticas fiscales"
+    description: "Hasta dónde llegan por sí solas las políticas fiscales de CPAT hacia la trayectoria, cuánto cuestan, quién paga y su efecto en la economía, los hogares y la salud (demostrativo)."
+  validation:
+    label: "Monitoreo"
+    description: "Compare los resultados del modelo con los datos observados del inventario."
+  projects:
+    label: "Proyectos"
+    description: "Consulte los proyectos anunciados y vincule cada uno a una transformación."
+  persistence:
+    label: "Archivos del proyecto"
+    description: "Exporte el proyecto como archivos de sisepuede o importe uno."
+
+sectors:
+  afolu: "AFOLU"
+  energy: "Energía"
+  circular_economy: "Economía circular"
+  ippu: "IPPU"
+  socioeconomic: "Socioeconómico"

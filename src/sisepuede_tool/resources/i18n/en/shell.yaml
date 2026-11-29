@@ -1,0 +1,101 @@
+# UI text, English (source). Keys are shared by es.yaml and ar.yaml; see README.md.
+# Plural entries have one sub-key per plural category (en/es: one, other).
+# Sidebar, topbar, page names, sector names.
+
+shell:
+  workspace: "Workspace"
+  workspace_saved: "Your work (baselines, pathways, runs and costs & benefits) is saved automatically on the server and comes back when you reload the page. Download it to keep a copy or to open it on another computer."
+  workspace_download: "Download workspace (.zip)"
+  workspace_open: "Open a workspace"
+  workspace_choose: "Choose .zip"
+  workspace_new: "Clear workspace"
+  workspace_new_title: "Clear this workspace?"
+  workspace_new_body: "Clearing deletes the runs, their history and the costs & benefits. Baselines, pathways and settings stay, and the default data is loaded again if it was removed. Download the workspace first to keep a copy of the runs."
+  workspace_new_confirm: "Delete the runs"
+  workspace_cleared: "Workspace cleared: the runs are deleted, the data stays."
+  workspace_clear_busy: "Runs are in progress: wait for them to finish before clearing the workspace."
+  workspace_open_failed: "Could not open that file: {error}"
+  workspace_restored: "Your workspace is back: baselines, pathways and runs."
+  workspace_restore_failed: "Your saved workspace could not be opened, so a new one was started. The old one is still on the server."
+  workspace_outdated: "Your saved workspace was made with an earlier version of the data (other years), so a new one was started with the current data. The old one is still on the server."
+  workspace_data_updated: "The country's data was updated since this workspace was saved: the example input, the ready-made transformations and the ready-made pathways are now the current ones, and the runs made with the old data were deleted. Run the pathways again."
+  workspace_data_kept: "Ready-made transformations you had edited were kept as you left them: {n}."
+  cancel: "Cancel"
+  close: "Close"
+  console: "MRV Console"
+  pin: "Keep the menu open"
+  advanced: "Advanced options"
+  advanced_on: "Advanced options are on"
+  advanced_note: "Shows every sisepuede parameter and setting."
+  engine_note: "SISEPUEDE engine · CB module"
+  language: "Language"
+  baselines_loaded:
+    one: "{n} baseline loaded"
+    other: "{n} baselines loaded"
+
+nav:
+  groups:
+    workflow: "Workflow"
+    results: "Results"
+    mrv: "MRV"
+    portfolio: "Portfolio · optional"
+    system: "System"
+  meta:
+    no_baseline: "No baseline yet"
+    pathways:
+      one: "{n} pathway"
+      other: "{n} pathways"
+    transformations:
+      one: "{n} transformation"
+      other: "{n} transformations"
+    not_run: "Not run yet"
+    last_run: "Last run {time} · {ok} ok"
+  data_input:
+    label: "Baseline data"
+    description: "The emissions baseline every scenario builds from."
+    crumb: "Setup / 1"
+  pathways:
+    label: "Pathways"
+    description: "Open a transformer, reuse or create transformations, and add them to a pathway."
+    crumb: "Build / 2"
+  run:
+    label: "Run"
+    description: "Pick baselines and pathways, then run."
+    crumb: "Execute / 3"
+  output_explorer:
+    label: "Emissions & drivers"
+    description: "Where emissions come from, how pathways change them, and what drives them."
+  cost_benefits:
+    label: "Costs & benefits"
+    description: "Relative to business as usual."
+  mac:
+    label: "Abatement costs"
+  macroeconomic_impacts:
+    label: "Macroeconomic impacts"
+    description: "GDP and jobs relative to business as usual."
+  article_6:
+    label: "Article 6"
+  jobs:
+    label: "Jobs"
+  skills:
+    label: "Jobs & skills"
+    description: "Jobs each transformation demands per million USD invested, and the occupations and skills of the LEP's transformations compared with today's workforce."
+  fiscal_policies:
+    label: "Fiscal policies"
+    description: "How far CPAT's fiscal policies go toward the pathway on their own, what they cost, who pays, and their effect on the economy, households and health (demonstrative)."
+  validation:
+    label: "Monitoring"
+    description: "Compare model output with observed inventory data."
+  projects:
+    label: "Projects"
+    description: "Consult announced projects and link each one to a transformation."
+  persistence:
+    label: "Project files"
+    description: "Export the project as sisepuede files, or import one."
+
+sectors:
+  afolu: "AFOLU"
+  energy: "Energy"
+  circular_economy: "Circular Economy"
+  ippu: "IPPU"
+  socioeconomic: "Socioeconomic"

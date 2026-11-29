@@ -1,0 +1,35 @@
+# Article 6 emission groups (fr, Morocco). Draft: needs review by a Moroccan reviewer. English is sisepuede_a6 ref/emission_groupings_example.csv.
+# Key = slug of the group name.
+
+"data":
+  "article6":
+    "agriculture":
+      "name": "Agriculture"
+    "carbon_capture_and_sequestration":
+      "name": "Captage et stockage du carbone"
+    "energy_technology":
+      "name": "Technologies énergétiques"
+    "fugitive_emissions":
+      "name": "Émissions fugitives"
+    "forest":
+      "name": "Forêts"
+    "industrial_energy":
+      "name": "Énergie industrielle"
+    "ippu":
+      "name": "PIUP"
+    "land_use":
+      "name": "Utilisation des terres"
+    "livestock_manure_management":
+      "name": "Gestion du fumier du cheptel"
+    "livestock":
+      "name": "Élevage"
+    "stationary_combustion_and_other_energy":
+      "name": "Combustion stationnaire et autres usages de l'énergie"
+    "soil_management":
+      "name": "Gestion des sols"
+    "transportation":
+      "name": "Transport"
+    "wastewater_treatment":
+      "name": "Traitement des eaux usées"
+    "solid_waste":
+      "name": "Déchets solides"

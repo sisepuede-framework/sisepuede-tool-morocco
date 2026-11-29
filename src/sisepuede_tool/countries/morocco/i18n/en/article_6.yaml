@@ -1,0 +1,17 @@
+# Article 6 page texts that name the country's own pathways and files (en).
+# The other Article 6 texts are in resources/i18n/en/article_6.yaml.
+
+"article_6":
+  "by_transformer_tip": "The same credits as the chart above, by transformation, all ranked by their MAC (the lowest at the base) whatever their sector, each in a lighter shade of its sector's colour (closer to it = higher MAC within the sector; the sector's own colour, in the chart above, is the strongest). A transformation that abates in several sectors is there once per sector, with its value and MAC there. The values are those of the ssp_morocco file, as they are; the filter keeps only the transformations picked."
+  "by_sector_mac_tip": "ssp_morocco's ranked file (ssp_modeling/experiments_article_6/temporary_a6_ranked_mac_bar_df.csv), as it is, from its own runs, not the tool's: the credit value of each year by sector (emission group), the sectors stacked by their MAC, the lowest at the base. A sector's MAC is its transformations' MACs in the file weighted by their share of the sector's credits (proportional_a6_excess_allocation). A click on a sector in the legend hides or shows it here."
+  "ranked_panel": "LEDS with Extra Ambition"
+  "overall_tip": "ssp_morocco's aggregate file (ssp_modeling/experiments_article_6/temporary_a6_ranked_mac_bar_df_all_aggregate.csv), as it is, from its own runs: each year's credit value split among the transformations by their share of what the whole economy abates, ranked by their whole-economy MAC, the lowest at the base (as in the charts above), with no subsectors."
+  "carbon_price_tip": "Credits are valued at the carbon price of each target year. Only the target years count, so only their prices change the result."
+  "by_group_tip": "For each target year, the value of the emissions a pathway keeps below the target of each emission group. The targets are the LEDS pathway's emissions by group (ssp_morocco's own LEDS run). A group above its target counts against the credits: its bar is below zero."
+  "empty_none": "Run a pathway that goes beyond LEDS (e.g. LEDS with Extra Ambition) to see its credits."
+  "empty_zero": "The pathways are exactly at the target of every emission group in the target years: no credits."
+  "pathways_chart_tip": "Emissions of each pathway, summed over the emission groups that have a target (the ones the credits count). The shaded band, over the target years, is the gap between LEDS and a pathway that goes beyond it: green where it emits less than LEDS, red where it emits more. The credit bars below compare each group with its target, which ssp_morocco built from its own LEDS run, so they follow the band only as far as the tool's LEDS run matches the targets."
+  "above_ndc": "Above LEDS"
+  "beyond_ndc": "Beyond LEDS"
+  "after_ndc_targets": "After {year}: not part of the targets"
+  "not_shown": "Not shown: {names}. The targets are the LEDS pathway's own emissions, so only pathways with transformations beyond LEDS and SNBC Baseline earn credits."

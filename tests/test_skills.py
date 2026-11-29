@@ -1,0 +1,193 @@
+"""Jobs & skills page: skills_service, result_charts.share_bars and io_heatmap,
+and the names' translations."""
+
+import pandas as pd
+import pytest
+
+from sisepuede_tool import countries
+from sisepuede_tool.services import i18n
+from sisepuede_tool.services import skills_service as sk
+from sisepuede_tool.ui.components import result_charts as rc
+
+DATA = sk.load()
+REFORESTATION = "TFR:LNDU:INC_REFORESTATION"
+needs_data = pytest.mark.skipif(set(DATA) != set(sk.FILES), reason="the country has no occupations/skills data")
+
+
+@needs_data
+def test_skills_reproduce_the_workbook():
+    # the jobs workbook, all transformations, "Skills - essential" (percent of total)
+    wide = sk.shares(DATA["skills"], sk.ELEMENT, None, "Skills - essential", of_total=True)
+    got = (wide * 100).round(2)
+    expected = {"Critical Thinking": (12.40, 17.10), "Monitoring": (12.03, 16.75), "Writing": (9.90, 15.61),
+                "Science": (2.45, 8.07), "Speaking": (12.76, 5.17), "Mathematics": (7.52, 3.61)}
+    for element, (current, demand) in expected.items():
+        assert got.loc[element, sk.CURRENT] == current and got.loc[element, sk.DEMAND] == demand, element
+    assert list(wide.index[:3]) == ["Critical Thinking", "Monitoring", "Writing"]  # largest 2050 share first
+    assert wide.sum().round(9).tolist() == [1.0, 1.0]
+
+
+@needs_data
+def test_one_measure_and_occupations_as_given():
+    wide = sk.shares(DATA["skills"], sk.ELEMENT, REFORESTATION, "Knowledge", (sk.CURRENT,), of_total=True)
+    assert list(wide.columns) == [sk.CURRENT] and wide[sk.CURRENT].is_monotonic_decreasing
+    occ = sk.shares(DATA["occupations"], sk.OCCUPATION, REFORESTATION)
+    raw = DATA["occupations"].query("`Transformation Label` == 'Reforestation' and `Occupation Label` == 'Forestry workers and laborers'")
+    assert occ.loc["Forestry workers and laborers", sk.DEMAND] == raw.loc[raw[sk.MEASURE] == sk.DEMAND, sk.VALUE].item()
+    assert occ.index[0] == "Forestry workers and laborers"
+
+
+def test_share_bars():
+    wide = pd.DataFrame({sk.CURRENT: [0.1, 0.3], sk.DEMAND: [0.5, 0.2]}, index=["A", "B"])
+    fig = rc.share_bars(wide, {"A": "Aa"}, {sk.CURRENT: "now", sk.DEMAND: "2050"})
+    assert [t.name for t in fig.data] == ["now", "2050"]
+    assert list(fig.data[0].y) == ["Aa", "B"] and list(fig.data[1].text) == ["50.0%", "20.0%"]
+    assert fig.layout.yaxis.autorange == "reversed" and fig.layout.barmode == "group"
+    long = rc.share_bars(wide, {"A": "Precision mechanics, handicraft and printing workers"}, {})
+    assert "<br>" not in long.data[0].y[0]  # one line: Safari misplaced the second line on the next row
+    assert fig.layout.xaxis.range[1] > 0.5
+    # a measure shown alone keeps its colour
+    one = rc.share_bars(wide[[sk.DEMAND]], {}, {}, {sk.CURRENT: "#111111", sk.DEMAND: "#222222"})
+    assert one.data[0].marker.color == "#222222"
+
+
+@needs_data
+def test_every_label_is_a_transformer_of_the_catalog():
+    catalog = sk._catalog()["transformers"]
+    for table, column in sk.LABEL_COLUMNS.items():
+        for label in set(DATA[table][column]):
+            entry = sk.crosswalk().get(label)
+            assert entry and entry["code"] in catalog, (table, label)
+    # one transformer, one key, whatever each export calls it
+    heat_pumps = {"Heat pumps", "SCOE: Switch to electricity for heat using heat pumps, electric stoves, etc."}
+    assert {sk.key(label) for label in heat_pumps} == {"TFR:SCOE:SHIFT_FUEL_HEAT"}
+    assert sk.key("ENTC 95% renewables: Solar PV") == "TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV"
+    assert sk.group("TFR:PFLO:INC_IND_CCS") == "ippu"  # where it acts, as the workbook
+
+
+@needs_data
+def test_names_as_the_pathways_page():
+    # the Pathways page: the catalog's name, translated, without "SCOE: "
+    assert sk.transformation_name("TFR:SCOE:SHIFT_FUEL_HEAT", "en") == "Switch to electricity for heat using heat pumps, electric stoves, etc."
+    assert sk.transformation_name("TFR:FGTV:DEC_LEAKS", "en") == "Reduce leaks"
+    assert sk.transformation_name("TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV", "en") == "Renewable electricity target: Solar PV"
+    assert sk.transformation_name("TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV", "fr", short=True) == "Solaire photovoltaïque"
+    choices = sk.choices(sk.transformations(DATA, "over_time"), "en", {"": "All"})
+    assert list(choices)[:2] == ["", "Agriculture"]  # then by subsector
+    # the two "Increase biogas capture" stay apart, each under its subsector
+    assert "TFR:WASO:INC_CAPTURE_BIOGAS" in choices["Solid waste"] and "TFR:TRWW:INC_CAPTURE_BIOGAS" in choices["Wastewater treatment"]
+
+
+@needs_data
+def test_jobs_over_time_reproduce_the_workbook():
+    d = sk.jobs_over_time(DATA["over_time"])
+    total = d.groupby(["pathway", "year"])["value"].sum()
+    assert round(total[("LEP", 2046)]) == 396884 and total[("NDC", 2030)] < 0  # the workbook's chart
+    one = sk.jobs_over_time(DATA["over_time"], "TFR:TRNS:SHIFT_FUEL_RAIL")
+    raw = DATA["over_time"][DATA["over_time"][sk.OT_TRANSFORMATION] == "TRNS: Electrify rail"]
+    assert one["value"].sum() == pytest.approx(raw[sk.OT_VALUE].sum())
+
+
+@needs_data
+def test_io_heatmap():
+    io = DATA["io"]
+    keys = sk.ordered(io[sk.KEY], "en")
+    cols = [(sk.group(k), k) for k in keys]
+    assert len(cols) == 38 and cols[0][0] == "agrc"
+    table = io.rename(columns={sk.IO_SECTOR: "row", sk.KEY: "col", sk.IO_VALUE: "value"})
+    rows = sorted(set(io[sk.IO_SECTOR]))
+    fig = rc.io_heatmap(table, rows, cols, {}, {}, {}, "jobs", "All", show_values=True, hover_labels={keys[0]: "Whole name"})
+    cells, band = fig.data
+    j = keys.index("TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV")
+    assert band.text[0][j] == "46"  # the column total, over the 26 sectors (short: a narrow cell)
+    assert band.customdata[0][j][2] == rc.fmt(io.loc[io[sk.IO_TRANSFORMATION] == "ENTC 95% renewables: Solar PV", sk.IO_VALUE].sum())
+    assert cells.customdata[0][0][0] == "Whole name"
+    assert cells.zmax == pytest.approx(io[sk.IO_VALUE].max() ** 0.5)  # square-root colour scale
+    assert cells.texttemplate == "%{text}"
+    assert rc.io_heatmap(table, rows, cols, {}, {}, {}, "jobs", "All").data[0].texttemplate is None
+    # no multi-line text (Safari misplaces its lines): a group's name is one annotation per line
+    assert not any("<br>" in a.text for a in fig.layout.annotations)
+
+
+@needs_data
+@pytest.mark.parametrize("lang", sorted(i18n.LANGUAGES))
+def test_every_name_is_translated(lang):
+    names = {
+        "technologies": {sk.crosswalk()[label].get("technology") for label in sk.crosswalk()} - {None},
+        "occupation_names": set(DATA["occupations"][sk.OCCUPATION]),
+        "elements": set(DATA["skills"][sk.ELEMENT]),
+        "domains": sk.domains(DATA),
+    }
+    for group, items in names.items():
+        for n in items:
+            assert i18n.t(f"skills.{group}.{sk.slug(n)}", lang, default=None), (group, n)
+
+
+@pytest.mark.skipif("mac" in countries.active().hidden_pages, reason="no MAC page: the library names are not shown")
+@pytest.mark.parametrize("lang", sorted(i18n.LANGUAGES))
+def test_library_and_pathways_names_agree(lang):
+    # the MAC page names a transformation by its transformer, as the Pathways
+    # and Jobs & skills pages: Egypt's library names read the same, and no two
+    # different transformations share a name (Morocco builds medium-duty and
+    # public transport on the light-duty transformer)
+    from sisepuede_tool.services import library_service
+    from sisepuede_tool.services import mac_service
+    from sisepuede_tool.ui.page_mac import transformation_label
+
+    library = {i.code: i for i in library_service.load_all_libraries()}
+    if countries.active().code == "egypt":
+        for item in library.values():
+            if item.transformer_code:
+                library_name = library_service.strip_set_prefix(i18n.td("library", item.code, "name", item.name, lang))
+                assert transformation_label(item.code, item.transformer_code, item.name, lang) == library_name, item.code
+    # the transformations the page shows (the MAC file's)
+    seen = {}
+    for code in mac_service.load()["code"].unique():
+        item = library.get(code)
+        if item is None:  # named by mac.names (Egypt's older MAC codes)
+            continue
+        seen.setdefault(transformation_label(code, item.transformer_code, item.name, lang), set()).add(mac_service.pair_key(code))
+    assert not {k: v for k, v in seen.items() if len(v) > 1}
+
+
+def test_app_page_builds_for_the_country():
+    # every page is built, hidden ones too: a country without the jobs
+    # workbook's exports (Morocco) must still get its page
+    from starlette.requests import Request
+    from sisepuede_tool.ui import app_shell
+
+    request = Request({"type": "http", "method": "GET", "path": "/", "headers": [], "query_string": b""})
+    assert "main_nav" in str(app_shell.app_ui(request))
+
+
+@needs_data
+def test_all_occupations_are_the_average_of_the_transformations():
+    occ = DATA["occupations"]
+    n = occ[sk.KEY].nunique()
+    wide = sk.shares(occ, sk.OCCUPATION, mean=True)
+    summed = occ.pivot_table(index=sk.OCCUPATION, columns=sk.MEASURE, values=sk.VALUE, aggfunc="sum")
+    for item in wide.index[:5]:
+        for m in sk.MEASURES:
+            assert wide.loc[item, m] == pytest.approx(summed.loc[item, m] / n)
+    # one transformation: as the export gives it (mean only applies to all)
+    k = occ[sk.KEY].iloc[0]
+    assert sk.shares(occ, sk.OCCUPATION, k, mean=True).equals(sk.shares(occ, sk.OCCUPATION, k))
+
+
+@needs_data
+def test_jobs_over_time_of_one_pathway():
+    d = sk.jobs_over_time(DATA["over_time"], pathway="LEP")
+    assert set(d["pathway"]) == {"LEP"}
+
+
+@needs_data
+def test_heatmap_columns_by_sector():
+    from sisepuede_tool.services import emissions_service
+
+    keys = sk.by_sector(DATA["io"][sk.KEY], "en")
+    assert sorted(keys) == sorted(set(DATA["io"][sk.KEY]))
+    sectors = [sk.sector(k) for k in keys]
+    runs = [s for i, s in enumerate(sectors) if i == 0 or s != sectors[i - 1]]
+    assert len(runs) == len(set(runs))  # each sector's columns side by side
+    assert runs == [s for s in emissions_service.SECTOR_ORDER if s in runs]  # in the app's order
+    assert sk.sector("TFR:PFLO:INC_IND_CCS") == "IPPU"  # a cross-sector transformer where it acts

@@ -1,0 +1,812 @@
+id,name,type,status,jurisdiction,region,income_group,year,price_usd
+ETS_AT,Austria ETS,ETS,Implemented,Austria,Europe & Central Asia,High income,2023,35.3437
+ETS_AT,Austria ETS,ETS,Implemented,Austria,Europe & Central Asia,High income,2024,48.3705
+ETS_AT,Austria ETS,ETS,Implemented,Austria,Europe & Central Asia,High income,2025,48.5460
+ETS_AT,Austria ETS,ETS,Implemented,Austria,Europe & Central Asia,High income,2026,63.8275
+ETS_AU1,Australia CPM,ETS,Abolished,Australia,East Asia & Pacific,High income,2012,23.9246
+ETS_AU1,Australia CPM,ETS,Abolished,Australia,East Asia & Pacific,High income,2013,24.5845
+ETS_AU1,Australia CPM,ETS,Abolished,Australia,East Asia & Pacific,High income,2014,22.3701
+ETS_AU2,Australia Safeguard Mechanism,ETS,Implemented,Australia,East Asia & Pacific,High income,2024,21.9038
+ETS_AU2,Australia Safeguard Mechanism,ETS,Implemented,Australia,East Asia & Pacific,High income,2025,21.8161
+ETS_AU2,Australia Safeguard Mechanism,ETS,Implemented,Australia,East Asia & Pacific,High income,2026,24.6762
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2021,31.8345
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2022,39.9616
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2023,48.0307
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2024,58.9449
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2025,66.2113
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada,North America,High income,2026,68.4044
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2010,14.8883
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2011,15.5779
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2012,15.0135
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2013,14.7536
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2014,13.6030
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2015,11.8934
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2016,15.3292
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2017,22.5394
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2018,23.2666
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2019,22.4938
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2020,21.1015
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2021,31.8345
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2022,39.9616
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2023,48.0307
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2024,58.9449
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2025,66.2113
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta,North America,High income,2026,68.4044
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2021,19.8965
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2022,19.9808
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2023,18.4734
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2024,58.9449
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2025,66.2113
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia,North America,High income,2026,68.4044
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick,North America,High income,2022,39.9616
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick,North America,High income,2023,48.0307
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick,North America,High income,2024,58.9449
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick,North America,High income,2025,66.2113
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick,North America,High income,2026,68.4044
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2021,23.8758
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2022,39.9616
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2023,48.0307
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2024,58.9449
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2025,66.2113
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador,North America,High income,2026,68.4044
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2021,19.6578
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2022,23.0978
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2023,20.8749
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2024,58.9449
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2025,66.2113
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia,North America,High income,2026,68.4044
+ETS_CA_Ontario,Ontario CaT,ETS,Abolished,Ontario,North America,High income,2017,14.0646
+ETS_CA_Ontario,Ontario CaT,ETS,Abolished,Ontario,North America,High income,2018,11.7109
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario,North America,High income,2022,31.9693
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario,North America,High income,2023,48.0307
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario,North America,High income,2024,58.9449
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario,North America,High income,2025,66.2113
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario,North America,High income,2026,68.4044
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2014,11.6900
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2015,12.4900
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2016,12.4500
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2017,15.0800
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2018,15.1000
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2019,15.7700
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2020,21.7520
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2021,17.9400
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2022,38.5800
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2023,29.8400
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2024,38.5900
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2025,41.5400
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec,North America,High income,2026,29.0467
+ETS_CA_SK,Saskatchewan OBPS,ETS,Abolished,Saskatchewan,North America,High income,2021,31.8345
+ETS_CA_SK,Saskatchewan OBPS,ETS,Abolished,Saskatchewan,North America,High income,2022,39.9616
+ETS_CA_SK,Saskatchewan OBPS,ETS,Abolished,Saskatchewan,North America,High income,2023,48.0307
+ETS_CA_SK,Saskatchewan OBPS,ETS,Abolished,Saskatchewan,North America,High income,2024,58.9449
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2011,25.4538
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2012,24.0408
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2013,0.0000
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2014,55.5048
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2015,12.9060
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2016,10.2888
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2017,6.9491
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2018,9.2408
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2019,8.0337
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2020,19.8488
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2021,46.1031
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2022,65.5936
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2023,93.8077
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2024,59.1732
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2025,64.7496
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland,Europe & Central Asia,High income,2026,99.2509
+ETS_CN,China national ETS,ETS,Implemented,China,East Asia & Pacific,Upper middle income,2022,9.1998
+ETS_CN,China national ETS,ETS,Implemented,China,East Asia & Pacific,Upper middle income,2023,8.1532
+ETS_CN,China national ETS,ETS,Implemented,China,East Asia & Pacific,Upper middle income,2024,12.5731
+ETS_CN,China national ETS,ETS,Implemented,China,East Asia & Pacific,Upper middle income,2025,11.7646
+ETS_CN,China national ETS,ETS,Implemented,China,East Asia & Pacific,Upper middle income,2026,11.5639
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2014,8.5167
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2015,8.2121
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2016,6.2960
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2017,7.3966
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2018,9.4496
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2019,10.4023
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2020,12.2042
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2021,4.3233
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2022,6.5280
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2023,12.9577
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2024,14.5122
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2025,12.1526
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing,East Asia & Pacific,Upper middle income,2026,15.4108
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2014,4.9981
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2015,3.9066
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2016,1.5469
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2017,0.2206
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2018,3.8245
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2019,0.5513
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2020,5.3054
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2021,3.7146
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2022,5.6614
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2023,4.6590
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2024,5.9887
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2025,5.5102
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing,East Asia & Pacific,Upper middle income,2026,5.2135
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2017,5.1807
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2018,3.1870
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2019,1.5197
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2020,1.2810
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2021,1.2463
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2022,1.8258
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2023,4.6590
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2024,3.7469
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2025,4.7273
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian,East Asia & Pacific,Upper middle income,2026,3.0095
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2014,10.0808
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2015,5.4856
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2016,2.2137
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2017,1.8836
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2018,2.3250
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2019,2.9201
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2020,4.1314
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2021,5.7157
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2022,12.5102
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2023,12.3419
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2024,8.9395
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2025,5.4070
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen),East Asia & Pacific,Upper middle income,2026,5.7325
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2014,3.4145
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2015,4.1850
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2016,3.5038
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2017,1.7820
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2018,2.3265
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2019,4.1269
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2020,3.5670
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2021,4.4115
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2022,7.2404
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2023,6.9622
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2024,5.6183
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2025,5.2721
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei,East Asia & Pacific,Upper middle income,2026,5.7078
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2014,6.4225
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2015,4.7335
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2016,0.9282
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2017,4.5712
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2018,6.2147
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2019,6.0906
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2020,5.0689
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2021,6.3152
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2022,9.2769
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2023,8.7210
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2024,10.0618
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2025,10.7974
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai,East Asia & Pacific,Upper middle income,2026,9.0502
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2013,4.6351
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2014,12.9912
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2015,5.9837
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2016,5.6664
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2017,5.3650
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2018,6.7355
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2019,0.5527
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2020,2.3845
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2021,1.1200
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2022,0.6416
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2023,8.7690
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2024,8.9561
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2025,6.5338
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen,East Asia & Pacific,Upper middle income,2026,6.6877
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2014,5.6924
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2015,4.2078
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2016,3.5842
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2017,1.9663
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2018,1.3561
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2019,1.7253
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2020,2.8153
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2021,3.8044
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2022,4.4033
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2023,4.6036
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2024,4.7089
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2025,5.2969
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin,East Asia & Pacific,Upper middle income,2026,4.3615
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2021,29.3650
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2022,33.1560
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2023,32.6250
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2024,48.3705
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2025,48.5460
+ETS_DE,Germany ETS,ETS,Implemented,Germany,Europe & Central Asia,High income,2026,63.8275
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2010,17.2660
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2011,23.7569
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2012,9.3225
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2013,6.0440
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2014,6.7571
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2015,7.6898
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2016,5.9218
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2017,5.6448
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2018,16.2637
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2019,24.5057
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2020,18.5365
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2021,49.7795
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2022,86.5261
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2023,96.2981
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2024,61.3015
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2025,73.8978
+ETS_EU,EU ETS,ETS,Implemented,EU27+,Europe & Central Asia,High income,2026,84.8906
+ETS_ID,Indonesia ETS,ETS,Implemented,Indonesia,East Asia & Pacific,Upper middle income,2024,0.6122
+ETS_ID,Indonesia ETS,ETS,Implemented,Indonesia,East Asia & Pacific,Upper middle income,2025,0.7244
+ETS_ID,Indonesia ETS,ETS,Implemented,Indonesia,East Asia & Pacific,Upper middle income,2026,0.7244
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2011,119.8179
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2012,116.8594
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2013,86.2712
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2014,67.7835
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2015,37.5156
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2016,13.3690
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2017,13.3869
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2018,5.6502
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2019,5.8516
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2020,5.5772
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2021,5.4157
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2022,3.8380
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2023,1.0788
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2024,0.9492
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2025,0.9613
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama,East Asia & Pacific,High income,2026,0.9613
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2012,116.8594
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2013,86.2712
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2014,67.7835
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2015,37.5156
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2016,13.3690
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2017,13.3869
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2018,6.1211
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2019,5.8516
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2020,5.5772
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2021,4.8741
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2022,4.4190
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2023,5.2442
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2024,36.9150
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2025,4.0053
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo,East Asia & Pacific,High income,2026,3.6830
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2015,9.1040
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2016,6.8851
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2017,18.2331
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2018,20.6282
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2019,23.4574
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2020,32.7869
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2021,15.8926
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2022,18.7495
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2023,11.2364
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2024,6.3024
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2025,6.4531
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep.",East Asia & Pacific,High income,2026,10.1927
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2020,1.1125
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2021,1.1768
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2022,1.0808
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2023,1.1158
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2024,1.0592
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2025,0.9317
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan,Europe & Central Asia,Upper middle income,2026,0.9515
+ETS_MO,Montenegro ETS,ETS,Implemented,Montenegro,Europe & Central Asia,Upper middle income,2024,25.7976
+ETS_MO,Montenegro ETS,ETS,Implemented,Montenegro,Europe & Central Asia,Upper middle income,2025,25.8912
+ETS_MO,Montenegro ETS,ETS,Implemented,Montenegro,Europe & Central Asia,Upper middle income,2026,27.8520
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2010,12.4372
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2011,15.3702
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2012,5.7211
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2013,1.6738
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2014,2.6889
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2015,4.9315
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2016,0.0000
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2017,12.5139
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2018,15.0903
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2019,17.5325
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2020,14.3040
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2021,25.7599
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2022,52.6224
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2023,34.1987
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2024,35.1050
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2025,32.0071
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand,East Asia & Pacific,High income,2026,24.0413
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2010,2.3000
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2011,2.0800
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2012,2.1300
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2013,3.8500
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2014,3.9300
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2015,5.9000
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2016,5.8200
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2017,3.9400
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2018,4.3000
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2019,4.9400
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2020,5.1300
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2021,8.6900
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2022,13.8900
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2023,15.3882
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2024,17.6400
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2025,23.3200
+ETS_RGGI,RGGI,ETS,Implemented,RGGI,North America,High income,2026,26.4334
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom,Europe & Central Asia,High income,2022,98.5575
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom,Europe & Central Asia,High income,2023,88.1259
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom,Europe & Central Asia,High income,2024,45.0617
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom,Europe & Central Asia,High income,2025,57.2278
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom,Europe & Central Asia,High income,2026,54.8288
+ETS_US_CO,Colorado GHG crediting trading system,ETS,Implemented,Colorado,North America,High income,2026,24.9100
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2012,10.0000
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2013,14.4800
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2014,11.6900
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2015,12.4900
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2016,12.4500
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2017,15.0800
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2018,15.1000
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2019,15.7700
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2020,15.3000
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2021,17.9400
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2022,30.8200
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2023,29.8400
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2024,38.5900
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2025,29.2700
+ETS_US_California,California CaT,ETS,Implemented,California,North America,High income,2026,29.0500
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2020,8.1986
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2021,6.5000
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2022,0.5000
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2023,12.0500
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2024,2.2500
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2025,9.3000
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts,North America,High income,2026,30.0000
+ETS_US_Washington,Washington CCA,ETS,Implemented,Washington,North America,High income,2023,22.2000
+ETS_US_Washington,Washington CCA,ETS,Implemented,Washington,North America,High income,2024,25.7500
+ETS_US_Washington,Washington CCA,ETS,Implemented,Washington,North America,High income,2025,50.0000
+ETS_US_Washington,Washington CCA,ETS,Implemented,Washington,North America,High income,2026,65.2700
+Tax_AL,Albania carbon tax,Carbon tax,Implemented,Albania,Europe & Central Asia,Upper middle income,2024,13.1114
+Tax_AL,Albania carbon tax,Carbon tax,Implemented,Albania,Europe & Central Asia,Upper middle income,2025,13.6919
+Tax_AL,Albania carbon tax,Carbon tax,Implemented,Albania,Europe & Central Asia,Upper middle income,2026,16.9266
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra,Europe & Central Asia,High income,2022,33.1560
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra,Europe & Central Asia,High income,2023,32.6250
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra,Europe & Central Asia,High income,2024,32.2470
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra,Europe & Central Asia,High income,2025,32.3640
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra,Europe & Central Asia,High income,2026,34.8150
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2018,8.9143
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2019,6.1876
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2020,6.3420
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2021,5.3216
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2022,4.9956
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2023,3.2183
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2024,0.8116
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2025,5.3279
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina,Latin America & Caribbean,Upper middle income,2026,4.0273
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2019,14.9959
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2020,21.1015
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2021,31.8345
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2022,39.9616
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2023,48.0307
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada,North America,High income,2024,58.9449
+Tax_CA_Alberta,Alberta carbon tax,Carbon tax,Abolished,Alberta,North America,High income,2017,15.0263
+Tax_CA_Alberta,Alberta carbon tax,Carbon tax,Abolished,Alberta,North America,High income,2018,23.2666
+Tax_CA_Alberta,Alberta carbon tax,Carbon tax,Abolished,Alberta,North America,High income,2019,22.4938
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2010,19.8511
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2011,25.9632
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2012,30.0270
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2013,29.5072
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2014,27.2059
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2015,23.7869
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2016,22.9938
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2017,22.5394
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2018,27.1444
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2019,29.9918
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2020,28.1353
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2021,35.8138
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2022,39.9616
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2023,48.0307
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia,North America,High income,2024,58.9449
+Tax_CA_NB,New Brunswick carbon tax,Carbon tax,Abolished,New Brunswick,North America,High income,2020,21.1015
+Tax_CA_NB,New Brunswick carbon tax,Carbon tax,Abolished,New Brunswick,North America,High income,2021,31.8345
+Tax_CA_NB,New Brunswick carbon tax,Carbon tax,Abolished,New Brunswick,North America,High income,2022,39.9616
+Tax_CA_NB,New Brunswick carbon tax,Carbon tax,Abolished,New Brunswick,North America,High income,2023,48.0307
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2019,14.9959
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2020,14.0677
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2021,23.8758
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2022,39.9616
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2023,48.0307
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador,North America,High income,2025,0.0000
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories,North America,High income,2020,14.0677
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories,North America,High income,2021,23.8758
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories,North America,High income,2022,31.9693
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories,North America,High income,2023,48.0307
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories,North America,High income,2024,58.9449
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2019,14.9959
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2020,21.1015
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2021,23.8758
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2022,23.9770
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2023,36.9467
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island,North America,High income,2025,0.0000
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2010,34.2108
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2011,39.0159
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2012,39.8627
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2013,37.8112
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2014,67.9425
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2015,61.9579
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2016,87.5821
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2017,83.9161
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2018,100.3344
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2019,96.4630
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2020,99.4406
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2021,101.4746
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2022,129.8561
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2023,130.8116
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2024,132.1222
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2025,136.0390
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland,Europe & Central Asia,High income,2026,149.8127
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2017,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2018,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2019,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2020,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2021,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2022,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2023,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2024,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2025,5.0000
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile,Latin America & Caribbean,High income,2026,5.0000
+Tax_CN_Taiwan,"Taiwan, China carbon fee",Carbon tax,Implemented,"Taiwan, China",East Asia & Pacific,High income,2024,9.1219
+Tax_CN_Taiwan,"Taiwan, China carbon fee",Carbon tax,Implemented,"Taiwan, China",East Asia & Pacific,High income,2025,9.0804
+Tax_CN_Taiwan,"Taiwan, China carbon fee",Carbon tax,Implemented,"Taiwan, China",East Asia & Pacific,High income,2026,9.3926
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2017,5.2079
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2018,5.6704
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2019,5.1726
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2020,4.2449
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2021,4.6057
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2022,5.0133
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2023,5.0353
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2024,6.6785
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2025,6.5366
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia,Latin America & Caribbean,Upper middle income,2026,7.9103
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2010,27.9379
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2011,29.7601
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2012,28.7067
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2013,27.8437
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2014,30.5734
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2015,24.2578
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2016,26.0850
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2017,24.5423
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2018,28.5963
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2019,26.1531
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2020,25.6735
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2021,27.9197
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2022,26.3674
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2023,26.2931
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2024,28.3995
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2025,1.0843
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark,Europe & Central Asia,High income,2026,116.4759
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2010,2.6844
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2011,2.8282
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2012,2.6712
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2013,2.5610
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2014,2.7580
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2015,2.1510
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2016,2.2864
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2017,2.1382
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2018,2.4642
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2019,2.2472
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2020,2.1872
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2021,2.3492
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2022,2.2104
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2023,2.1750
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2024,2.1498
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2025,26.9700
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia,Europe & Central Asia,High income,2026,2.3210
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2014,27.5800
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2015,21.5100
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2016,22.8640
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2017,21.3820
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2018,24.6420
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2019,16.8540
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2020,16.4040
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2021,17.6190
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2022,16.5780
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2023,16.3125
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2024,16.1235
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2025,16.1820
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain,Europe & Central Asia,High income,2026,17.4075
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2010,27.4882
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2011,70.7050
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2012,80.1360
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2013,64.0250
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2014,79.9820
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2015,62.3790
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2016,66.3056
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2017,62.0078
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2018,89.9433
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2019,86.5172
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2020,84.2072
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2021,90.4442
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2022,85.1004
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2023,83.7375
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2024,99.9849
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2025,66.8856
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland,Europe & Central Asia,High income,2026,59.5337
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2014,9.6530
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2015,15.5947
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2016,25.1504
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2017,32.6075
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2018,54.9517
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2019,50.1126
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2020,48.7746
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2021,52.3872
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2022,49.2919
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2023,48.5025
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2024,47.9405
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2025,48.1145
+Tax_FR,France carbon tax,Carbon tax,Implemented,France,Europe & Central Asia,High income,2026,51.7583
+Tax_HU,Hungary carbon tax,Carbon tax,Implemented,Hungary,Europe & Central Asia,High income,2024,38.6964
+Tax_HU,Hungary carbon tax,Carbon tax,Implemented,Hungary,Europe & Central Asia,High income,2025,38.8368
+Tax_HU,Hungary carbon tax,Carbon tax,Implemented,Hungary,Europe & Central Asia,High income,2026,41.7780
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2010,20.1772
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2011,21.1855
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2012,26.6967
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2013,25.5953
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2014,27.5642
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2015,21.4977
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2016,22.8509
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2017,21.3697
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2018,24.6279
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2019,22.4591
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2020,28.5216
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2021,39.6785
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2022,45.6900
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2023,53.1851
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2024,52.5689
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2025,68.5038
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland,Europe & Central Asia,High income,2026,73.6918
+Tax_IL,Israel carbon tax,Carbon tax,Implemented,Israel,Middle East & North Africa,High income,2025,1.5115
+Tax_IL,Israel carbon tax,Carbon tax,Implemented,Israel,Middle East & North Africa,High income,2026,1.5115
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2010,8.8432
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2011,9.9046
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2012,8.9656
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2013,17.6152
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2014,20.2780
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2015,16.2089
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2016,18.6088
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2017,21.1910
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2018,36.6768
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2019,35.4743
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2020,30.7438
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2021,35.3621
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2022,35.6128
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2023,36.1087
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2024,36.5082
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2025,60.0601
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland,Europe & Central Asia,High income,2026,82.2050
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2012,1.0754
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2013,0.9409
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2014,1.7109
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2015,1.4730
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2016,2.3936
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2017,2.3968
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2018,2.5291
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2019,2.4177
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2020,2.4964
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2021,2.4241
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2022,2.1977
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2023,2.0120
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2024,1.9051
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2025,1.9292
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan,East Asia & Pacific,High income,2026,1.8194
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2010,34.2108
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2011,39.0159
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2012,39.8627
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2013,37.8112
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2014,40.7655
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2015,37.1747
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2016,87.5821
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2017,83.9161
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2018,100.3344
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2019,96.4630
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2020,99.4406
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2021,101.4746
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2022,129.8561
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2023,130.8116
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2024,132.1222
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2025,136.0390
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein,Europe & Central Asia,High income,2026,149.8127
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2010,0.2094
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2011,0.3234
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2012,0.6085
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2013,1.0929
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2014,3.9302
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2015,3.7642
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2016,4.0012
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2017,4.8110
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2018,5.5444
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2019,5.0562
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2020,9.8424
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2021,14.0952
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2022,16.5780
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2023,16.3125
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2024,16.1235
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2025,16.1820
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia,Europe & Central Asia,High income,2026,17.4075
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2021,40.1243
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2022,43.3459
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2023,45.0007
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2024,49.9076
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2025,58.5465
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg,Europe & Central Asia,High income,2026,46.4200
+Tax_MR,Mauritania carbon tax,Carbon tax,Implemented,Mauritania,Sub-Saharan Africa,Lower middle income,2026,20.0000
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2015,3.1154
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2016,2.7779
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2017,2.6454
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2018,2.9026
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2019,2.8889
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2020,2.3343
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2021,2.8902
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2022,3.1966
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2023,3.7897
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2024,4.3051
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2025,3.9428
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico,Latin America & Caribbean,Upper middle income,2026,3.8239
+Tax_MX_BC,Baja California carbon tax,Carbon tax,Abolished,Baja California,Latin America & Caribbean,Upper middle income,2021,8.3170
+Tax_MX_BC,Baja California carbon tax,Carbon tax,Abolished,Baja California,Latin America & Caribbean,Upper middle income,2025,0.0000
+Tax_MX_Colima,Colima carbon tax,Carbon tax,Implemented,Colima,Latin America & Caribbean,Upper middle income,2025,27.7866
+Tax_MX_Colima,Colima carbon tax,Carbon tax,Implemented,Colima,Latin America & Caribbean,Upper middle income,2026,32.9306
+Tax_MX_Durango,Durango carbon tax,Carbon tax,Implemented,Durango,Latin America & Caribbean,Upper middle income,2024,6.0360
+Tax_MX_Durango,Durango carbon tax,Carbon tax,Implemented,Durango,Latin America & Caribbean,Upper middle income,2025,4.9119
+Tax_MX_Durango,Durango carbon tax,Carbon tax,Implemented,Durango,Latin America & Caribbean,Upper middle income,2026,5.6143
+Tax_MX_Guanajuato,Guanajuato carbon tax,Carbon tax,Implemented,Guanajuato,Latin America & Caribbean,Upper middle income,2024,2.7162
+Tax_MX_Guanajuato,Guanajuato carbon tax,Carbon tax,Implemented,Guanajuato,Latin America & Caribbean,Upper middle income,2025,4.9119
+Tax_MX_Guanajuato,Guanajuato carbon tax,Carbon tax,Implemented,Guanajuato,Latin America & Caribbean,Upper middle income,2026,5.6143
+Tax_MX_MC,Mexico City carbon tax,Carbon tax,Implemented,Mexico City,Latin America & Caribbean,Upper middle income,2025,2.8489
+Tax_MX_MC,Mexico City carbon tax,Carbon tax,Implemented,Mexico City,Latin America & Caribbean,Upper middle income,2026,3.3686
+Tax_MX_MO,Morelos carbon tax,Carbon tax,Implemented,Morelos,Latin America & Caribbean,Upper middle income,2025,12.2798
+Tax_MX_MO,Morelos carbon tax,Carbon tax,Implemented,Morelos,Latin America & Caribbean,Upper middle income,2026,5.7984
+Tax_MX_Queretaro,Queretaro carbon tax,Carbon tax,Implemented,Queretaro,Latin America & Caribbean,Upper middle income,2023,32.2002
+Tax_MX_Queretaro,Queretaro carbon tax,Carbon tax,Implemented,Queretaro,Latin America & Caribbean,Upper middle income,2024,36.6982
+Tax_MX_Queretaro,Queretaro carbon tax,Carbon tax,Implemented,Queretaro,Latin America & Caribbean,Upper middle income,2025,32.7879
+Tax_MX_Queretaro,Queretaro carbon tax,Carbon tax,Implemented,Queretaro,Latin America & Caribbean,Upper middle income,2026,38.8582
+Tax_MX_SLP,San Luis Potosí carbon tax,Carbon tax,Implemented,San Luis Potosí,Latin America & Caribbean,Upper middle income,2025,16.6720
+Tax_MX_SLP,San Luis Potosí carbon tax,Carbon tax,Implemented,San Luis Potosí,Latin America & Caribbean,Upper middle income,2026,19.7584
+Tax_MX_SoMexico,State of Mexico carbon tax,Carbon tax,Implemented,State of Mexico,Latin America & Caribbean,Upper middle income,2023,2.3834
+Tax_MX_SoMexico,State of Mexico carbon tax,Carbon tax,Implemented,State of Mexico,Latin America & Caribbean,Upper middle income,2024,3.5009
+Tax_MX_SoMexico,State of Mexico carbon tax,Carbon tax,Implemented,State of Mexico,Latin America & Caribbean,Upper middle income,2025,2.8489
+Tax_MX_SoMexico,State of Mexico carbon tax,Carbon tax,Implemented,State of Mexico,Latin America & Caribbean,Upper middle income,2026,2.4141
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas,Latin America & Caribbean,Upper middle income,2022,13.1027
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas,Latin America & Caribbean,Upper middle income,2023,17.2502
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas,Latin America & Caribbean,Upper middle income,2024,19.6598
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas,Latin America & Caribbean,Upper middle income,2025,16.6720
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas,Latin America & Caribbean,Upper middle income,2026,19.7584
+Tax_MX_Yucatan,Yucatan carbon tax,Carbon tax,Implemented,Yucatan,Latin America & Caribbean,Upper middle income,2023,15.5253
+Tax_MX_Yucatan,Yucatan carbon tax,Carbon tax,Implemented,Yucatan,Latin America & Caribbean,Upper middle income,2024,17.6938
+Tax_MX_Yucatan,Yucatan carbon tax,Carbon tax,Implemented,Yucatan,Latin America & Caribbean,Upper middle income,2025,15.0049
+Tax_MX_Yucatan,Yucatan carbon tax,Carbon tax,Implemented,Yucatan,Latin America & Caribbean,Upper middle income,2026,17.7411
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2017,12.6041
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2018,13.6830
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2019,13.0094
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2020,10.2075
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2021,14.1419
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2022,12.5988
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2023,13.8569
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2024,15.0900
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2025,12.2798
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas,Latin America & Caribbean,Upper middle income,2026,14.0357
+Tax_NG,Nigeria carbon tax,Carbon tax,Implemented,Nigeria,Sub-Saharan Africa,Lower middle income,2026,6.9000
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2021,35.2380
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2022,46.1421
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2023,60.8347
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2024,71.4808
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2025,94.8265
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands,Europe & Central Asia,High income,2026,102.0080
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2010,90.5961
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2011,99.2790
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2012,96.6048
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2013,94.5825
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2014,92.5259
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2015,68.3160
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2016,65.8787
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2017,66.8167
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2018,79.9763
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2019,72.1630
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2020,63.2764
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2021,80.3528
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2022,96.3056
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2023,94.4909
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2024,107.7836
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2025,133.9205
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway,Europe & Central Asia,High income,2026,169.7056
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2010,0.0877
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2011,0.0914
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2012,0.0866
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2013,0.0859
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2014,0.0925
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2015,0.0765
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2016,0.0780
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2017,0.0735
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2018,0.0849
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2019,0.0784
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2020,0.0719
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2021,0.0786
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2022,0.0762
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2023,0.0792
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2024,0.0850
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2025,0.0983
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland,Europe & Central Asia,High income,2026,0.1062
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2015,5.4743
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2016,7.6251
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2017,7.3233
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2018,8.4399
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2019,14.1697
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2020,13.7914
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2021,27.8139
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2022,26.1705
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2023,25.7514
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2024,25.4530
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2025,72.7003
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal,Europe & Central Asia,High income,2026,78.2061
+Tax_RS,Serbia carbon tax,Carbon tax,Implemented,Serbia,Europe & Central Asia,Upper middle income,2026,4.6420
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2010,145.4797
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2011,166.0735
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2012,163.1198
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2013,165.7408
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2014,167.4211
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2015,129.8114
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2016,137.8292
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2017,126.4916
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2018,141.1551
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2019,127.5345
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2020,119.4323
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2021,136.0995
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2022,129.8881
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2023,125.5566
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2024,123.6961
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2025,144.6247
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden,Europe & Central Asia,High income,2026,154.5486
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2019,3.6939
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2020,3.5102
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2021,3.7136
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2022,3.6857
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2023,3.7679
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2024,18.4788
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2025,18.6192
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore,East Asia & Pacific,High income,2026,34.9895
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2010,16.8350
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2011,17.6762
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2012,19.2326
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2013,18.4392
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2014,19.8576
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2015,18.5846
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2016,19.7774
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2017,18.4954
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2018,21.3153
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2019,19.4383
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2020,18.9193
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2021,20.3206
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2022,19.1200
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2023,0.0000
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2024,18.5958
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2025,33.2810
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia,Europe & Central Asia,High income,2026,35.8014
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2016,0.0127
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2017,0.0137
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2018,0.0154
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2019,0.3684
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2020,0.3846
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2021,0.3594
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2022,1.0255
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2023,0.8204
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2024,0.7678
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2025,0.7304
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine,Europe & Central Asia,Upper middle income,2026,0.6831
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2013,7.4703
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2014,15.8941
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2015,26.7114
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2016,25.7148
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2017,22.4145
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2018,25.3107
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2019,23.5890
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2020,22.2840
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2021,24.7950
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2022,23.6538
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2023,22.2759
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2024,22.6188
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2025,23.2371
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom,Europe & Central Asia,High income,2026,23.9427
+Tax_US_Minneapolis,Minneapolis carbon tax,Carbon tax,Implemented,Minneapolis,North America,High income,2026,5.0000
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay,Latin America & Caribbean,High income,2022,137.2954
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay,Latin America & Caribbean,High income,2023,155.8684
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay,Latin America & Caribbean,High income,2024,167.1738
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay,Latin America & Caribbean,High income,2025,158.7647
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay,Latin America & Caribbean,High income,2026,165.6126
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2020,7.0599
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2021,9.1509
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2022,9.8352
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2023,8.9256
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2024,10.0858
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2025,12.8489
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa,Sub-Saharan Africa,Upper middle income,2026,18.2848

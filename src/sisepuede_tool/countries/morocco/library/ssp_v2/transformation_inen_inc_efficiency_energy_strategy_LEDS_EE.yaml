@@ -1,0 +1,14 @@
+citations: null
+description: Missing
+identifiers:
+  transformation_code: "TX:INEN:INC_EFFICIENCY_ENERGY_STRATEGY_LEDS_EE"
+  transformation_name: "Scaled Default Max Parameters by 1.0 - INEN: Maximize industrial\
+    \ energy efficiency"
+parameters:
+  magnitude: 0.3
+  vec_implementation_ramp:
+    alpha_logistic: 1.0
+    n_tp_ramp: 20
+    tp_0_ramp: 10
+    window_logistic: [-2, 4]
+transformer: "TFR:INEN:INC_EFFICIENCY_ENERGY"

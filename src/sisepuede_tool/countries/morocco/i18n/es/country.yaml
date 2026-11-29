@@ -1,0 +1,24 @@
+# Morocco's texts (es): the UI text that names the country. Shared text is in
+# resources/i18n/es; a key is in one place only.
+
+"cost_benefits":
+  "breakdown_tip": "Cada tipo CB sumado en 2025–2050, agrupado por sector CB (cb_data.csv). Positivo = beneficio, negativo = costo, frente al escenario tendencial. Los colores coinciden con el gráfico anual por tipo CB."
+"data_input":
+  "label_placeholder": "p. ej., Marruecos tendencial 2024"
+"emissions":
+  "note_breakdown": "Las fuentes de emisión siguen un desglose tipo IPCC. Las áreas negativas son absorciones."
+"jobs":
+  "baseline_tip": "Los empleos de Marruecos sin la trayectoria de bajas emisiones."
+"nav":
+  "mac":
+    "description": "Costo por tonelada de CO₂e reducida, por subsector y por transformación, para las trayectorias LEDS y LEDS with Extra Ambition."
+  "article_6":
+    "description": "Mitigación más allá de la meta de la NDC que podría transferirse."
+  "jobs":
+    "description": "Empleos que demandan las inversiones de las trayectorias, y cómo cambia una trayectoria de bajas emisiones los empleos de la línea base de Marruecos."
+"pathways":
+  "no_effect": "Con su configuración predeterminada, este transformador no cambia la línea base de Marruecos (las variables a las que apunta son cero). Revise sus parámetros en Opciones avanzadas."
+  "where_from_text": "Calculado por scripts/build_transformer_metadata.py con los parámetros predeterminados sobre la línea base de Marruecos. Las filas de “entrada” son palancas que fija el transformador; las de “resultado” son las salidas del modelo que más cambian. Las emisiones provienen de una ejecución sin el modelo eléctrico (NemoMod)."
+"shell":
+  "country": "Marruecos"
+  "title": "Marruecos: MRV con SISEPUEDE"

@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "title": "Fiscal policies and the LEDS pathway",
+  "note": "Demonstrative: fixed scenarios computed by the CPAT-CDPM bridge on real data; they do not respond to the runs on the tool's other tabs.",
+  "created": "2026-11-28",
+  "country": "Morocco",
+  "iso": "MAR",
+  "pathway": "LEDS",
+  "policies": [
+    {
+      "key": "A1",
+      "name": "A1 Carbon tax"
+    },
+    {
+      "key": "B1",
+      "name": "B1 Consumer subsidy reform"
+    },
+    {
+      "key": "B4",
+      "name": "B4 VAT normalization"
+    },
+    {
+      "key": "C1",
+      "name": "C1 Emissions trading (ETS)"
+    },
+    {
+      "key": "all",
+      "name": "All chosen policies"
+    }
+  ],
+  "request": {
+    "preset": "cdpm_data",
+    "pathway": "LEDS",
+    "instruments": [
+      [
+        "A1",
+        []
+      ],
+      [
+        "B1",
+        []
+      ],
+      [
+        "B4",
+        []
+      ],
+      [
+        "C1",
+        []
+      ]
+    ],
+    "revenue_use": [
+      [
+        "RevUseShare",
+        100
+      ],
+      [
+        "EXPLabortax",
+        30
+      ],
+      [
+        "EXPCIT",
+        0
+      ],
+      [
+        "EXPCapex",
+        50
+      ],
+      [
+        "EXPGoodsandserv",
+        0
+      ],
+      [
+        "EXPTransfers",
+        20
+      ]
+    ],
+    "road_model": "Engineer"
+  },
+  "household_year": 2030,
+  "last_year": 2041,
+  "data": {
+    "cpat": "/Users/alexa/Documents/centro_decisiones/cpat_ai/cpat_cdpm_bridge/outputs/mar/align/cdpm_data",
+    "cpat_model": null,
+    "cdpm_input_sha256": "7515f1c93c3363ba5581f84874e5445dc66e336fa2866498c5aa3e54add43650",
+    "sisepuede": "2.0.0",
+    "bridge_commit": "83e36b0"
+  },
+  "units": {
+    "emissions": "MtCO2e",
+    "costs_benefits": "USD bn (CDPM, against the BAU)",
+    "cpat_economy": "per indicator (in its name)",
+    "cpat_households": "% of consumption"
+  },
+  "files": [
+    "costs_benefits.csv",
+    "cpat_economy.csv",
+    "cpat_households.csv",
+    "cpat_inequality.csv",
+    "emissions.csv",
+    "incidence_rules.csv",
+    "operators.csv",
+    "transformations.csv"
+  ],
+  "not_in_coded_cpat": [
+    "manual price or income elasticities",
+    "decile labels in local currency",
+    "country-estimated or manual fiscal multipliers",
+    "exempting the most-used cooking fuel"
+  ]
+}

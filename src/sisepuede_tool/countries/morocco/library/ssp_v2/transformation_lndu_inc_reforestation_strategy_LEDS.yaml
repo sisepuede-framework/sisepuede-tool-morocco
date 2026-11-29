@@ -1,0 +1,17 @@
+citations: null
+description: 'Increases probability of input land use classes being converted to secondary
+  forests. This transformation can be defined for specific land use classes--e.g.,
+  converting only shrublands and croplands to '
+identifiers:
+  transformation_code: "TX:LNDU:INC_REFORESTATION_STRATEGY_LEDS"
+  transformation_name: "Scaled Default Max Parameters by 2.0 - LNDU: Increase Reforestation"
+parameters:
+  cats_inflow_restriction:
+  - croplands
+  - other
+  - shrublands
+  magnitude: 3.0
+  vec_implementation_ramp:
+    n_tp_ramp: 25
+    tp_0_ramp: 10
+transformer: "TFR:LNDU:INC_REFORESTATION"

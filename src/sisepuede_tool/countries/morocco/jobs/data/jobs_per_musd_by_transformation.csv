@@ -1,0 +1,989 @@
+Economic Sector,Ssp Sector,Column Label,Jobs Per Musd
+Wood and Paper,Buildings,Heat pumps,0.2567
+Wholesale Trade,Buildings,Heat pumps,0.8855
+Transport Equipment,Buildings,Heat pumps,0.072
+Transport,Buildings,Heat pumps,3.4816
+Textiles and Wearing Apparel,Buildings,Heat pumps,0.0082
+Retail Trade,Buildings,Heat pumps,0.1021
+Recycling,Buildings,Heat pumps,0.0026
+Re-export & Re-import,Buildings,Heat pumps,0
+Public Administration,Buildings,Heat pumps,0.0159
+Private Households,Buildings,Heat pumps,0
+Post and Telecommunications,Buildings,Heat pumps,0.739
+"Petroleum, Chemical and Non-Metallic Mineral Products",Buildings,Heat pumps,4.0033
+Others,Buildings,Heat pumps,0.0088
+Other Manufacturing,Buildings,Heat pumps,0.0392
+Mining and Quarrying,Buildings,Heat pumps,0.0609
+Metal Products,Buildings,Heat pumps,0.2709
+Maintenance and Repair,Buildings,Heat pumps,0.0167
+Hotels and Restaurants,Buildings,Heat pumps,0.0624
+Food & Beverages,Buildings,Heat pumps,0.0129
+Fishing,Buildings,Heat pumps,0.0028
+Financial Intermediation and Business Activities,Buildings,Heat pumps,1.3729
+"Electricity, Gas and Water",Buildings,Heat pumps,0.1163
+Electrical and Machinery,Buildings,Heat pumps,0.6516
+"Education, Health and Other Services",Buildings,Heat pumps,0.1377
+Construction,Buildings,Heat pumps,0.5606
+Agriculture,Buildings,Heat pumps,0.021
+Wood and Paper,Buildings,Building shell,0.38
+Wholesale Trade,Buildings,Building shell,0.9481
+Transport Equipment,Buildings,Building shell,0.1009
+Transport,Buildings,Building shell,0.4002
+Textiles and Wearing Apparel,Buildings,Building shell,0.0071
+Retail Trade,Buildings,Building shell,0.3442
+Recycling,Buildings,Building shell,0.0017
+Re-export & Re-import,Buildings,Building shell,0
+Public Administration,Buildings,Building shell,0.0107
+Private Households,Buildings,Building shell,0
+Post and Telecommunications,Buildings,Building shell,0.2573
+"Petroleum, Chemical and Non-Metallic Mineral Products",Buildings,Building shell,0.499
+Others,Buildings,Building shell,0.0075
+Other Manufacturing,Buildings,Building shell,0.1239
+Mining and Quarrying,Buildings,Building shell,0.0195
+Metal Products,Buildings,Building shell,0.7053
+Maintenance and Repair,Buildings,Building shell,0.0208
+Hotels and Restaurants,Buildings,Building shell,0.0472
+Food & Beverages,Buildings,Building shell,0.0068
+Fishing,Buildings,Building shell,0.0019
+Financial Intermediation and Business Activities,Buildings,Building shell,1.1849
+"Electricity, Gas and Water",Buildings,Building shell,0.05
+Electrical and Machinery,Buildings,Building shell,0.6903
+"Education, Health and Other Services",Buildings,Building shell,0.1136
+Construction,Buildings,Building shell,12.8382
+Agriculture,Buildings,Building shell,0.0251
+Wood and Paper,Crops,Supply-chain losses,0.174433333
+Wholesale Trade,Crops,Supply-chain losses,0.7895
+Transport Equipment,Crops,Supply-chain losses,0.0536
+Transport,Crops,Supply-chain losses,0.459866667
+Textiles and Wearing Apparel,Crops,Supply-chain losses,0.0065
+Retail Trade,Crops,Supply-chain losses,0.055
+Recycling,Crops,Supply-chain losses,0.001733333
+Re-export & Re-import,Crops,Supply-chain losses,0
+Public Administration,Crops,Supply-chain losses,0.0113
+Private Households,Crops,Supply-chain losses,0
+Post and Telecommunications,Crops,Supply-chain losses,0.1613
+"Petroleum, Chemical and Non-Metallic Mineral Products",Crops,Supply-chain losses,2.124133333
+Others,Crops,Supply-chain losses,0.007233333
+Other Manufacturing,Crops,Supply-chain losses,0.028166667
+Mining and Quarrying,Crops,Supply-chain losses,0.032933333
+Metal Products,Crops,Supply-chain losses,0.330066667
+Maintenance and Repair,Crops,Supply-chain losses,0.014066667
+Hotels and Restaurants,Crops,Supply-chain losses,0.035933333
+Food & Beverages,Crops,Supply-chain losses,0.0171
+Fishing,Crops,Supply-chain losses,0.003533333
+Financial Intermediation and Business Activities,Crops,Supply-chain losses,0.930866667
+"Electricity, Gas and Water",Crops,Supply-chain losses,0.080033333
+Electrical and Machinery,Crops,Supply-chain losses,2.7936
+"Education, Health and Other Services",Crops,Supply-chain losses,0.084433333
+Construction,Crops,Supply-chain losses,0.1837
+Agriculture,Crops,Supply-chain losses,2.023466667
+Wood and Paper,Crops,Rice management,0.1881
+Wholesale Trade,Crops,Rice management,0.7719
+Transport Equipment,Crops,Rice management,0.0437
+Transport,Crops,Rice management,0.3336
+Textiles and Wearing Apparel,Crops,Rice management,0.0068
+Retail Trade,Crops,Rice management,0.0559
+Recycling,Crops,Rice management,0.0019
+Re-export & Re-import,Crops,Rice management,0
+Public Administration,Crops,Rice management,0.0117
+Private Households,Crops,Rice management,0
+Post and Telecommunications,Crops,Rice management,0.1466
+"Petroleum, Chemical and Non-Metallic Mineral Products",Crops,Rice management,2.7158
+Others,Crops,Rice management,0.0072
+Other Manufacturing,Crops,Rice management,0.027
+Mining and Quarrying,Crops,Rice management,0.041
+Metal Products,Crops,Rice management,0.2606
+Maintenance and Repair,Crops,Rice management,0.0143
+Hotels and Restaurants,Crops,Rice management,0.0362
+Food & Beverages,Crops,Rice management,0.0185
+Fishing,Crops,Rice management,0.0038
+Financial Intermediation and Business Activities,Crops,Rice management,0.9159
+"Electricity, Gas and Water",Crops,Rice management,0.0891
+Electrical and Machinery,Crops,Rice management,1.6324
+"Education, Health and Other Services",Crops,Rice management,0.0852
+Construction,Crops,Rice management,0.1928
+Agriculture,Crops,Rice management,2.1042
+Wood and Paper,Forest,Reforestation,0.0762
+Wholesale Trade,Forest,Reforestation,0.3183
+Transport Equipment,Forest,Reforestation,0.0099
+Transport,Forest,Reforestation,0.1679
+Textiles and Wearing Apparel,Forest,Reforestation,0.0031
+Retail Trade,Forest,Reforestation,0.0335
+Recycling,Forest,Reforestation,0.0003
+Re-export & Re-import,Forest,Reforestation,0
+Public Administration,Forest,Reforestation,0.0068
+Private Households,Forest,Reforestation,0
+Post and Telecommunications,Forest,Reforestation,0.0479
+"Petroleum, Chemical and Non-Metallic Mineral Products",Forest,Reforestation,0.1618
+Others,Forest,Reforestation,0.0035
+Other Manufacturing,Forest,Reforestation,0.0095
+Mining and Quarrying,Forest,Reforestation,0.0049
+Metal Products,Forest,Reforestation,0.0393
+Maintenance and Repair,Forest,Reforestation,0.0079
+Hotels and Restaurants,Forest,Reforestation,0.0119
+Food & Beverages,Forest,Reforestation,0.0248
+Fishing,Forest,Reforestation,0.005
+Financial Intermediation and Business Activities,Forest,Reforestation,0.4269
+"Electricity, Gas and Water",Forest,Reforestation,0.0346
+Electrical and Machinery,Forest,Reforestation,0.0574
+"Education, Health and Other Services",Forest,Reforestation,0.0481
+Construction,Forest,Reforestation,0.0749
+Agriculture,Forest,Reforestation,4.7539
+Wood and Paper,Fugitive Emissions,Minimize leaks,0.23
+Wholesale Trade,Fugitive Emissions,Minimize leaks,1.142
+Transport Equipment,Fugitive Emissions,Minimize leaks,0.1214
+Transport,Fugitive Emissions,Minimize leaks,0.3087
+Textiles and Wearing Apparel,Fugitive Emissions,Minimize leaks,0.0072
+Retail Trade,Fugitive Emissions,Minimize leaks,0.1414
+Recycling,Fugitive Emissions,Minimize leaks,0.0018
+Re-export & Re-import,Fugitive Emissions,Minimize leaks,0
+Public Administration,Fugitive Emissions,Minimize leaks,0.0113
+Private Households,Fugitive Emissions,Minimize leaks,0
+Post and Telecommunications,Fugitive Emissions,Minimize leaks,0.2743
+"Petroleum, Chemical and Non-Metallic Mineral Products",Fugitive Emissions,Minimize leaks,0.3604
+Others,Fugitive Emissions,Minimize leaks,0.0092
+Other Manufacturing,Fugitive Emissions,Minimize leaks,0.0694
+Mining and Quarrying,Fugitive Emissions,Minimize leaks,0.0116
+Metal Products,Fugitive Emissions,Minimize leaks,0.8537
+Maintenance and Repair,Fugitive Emissions,Minimize leaks,0.0182
+Hotels and Restaurants,Fugitive Emissions,Minimize leaks,0.0467
+Food & Beverages,Fugitive Emissions,Minimize leaks,0.0059
+Fishing,Fugitive Emissions,Minimize leaks,0.0015
+Financial Intermediation and Business Activities,Fugitive Emissions,Minimize leaks,1.2493
+"Electricity, Gas and Water",Fugitive Emissions,Minimize leaks,0.0585
+Electrical and Machinery,Fugitive Emissions,Minimize leaks,8.0493
+"Education, Health and Other Services",Fugitive Emissions,Minimize leaks,0.1011
+Construction,Fugitive Emissions,Minimize leaks,3.9845
+Agriculture,Fugitive Emissions,Minimize leaks,0.0143
+Wood and Paper,Industrial Energy,Fuel switch heat,0.3597
+Wholesale Trade,Industrial Energy,Fuel switch heat,1.0175
+Transport Equipment,Industrial Energy,Fuel switch heat,0.1616
+Transport,Industrial Energy,Fuel switch heat,1.9612
+Textiles and Wearing Apparel,Industrial Energy,Fuel switch heat,0.0748
+Retail Trade,Industrial Energy,Fuel switch heat,0.119
+Recycling,Industrial Energy,Fuel switch heat,0.0024
+Re-export & Re-import,Industrial Energy,Fuel switch heat,0
+Public Administration,Industrial Energy,Fuel switch heat,0.0141
+Private Households,Industrial Energy,Fuel switch heat,0
+Post and Telecommunications,Industrial Energy,Fuel switch heat,0.5047
+"Petroleum, Chemical and Non-Metallic Mineral Products",Industrial Energy,Fuel switch heat,2.1877
+Others,Industrial Energy,Fuel switch heat,0.0095
+Other Manufacturing,Industrial Energy,Fuel switch heat,0.138
+Mining and Quarrying,Industrial Energy,Fuel switch heat,0.0365
+Metal Products,Industrial Energy,Fuel switch heat,0.6456
+Maintenance and Repair,Industrial Energy,Fuel switch heat,0.018
+Hotels and Restaurants,Industrial Energy,Fuel switch heat,0.0552
+Food & Beverages,Industrial Energy,Fuel switch heat,0.0409
+Fishing,Industrial Energy,Fuel switch heat,0.0076
+Financial Intermediation and Business Activities,Industrial Energy,Fuel switch heat,1.3034
+"Electricity, Gas and Water",Industrial Energy,Fuel switch heat,0.0917
+Electrical and Machinery,Industrial Energy,Fuel switch heat,3.886
+"Education, Health and Other Services",Industrial Energy,Fuel switch heat,0.12
+Construction,Industrial Energy,Fuel switch heat,2.0231
+Agriculture,Industrial Energy,Fuel switch heat,0.0409
+Wood and Paper,IPPU,Reduce HFCs,0.2307
+Wholesale Trade,IPPU,Reduce HFCs,1.1422
+Transport Equipment,IPPU,Reduce HFCs,0.1201
+Transport,IPPU,Reduce HFCs,0.3125
+Textiles and Wearing Apparel,IPPU,Reduce HFCs,0.0073
+Retail Trade,IPPU,Reduce HFCs,0.139
+Recycling,IPPU,Reduce HFCs,0.0018
+Re-export & Re-import,IPPU,Reduce HFCs,0
+Public Administration,IPPU,Reduce HFCs,0.0114
+Private Households,IPPU,Reduce HFCs,0
+Post and Telecommunications,IPPU,Reduce HFCs,0.273
+"Petroleum, Chemical and Non-Metallic Mineral Products",IPPU,Reduce HFCs,0.4736
+Others,IPPU,Reduce HFCs,0.0093
+Other Manufacturing,IPPU,Reduce HFCs,0.0685
+Mining and Quarrying,IPPU,Reduce HFCs,0.013
+Metal Products,IPPU,Reduce HFCs,0.8433
+Maintenance and Repair,IPPU,Reduce HFCs,0.0182
+Hotels and Restaurants,IPPU,Reduce HFCs,0.0469
+Food & Beverages,IPPU,Reduce HFCs,0.0061
+Fishing,IPPU,Reduce HFCs,0.0016
+Financial Intermediation and Business Activities,IPPU,Reduce HFCs,1.2508
+"Electricity, Gas and Water",IPPU,Reduce HFCs,0.0605
+Electrical and Machinery,IPPU,Reduce HFCs,7.9374
+"Education, Health and Other Services",IPPU,Reduce HFCs,0.1014
+Construction,IPPU,Reduce HFCs,3.8605
+Agriculture,IPPU,Reduce HFCs,0.0145
+Wood and Paper,IPPU,Industrial CCS,0.23386
+Wholesale Trade,IPPU,Industrial CCS,1.11278
+Transport Equipment,IPPU,Industrial CCS,0.11228
+Transport,IPPU,Industrial CCS,0.46966
+Textiles and Wearing Apparel,IPPU,Industrial CCS,0.00746
+Retail Trade,IPPU,Industrial CCS,0.13164
+Recycling,IPPU,Industrial CCS,0.00194
+Re-export & Re-import,IPPU,Industrial CCS,0
+Public Administration,IPPU,Industrial CCS,0.01194
+Private Households,IPPU,Industrial CCS,0
+Post and Telecommunications,IPPU,Industrial CCS,0.28916
+"Petroleum, Chemical and Non-Metallic Mineral Products",IPPU,Industrial CCS,0.9831
+Others,IPPU,Industrial CCS,0.00924
+Other Manufacturing,IPPU,Industrial CCS,0.06444
+Mining and Quarrying,IPPU,Industrial CCS,0.08234
+Metal Products,IPPU,Industrial CCS,0.76982
+Maintenance and Repair,IPPU,Industrial CCS,0.01806
+Hotels and Restaurants,IPPU,Industrial CCS,0.04798
+Food & Beverages,IPPU,Industrial CCS,0.007
+Fishing,IPPU,Industrial CCS,0.00174
+Financial Intermediation and Business Activities,IPPU,Industrial CCS,1.26106
+"Electricity, Gas and Water",IPPU,Industrial CCS,0.06962
+Electrical and Machinery,IPPU,Industrial CCS,6.99056
+"Education, Health and Other Services",IPPU,Industrial CCS,0.10382
+Construction,IPPU,Industrial CCS,3.40264
+Agriculture,IPPU,Industrial CCS,0.01542
+Wood and Paper,IPPU,Cement clinker,0.2443
+Wholesale Trade,IPPU,Cement clinker,0.9961
+Transport Equipment,IPPU,Cement clinker,0.083
+Transport,IPPU,Cement clinker,1.092
+Textiles and Wearing Apparel,IPPU,Cement clinker,0.008
+Retail Trade,IPPU,Cement clinker,0.1044
+Recycling,IPPU,Cement clinker,0.0024
+Re-export & Re-import,IPPU,Cement clinker,0
+Public Administration,IPPU,Cement clinker,0.014
+Private Households,IPPU,Cement clinker,0
+Post and Telecommunications,IPPU,Cement clinker,0.3558
+"Petroleum, Chemical and Non-Metallic Mineral Products",IPPU,Cement clinker,2.8504
+Others,IPPU,Cement clinker,0.009
+Other Manufacturing,IPPU,Cement clinker,0.0492
+Mining and Quarrying,IPPU,Cement clinker,0.3574
+Metal Products,IPPU,Cement clinker,0.4927
+Maintenance and Repair,IPPU,Cement clinker,0.0174
+Hotels and Restaurants,IPPU,Cement clinker,0.052
+Food & Beverages,IPPU,Cement clinker,0.0103
+Fishing,IPPU,Cement clinker,0.0023
+Financial Intermediation and Business Activities,IPPU,Cement clinker,1.3003
+"Electricity, Gas and Water",IPPU,Cement clinker,0.1033
+Electrical and Machinery,IPPU,Cement clinker,3.4237
+"Education, Health and Other Services",IPPU,Cement clinker,0.1129
+Construction,IPPU,Cement clinker,1.6939
+Agriculture,IPPU,Cement clinker,0.0188
+Wood and Paper,Liquid Waste,Urban wastewater treatment,0.2448
+Wholesale Trade,Liquid Waste,Urban wastewater treatment,0.9377
+Transport Equipment,Liquid Waste,Urban wastewater treatment,0.0947
+Transport,Liquid Waste,Urban wastewater treatment,0.3371
+Textiles and Wearing Apparel,Liquid Waste,Urban wastewater treatment,0.007
+Retail Trade,Liquid Waste,Urban wastewater treatment,0.167
+Recycling,Liquid Waste,Urban wastewater treatment,0.0018
+Re-export & Re-import,Liquid Waste,Urban wastewater treatment,0
+Public Administration,Liquid Waste,Urban wastewater treatment,0.012
+Private Households,Liquid Waste,Urban wastewater treatment,0.0001
+Post and Telecommunications,Liquid Waste,Urban wastewater treatment,0.2655
+"Petroleum, Chemical and Non-Metallic Mineral Products",Liquid Waste,Urban wastewater treatment,0.3614
+Others,Liquid Waste,Urban wastewater treatment,0.008
+Other Manufacturing,Liquid Waste,Urban wastewater treatment,0.0752
+Mining and Quarrying,Liquid Waste,Urban wastewater treatment,0.0228
+Metal Products,Liquid Waste,Urban wastewater treatment,0.6524
+Maintenance and Repair,Liquid Waste,Urban wastewater treatment,0.0163
+Hotels and Restaurants,Liquid Waste,Urban wastewater treatment,0.0555
+Food & Beverages,Liquid Waste,Urban wastewater treatment,0.0131
+Fishing,Liquid Waste,Urban wastewater treatment,0.003
+Financial Intermediation and Business Activities,Liquid Waste,Urban wastewater treatment,1.2156
+"Electricity, Gas and Water",Liquid Waste,Urban wastewater treatment,0.6923
+Electrical and Machinery,Liquid Waste,Urban wastewater treatment,4.6894
+"Education, Health and Other Services",Liquid Waste,Urban wastewater treatment,1.8857
+Construction,Liquid Waste,Urban wastewater treatment,5.1709
+Agriculture,Liquid Waste,Urban wastewater treatment,0.0207
+Wood and Paper,Liquid Waste,Rural wastewater treatment,0.2472
+Wholesale Trade,Liquid Waste,Rural wastewater treatment,0.9218
+Transport Equipment,Liquid Waste,Rural wastewater treatment,0.0986
+Transport,Liquid Waste,Rural wastewater treatment,0.3115
+Textiles and Wearing Apparel,Liquid Waste,Rural wastewater treatment,0.0063
+Retail Trade,Liquid Waste,Rural wastewater treatment,0.1709
+Recycling,Liquid Waste,Rural wastewater treatment,0.0016
+Re-export & Re-import,Liquid Waste,Rural wastewater treatment,0
+Public Administration,Liquid Waste,Rural wastewater treatment,0.0117
+Private Households,Liquid Waste,Rural wastewater treatment,0
+Post and Telecommunications,Liquid Waste,Rural wastewater treatment,0.2639
+"Petroleum, Chemical and Non-Metallic Mineral Products",Liquid Waste,Rural wastewater treatment,0.3404
+Others,Liquid Waste,Rural wastewater treatment,0.008
+Other Manufacturing,Liquid Waste,Rural wastewater treatment,0.0747
+Mining and Quarrying,Liquid Waste,Rural wastewater treatment,0.0166
+Metal Products,Liquid Waste,Rural wastewater treatment,0.6672
+Maintenance and Repair,Liquid Waste,Rural wastewater treatment,0.0162
+Hotels and Restaurants,Liquid Waste,Rural wastewater treatment,0.0578
+Food & Beverages,Liquid Waste,Rural wastewater treatment,0.0077
+Fishing,Liquid Waste,Rural wastewater treatment,0.002
+Financial Intermediation and Business Activities,Liquid Waste,Rural wastewater treatment,2.1822
+"Electricity, Gas and Water",Liquid Waste,Rural wastewater treatment,0.341
+Electrical and Machinery,Liquid Waste,Rural wastewater treatment,4.7952
+"Education, Health and Other Services",Liquid Waste,Rural wastewater treatment,0.1284
+Construction,Liquid Waste,Rural wastewater treatment,5.2966
+Agriculture,Liquid Waste,Rural wastewater treatment,0.0175
+Wood and Paper,Livestock Manure Management,Manure biogas capture,0.1732
+Wholesale Trade,Livestock Manure Management,Manure biogas capture,0.8277
+Transport Equipment,Livestock Manure Management,Manure biogas capture,0.083
+Transport,Livestock Manure Management,Manure biogas capture,0.299
+Textiles and Wearing Apparel,Livestock Manure Management,Manure biogas capture,0.0055
+Retail Trade,Livestock Manure Management,Manure biogas capture,0.104
+Recycling,Livestock Manure Management,Manure biogas capture,0.0018
+Re-export & Re-import,Livestock Manure Management,Manure biogas capture,0
+Public Administration,Livestock Manure Management,Manure biogas capture,0.0094
+Private Households,Livestock Manure Management,Manure biogas capture,0
+Post and Telecommunications,Livestock Manure Management,Manure biogas capture,0.2073
+"Petroleum, Chemical and Non-Metallic Mineral Products",Livestock Manure Management,Manure biogas capture,0.2824
+Others,Livestock Manure Management,Manure biogas capture,0.0075
+Other Manufacturing,Livestock Manure Management,Manure biogas capture,0.0504
+Mining and Quarrying,Livestock Manure Management,Manure biogas capture,0.0275
+Metal Products,Livestock Manure Management,Manure biogas capture,0.5728
+Maintenance and Repair,Livestock Manure Management,Manure biogas capture,0.0138
+Hotels and Restaurants,Livestock Manure Management,Manure biogas capture,0.0421
+Food & Beverages,Livestock Manure Management,Manure biogas capture,0.0085
+Fishing,Livestock Manure Management,Manure biogas capture,0.002
+Financial Intermediation and Business Activities,Livestock Manure Management,Manure biogas capture,0.9906
+"Electricity, Gas and Water",Livestock Manure Management,Manure biogas capture,1.1466
+Electrical and Machinery,Livestock Manure Management,Manure biogas capture,5.2153
+"Education, Health and Other Services",Livestock Manure Management,Manure biogas capture,0.0884
+Construction,Livestock Manure Management,Manure biogas capture,2.7509
+Agriculture,Livestock Manure Management,Manure biogas capture,0.771
+Wood and Paper,Power Industry,ENTC 95% renewables: Wind,0.084056443
+Wholesale Trade,Power Industry,ENTC 95% renewables: Wind,0.308105072
+Transport Equipment,Power Industry,ENTC 95% renewables: Wind,0.027853249
+Transport,Power Industry,ENTC 95% renewables: Wind,0.475377394
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Wind,0.002407071
+Retail Trade,Power Industry,ENTC 95% renewables: Wind,0.041684354
+Recycling,Power Industry,ENTC 95% renewables: Wind,0.000955187
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Wind,0
+Public Administration,Power Industry,ENTC 95% renewables: Wind,0.044397085
+Private Households,Power Industry,ENTC 95% renewables: Wind,3.820747422e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Wind,0.521188156
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Wind,0.550913571
+Others,Power Industry,ENTC 95% renewables: Wind,0.003056598
+Other Manufacturing,Power Industry,ENTC 95% renewables: Wind,0.019103737
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Wind,0.024185331
+Metal Products,Power Industry,ENTC 95% renewables: Wind,0.325413058
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Wind,0.005501876
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Wind,0.021434393
+Food & Beverages,Power Industry,ENTC 95% renewables: Wind,0.004623104
+Fishing,Power Industry,ENTC 95% renewables: Wind,0.001031602
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Wind,0.50689856
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Wind,0.161006296
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Wind,1.00837166
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Wind,0.235358041
+Construction,Power Industry,ENTC 95% renewables: Wind,0.873078993
+Agriculture,Power Industry,ENTC 95% renewables: Wind,0.151683673
+Wood and Paper,Power Industry,ENTC 95% renewables: Waste incineration,0.137832165
+Wholesale Trade,Power Industry,ENTC 95% renewables: Waste incineration,0.505217537
+Transport Equipment,Power Industry,ENTC 95% renewables: Waste incineration,0.045672568
+Transport,Power Industry,ENTC 95% renewables: Waste incineration,0.779503547
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Waste incineration,0.003947012
+Retail Trade,Power Industry,ENTC 95% renewables: Waste incineration,0.068352224
+Recycling,Power Industry,ENTC 95% renewables: Waste incineration,0.001566275
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Waste incineration,0
+Public Administration,Power Industry,ENTC 95% renewables: Waste incineration,0.072800444
+Private Households,Power Industry,ENTC 95% renewables: Waste incineration,6.26509843e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Waste incineration,0.854622077
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Waste incineration,0.903364543
+Others,Power Industry,ENTC 95% renewables: Waste incineration,0.005012079
+Other Manufacturing,Power Industry,ENTC 95% renewables: Waste incineration,0.031325492
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Waste incineration,0.039658073
+Metal Products,Power Industry,ENTC 95% renewables: Waste incineration,0.533598433
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Waste incineration,0.009021742
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Waste incineration,0.035147202
+Food & Beverages,Power Industry,ENTC 95% renewables: Waste incineration,0.007580769
+Fishing,Power Industry,ENTC 95% renewables: Waste incineration,0.001691577
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Waste incineration,0.831190609
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Waste incineration,0.264011248
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Waste incineration,1.653484778
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Waste incineration,0.385930063
+Construction,Power Industry,ENTC 95% renewables: Waste incineration,1.431637642
+Agriculture,Power Industry,ENTC 95% renewables: Waste incineration,0.248724408
+Wood and Paper,Power Industry,ENTC 95% renewables: Solar PV,0.709295879
+Wholesale Trade,Power Industry,ENTC 95% renewables: Solar PV,2.599891803
+Transport Equipment,Power Industry,ENTC 95% renewables: Solar PV,0.235034862
+Transport,Power Industry,ENTC 95% renewables: Solar PV,4.011390602
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Solar PV,0.020311655
+Retail Trade,Power Industry,ENTC 95% renewables: Solar PV,0.351746274
+Recycling,Power Industry,ENTC 95% renewables: Solar PV,0.00806018
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Solar PV,0
+Public Administration,Power Industry,ENTC 95% renewables: Solar PV,0.374637187
+Private Households,Power Industry,ENTC 95% renewables: Solar PV,0.000322407
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Solar PV,4.397956856
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Solar PV,4.648789671
+Others,Power Industry,ENTC 95% renewables: Solar PV,0.025792577
+Other Manufacturing,Power Industry,ENTC 95% renewables: Solar PV,0.161203609
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Solar PV,0.204083769
+Metal Products,Power Industry,ENTC 95% renewables: Solar PV,2.745942273
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Solar PV,0.046426639
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Solar PV,0.180870449
+Food & Beverages,Power Industry,ENTC 95% renewables: Solar PV,0.039011273
+Fishing,Power Industry,ENTC 95% renewables: Solar PV,0.008704995
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Solar PV,4.277376557
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Solar PV,1.358624015
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Solar PV,8.508971288
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Solar PV,1.986028461
+Construction,Power Industry,ENTC 95% renewables: Solar PV,7.367327331
+Agriculture,Power Industry,ENTC 95% renewables: Solar PV,1.279956654
+Wood and Paper,Power Industry,ENTC 95% renewables: Oil,0.058459247
+Wholesale Trade,Power Industry,ENTC 95% renewables: Oil,0.214279712
+Transport Equipment,Power Industry,ENTC 95% renewables: Oil,0.019371269
+Transport,Power Industry,ENTC 95% renewables: Oil,0.330613613
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Oil,0.00167406
+Retail Trade,Power Industry,ENTC 95% renewables: Oil,0.028990472
+Recycling,Power Industry,ENTC 95% renewables: Oil,0.00066431
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Oil,0
+Public Administration,Power Industry,ENTC 95% renewables: Oil,0.030877111
+Private Households,Power Industry,ENTC 95% renewables: Oil,2.657238493e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Oil,0.362473903
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Oil,0.383147218
+Others,Power Industry,ENTC 95% renewables: Oil,0.002125791
+Other Manufacturing,Power Industry,ENTC 95% renewables: Oil,0.013286192
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Oil,0.01682032
+Metal Products,Power Industry,ENTC 95% renewables: Oil,0.226317002
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Oil,0.003826423
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Oil,0.014907108
+Food & Beverages,Power Industry,ENTC 95% renewables: Oil,0.003215259
+Fishing,Power Industry,ENTC 95% renewables: Oil,0.000717454
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Oil,0.352535831
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Oil,0.11197603
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Oil,0.701298383
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Oil,0.163685891
+Construction,Power Industry,ENTC 95% renewables: Oil,0.607205568
+Agriculture,Power Industry,ENTC 95% renewables: Oil,0.105492368
+Wood and Paper,Power Industry,ENTC 95% renewables: Ocean,0.013734196
+Wholesale Trade,Power Industry,ENTC 95% renewables: Ocean,0.050342071
+Transport Equipment,Power Industry,ENTC 95% renewables: Ocean,0.004551013
+Transport,Power Industry,ENTC 95% renewables: Ocean,0.077673121
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Ocean,0.000393297
+Retail Trade,Power Industry,ENTC 95% renewables: Ocean,0.006810913
+Recycling,Power Industry,ENTC 95% renewables: Ocean,0.00015607
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Ocean,0
+Public Administration,Power Industry,ENTC 95% renewables: Ocean,0.007254153
+Private Households,Power Industry,ENTC 95% renewables: Ocean,6.24281637e-06
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Ocean,0.085158258
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Ocean,0.090015169
+Others,Power Industry,ENTC 95% renewables: Ocean,0.000499425
+Other Manufacturing,Power Industry,ENTC 95% renewables: Ocean,0.003121408
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Ocean,0.003951703
+Metal Products,Power Industry,ENTC 95% renewables: Ocean,0.053170067
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Ocean,0.000898966
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Ocean,0.00350222
+Food & Beverages,Power Industry,ENTC 95% renewables: Ocean,0.000755381
+Fishing,Power Industry,ENTC 95% renewables: Ocean,0.000168556
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Ocean,0.082823445
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Ocean,0.026307228
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Ocean,0.16476041
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Ocean,0.038455749
+Construction,Power Industry,ENTC 95% renewables: Ocean,0.142654597
+Agriculture,Power Industry,ENTC 95% renewables: Ocean,0.024783981
+Wood and Paper,Power Industry,ENTC 95% renewables: Nuclear,0.080288057
+Wholesale Trade,Power Industry,ENTC 95% renewables: Nuclear,0.294292222
+Transport Equipment,Power Industry,ENTC 95% renewables: Nuclear,0.026604542
+Transport,Power Industry,ENTC 95% renewables: Nuclear,0.454065454
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Nuclear,0.002299158
+Retail Trade,Power Industry,ENTC 95% renewables: Nuclear,0.039815577
+Recycling,Power Industry,ENTC 95% renewables: Nuclear,0.000912364
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Nuclear,0
+Public Administration,Power Industry,ENTC 95% renewables: Nuclear,0.042406692
+Private Households,Power Industry,ENTC 95% renewables: Nuclear,3.649457114e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Nuclear,0.497822445
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Nuclear,0.526215221
+Others,Power Industry,ENTC 95% renewables: Nuclear,0.002919566
+Other Manufacturing,Power Industry,ENTC 95% renewables: Nuclear,0.018247286
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Nuclear,0.023101064
+Metal Products,Power Industry,ENTC 95% renewables: Nuclear,0.310824262
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Nuclear,0.005255218
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Nuclear,0.020473454
+Food & Beverages,Power Industry,ENTC 95% renewables: Nuclear,0.004415843
+Fishing,Power Industry,ENTC 95% renewables: Nuclear,0.000985353
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Nuclear,0.484173475
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Nuclear,0.153788123
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Nuclear,0.963164721
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Nuclear,0.224806558
+Construction,Power Industry,ENTC 95% renewables: Nuclear,0.833937445
+Agriculture,Power Industry,ENTC 95% renewables: Nuclear,0.144883447
+Wood and Paper,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.024757771
+Wholesale Trade,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.090748485
+Transport Equipment,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.008203825
+Transport,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.14001645
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.000708973
+Retail Trade,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.012277604
+Recycling,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.000281338
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Natural gas with CCS,0
+Public Administration,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.013076605
+Private Households,Power Industry,ENTC 95% renewables: Natural gas with CCS,1.125353236e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.153509435
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Natural gas with CCS,0.162264683
+Others,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.000900283
+Other Manufacturing,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.005626766
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.007123486
+Metal Products,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.095846335
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.001620509
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.006313232
+Food & Beverages,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.001361677
+Fishing,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.000303845
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.149300614
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Natural gas with CCS,0.047422385
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.297003226
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Natural gas with CCS,0.069321759
+Construction,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.257154468
+Agriculture,Power Industry,ENTC 95% renewables: Natural gas with CCS,0.044676523
+Wood and Paper,Power Industry,ENTC 95% renewables: Natural gas,0.06357027
+Wholesale Trade,Power Industry,ENTC 95% renewables: Natural gas,0.233013935
+Transport Equipment,Power Industry,ENTC 95% renewables: Natural gas,0.021064876
+Transport,Power Industry,ENTC 95% renewables: Natural gas,0.359518772
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Natural gas,0.001820421
+Retail Trade,Power Industry,ENTC 95% renewables: Natural gas,0.031525075
+Recycling,Power Industry,ENTC 95% renewables: Natural gas,0.000722389
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Natural gas,0
+Public Administration,Power Industry,ENTC 95% renewables: Natural gas,0.033576661
+Private Households,Power Industry,ENTC 95% renewables: Natural gas,2.889557722e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Natural gas,0.394164569
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Natural gas,0.416645328
+Others,Power Industry,ENTC 95% renewables: Natural gas,0.002311646
+Other Manufacturing,Power Industry,ENTC 95% renewables: Natural gas,0.014447789
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Natural gas,0.0182909
+Metal Products,Power Industry,ENTC 95% renewables: Natural gas,0.246103631
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Natural gas,0.004160963
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Natural gas,0.016210419
+Food & Beverages,Power Industry,ENTC 95% renewables: Natural gas,0.003496365
+Fishing,Power Industry,ENTC 95% renewables: Natural gas,0.000780181
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Natural gas,0.383357623
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Natural gas,0.121765962
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Natural gas,0.762612074
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Natural gas,0.177996756
+Construction,Power Industry,ENTC 95% renewables: Natural gas,0.660292835
+Agriculture,Power Industry,ENTC 95% renewables: Natural gas,0.114715442
+Wood and Paper,Power Industry,ENTC 95% renewables: Hydropower,0.149507375
+Wholesale Trade,Power Industry,ENTC 95% renewables: Hydropower,0.548012487
+Transport Equipment,Power Industry,ENTC 95% renewables: Hydropower,0.049541307
+Transport,Power Industry,ENTC 95% renewables: Hydropower,0.845532163
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Hydropower,0.004281348
+Retail Trade,Power Industry,ENTC 95% renewables: Hydropower,0.074142066
+Recycling,Power Industry,ENTC 95% renewables: Hydropower,0.001698947
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Hydropower,0
+Public Administration,Power Industry,ENTC 95% renewables: Hydropower,0.078967077
+Private Households,Power Industry,ENTC 95% renewables: Hydropower,6.795789768e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Hydropower,0.927013682
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Hydropower,0.979884927
+Others,Power Industry,ENTC 95% renewables: Hydropower,0.005436632
+Other Manufacturing,Power Industry,ENTC 95% renewables: Hydropower,0.033978949
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Hydropower,0.043017349
+Metal Products,Power Industry,ENTC 95% renewables: Hydropower,0.578797415
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Hydropower,0.009785937
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Hydropower,0.038124381
+Food & Beverages,Power Industry,ENTC 95% renewables: Hydropower,0.008222906
+Fishing,Power Industry,ENTC 95% renewables: Hydropower,0.001834863
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Hydropower,0.901597428
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Hydropower,0.286374581
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Hydropower,1.793544836
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Hydropower,0.41862065
+Construction,Power Industry,ENTC 95% renewables: Hydropower,1.55290592
+Agriculture,Power Industry,ENTC 95% renewables: Hydropower,0.269792854
+Wood and Paper,Power Industry,ENTC 95% renewables: Geothermal,0.031135566
+Wholesale Trade,Power Industry,ENTC 95% renewables: Geothermal,0.114126003
+Transport Equipment,Power Industry,ENTC 95% renewables: Geothermal,0.010317194
+Transport,Power Industry,ENTC 95% renewables: Geothermal,0.17608578
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Geothermal,0.000891609
+Retail Trade,Power Industry,ENTC 95% renewables: Geothermal,0.01544041
+Recycling,Power Industry,ENTC 95% renewables: Geothermal,0.000353813
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Geothermal,0
+Public Administration,Power Industry,ENTC 95% renewables: Geothermal,0.01644524
+Private Households,Power Industry,ENTC 95% renewables: Geothermal,1.415253017e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Geothermal,0.193054664
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Geothermal,0.204065332
+Others,Power Industry,ENTC 95% renewables: Geothermal,0.001132202
+Other Manufacturing,Power Industry,ENTC 95% renewables: Geothermal,0.007076265
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Geothermal,0.008958552
+Metal Products,Power Industry,ENTC 95% renewables: Geothermal,0.120537099
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Geothermal,0.002037964
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Geothermal,0.007939569
+Food & Beverages,Power Industry,ENTC 95% renewables: Geothermal,0.001712456
+Fishing,Power Industry,ENTC 95% renewables: Geothermal,0.000382118
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Geothermal,0.187761618
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Geothermal,0.059638762
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Geothermal,0.373513576
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Geothermal,0.087179586
+Construction,Power Industry,ENTC 95% renewables: Geothermal,0.323399467
+Agriculture,Power Industry,ENTC 95% renewables: Geothermal,0.056185545
+Wood and Paper,Power Industry,ENTC 95% renewables: Coal with CCS,0.079142754
+Wholesale Trade,Power Industry,ENTC 95% renewables: Coal with CCS,0.290094167
+Transport Equipment,Power Industry,ENTC 95% renewables: Coal with CCS,0.026225031
+Transport,Power Industry,ENTC 95% renewables: Coal with CCS,0.447588247
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Coal with CCS,0.002266361
+Retail Trade,Power Industry,ENTC 95% renewables: Coal with CCS,0.039247611
+Recycling,Power Industry,ENTC 95% renewables: Coal with CCS,0.000899349
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Coal with CCS,0
+Public Administration,Power Industry,ENTC 95% renewables: Coal with CCS,0.041801764
+Private Households,Power Industry,ENTC 95% renewables: Coal with CCS,3.597397903e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Coal with CCS,0.490721048
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Coal with CCS,0.518708804
+Others,Power Industry,ENTC 95% renewables: Coal with CCS,0.002877918
+Other Manufacturing,Power Industry,ENTC 95% renewables: Coal with CCS,0.01798699
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Coal with CCS,0.022771529
+Metal Products,Power Industry,ENTC 95% renewables: Coal with CCS,0.306390379
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Coal with CCS,0.005180253
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Coal with CCS,0.020181402
+Food & Beverages,Power Industry,ENTC 95% renewables: Coal with CCS,0.004352851
+Fishing,Power Industry,ENTC 95% renewables: Coal with CCS,0.000971297
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Coal with CCS,0.47726678
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Coal with CCS,0.151594348
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Coal with CCS,0.949425255
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Coal with CCS,0.221599711
+Construction,Power Industry,ENTC 95% renewables: Coal with CCS,0.822041395
+Agriculture,Power Industry,ENTC 95% renewables: Coal with CCS,0.142816697
+Wood and Paper,Power Industry,ENTC 95% renewables: Coal,0.196817096
+Wholesale Trade,Power Industry,ENTC 95% renewables: Coal,0.72142412
+Transport Equipment,Power Industry,ENTC 95% renewables: Coal,0.065218029
+Transport,Power Industry,ENTC 95% renewables: Coal,1.113090141
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Coal,0.005636126
+Retail Trade,Power Industry,ENTC 95% renewables: Coal,0.097603387
+Recycling,Power Industry,ENTC 95% renewables: Coal,0.002236558
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Coal,0
+Public Administration,Power Industry,ENTC 95% renewables: Coal,0.103955212
+Private Households,Power Industry,ENTC 95% renewables: Coal,8.946231647e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Coal,1.220355459
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Coal,1.289957141
+Others,Power Industry,ENTC 95% renewables: Coal,0.007156985
+Other Manufacturing,Power Industry,ENTC 95% renewables: Coal,0.044731158
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Coal,0.056629646
+Metal Products,Power Industry,ENTC 95% renewables: Coal,0.761950549
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Coal,0.012882574
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Coal,0.05018836
+Food & Beverages,Power Industry,ENTC 95% renewables: Coal,0.01082494
+Fishing,Power Industry,ENTC 95% renewables: Coal,0.002415483
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Coal,1.186896553
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Coal,0.376994202
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Coal,2.361089456
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Coal,0.551087869
+Construction,Power Industry,ENTC 95% renewables: Coal,2.044303394
+Agriculture,Power Industry,ENTC 95% renewables: Coal,0.355165396
+Wood and Paper,Power Industry,ENTC 95% renewables: Biomass,0.115856666
+Wholesale Trade,Power Industry,ENTC 95% renewables: Biomass,0.424667342
+Transport Equipment,Power Industry,ENTC 95% renewables: Biomass,0.038390686
+Transport,Power Industry,ENTC 95% renewables: Biomass,0.655222107
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Biomass,0.003317714
+Retail Trade,Power Industry,ENTC 95% renewables: Biomass,0.057454374
+Recycling,Power Industry,ENTC 95% renewables: Biomass,0.001316553
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Biomass,0
+Public Administration,Power Industry,ENTC 95% renewables: Biomass,0.061193384
+Private Households,Power Industry,ENTC 95% renewables: Biomass,5.266212077e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Biomass,0.718363989
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Biomass,0.759335119
+Others,Power Industry,ENTC 95% renewables: Biomass,0.00421297
+Other Manufacturing,Power Industry,ENTC 95% renewables: Biomass,0.02633106
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Biomass,0.033335122
+Metal Products,Power Industry,ENTC 95% renewables: Biomass,0.448523283
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Biomass,0.007583345
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Biomass,0.02954345
+Food & Beverages,Power Industry,ENTC 95% renewables: Biomass,0.006372117
+Fishing,Power Industry,ENTC 95% renewables: Biomass,0.001421877
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Biomass,0.698668356
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Biomass,0.221918177
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Biomass,1.389858691
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Biomass,0.324398664
+Construction,Power Industry,ENTC 95% renewables: Biomass,1.203382122
+Agriculture,Power Industry,ENTC 95% renewables: Biomass,0.209068619
+Wood and Paper,Power Industry,ENTC 95% renewables: Biogas,0.206748248
+Wholesale Trade,Power Industry,ENTC 95% renewables: Biogas,0.757826306
+Transport Equipment,Power Industry,ENTC 95% renewables: Biogas,0.068508851
+Transport,Power Industry,ENTC 95% renewables: Biogas,1.16925532
+Textiles and Wearing Apparel,Power Industry,ENTC 95% renewables: Biogas,0.005920518
+Retail Trade,Power Industry,ENTC 95% renewables: Biogas,0.102528336
+Recycling,Power Industry,ENTC 95% renewables: Biogas,0.002349412
+Re-export & Re-import,Power Industry,ENTC 95% renewables: Biogas,0
+Public Administration,Power Industry,ENTC 95% renewables: Biogas,0.109200666
+Private Households,Power Industry,ENTC 95% renewables: Biogas,9.397647646e-05
+Post and Telecommunications,Power Industry,ENTC 95% renewables: Biogas,1.281933115
+"Petroleum, Chemical and Non-Metallic Mineral Products",Power Industry,ENTC 95% renewables: Biogas,1.355046814
+Others,Power Industry,ENTC 95% renewables: Biogas,0.007518118
+Other Manufacturing,Power Industry,ENTC 95% renewables: Biogas,0.046988238
+Mining and Quarrying,Power Industry,ENTC 95% renewables: Biogas,0.05948711
+Metal Products,Power Industry,ENTC 95% renewables: Biogas,0.80039765
+Maintenance and Repair,Power Industry,ENTC 95% renewables: Biogas,0.013532613
+Hotels and Restaurants,Power Industry,ENTC 95% renewables: Biogas,0.052720803
+Food & Beverages,Power Industry,ENTC 95% renewables: Biogas,0.011371154
+Fishing,Power Industry,ENTC 95% renewables: Biogas,0.002537365
+Financial Intermediation and Business Activities,Power Industry,ENTC 95% renewables: Biogas,1.246785913
+"Electricity, Gas and Water",Power Industry,ENTC 95% renewables: Biogas,0.396016872
+Electrical and Machinery,Power Industry,ENTC 95% renewables: Biogas,2.480227167
+"Education, Health and Other Services",Power Industry,ENTC 95% renewables: Biogas,0.578895095
+Construction,Power Industry,ENTC 95% renewables: Biogas,2.147456464
+Agriculture,Power Industry,ENTC 95% renewables: Biogas,0.373086612
+Wood and Paper,Solid Waste,Recycling,0.2876
+Wholesale Trade,Solid Waste,Recycling,0.907
+Transport Equipment,Solid Waste,Recycling,0.1062
+Transport,Solid Waste,Recycling,3.1954
+Textiles and Wearing Apparel,Solid Waste,Recycling,0.0086
+Retail Trade,Solid Waste,Recycling,0.1322
+Recycling,Solid Waste,Recycling,0.7321
+Re-export & Re-import,Solid Waste,Recycling,0
+Public Administration,Solid Waste,Recycling,0.014
+Private Households,Solid Waste,Recycling,0
+Post and Telecommunications,Solid Waste,Recycling,0.3159
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Recycling,0.903
+Others,Solid Waste,Recycling,0.0104
+Other Manufacturing,Solid Waste,Recycling,0.0621
+Mining and Quarrying,Solid Waste,Recycling,0.1425
+Metal Products,Solid Waste,Recycling,1.0716
+Maintenance and Repair,Solid Waste,Recycling,0.0169
+Hotels and Restaurants,Solid Waste,Recycling,0.0542
+Food & Beverages,Solid Waste,Recycling,0.0174
+Fishing,Solid Waste,Recycling,0.0036
+Financial Intermediation and Business Activities,Solid Waste,Recycling,1.3055
+"Electricity, Gas and Water",Solid Waste,Recycling,0.0846
+Electrical and Machinery,Solid Waste,Recycling,4.2987
+"Education, Health and Other Services",Solid Waste,Recycling,0.1182
+Construction,Solid Waste,Recycling,2.1571
+Agriculture,Solid Waste,Recycling,0.0235
+Wood and Paper,Solid Waste,Landfilling,0.2341
+Wholesale Trade,Solid Waste,Landfilling,0.8492
+Transport Equipment,Solid Waste,Landfilling,0.0972
+Transport,Solid Waste,Landfilling,0.6356
+Textiles and Wearing Apparel,Solid Waste,Landfilling,0.0069
+Retail Trade,Solid Waste,Landfilling,0.1006
+Recycling,Solid Waste,Landfilling,0.0015
+Re-export & Re-import,Solid Waste,Landfilling,0
+Public Administration,Solid Waste,Landfilling,1.0452
+Private Households,Solid Waste,Landfilling,0.0005
+Post and Telecommunications,Solid Waste,Landfilling,2.3163
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Landfilling,0.6991
+Others,Solid Waste,Landfilling,0.0077
+Other Manufacturing,Solid Waste,Landfilling,0.0558
+Mining and Quarrying,Solid Waste,Landfilling,0.0148
+Metal Products,Solid Waste,Landfilling,0.5124
+Maintenance and Repair,Solid Waste,Landfilling,0.0138
+Hotels and Restaurants,Solid Waste,Landfilling,0.0666
+Food & Beverages,Solid Waste,Landfilling,0.0168
+Fishing,Solid Waste,Landfilling,0.0036
+Financial Intermediation and Business Activities,Solid Waste,Landfilling,1.3611
+"Electricity, Gas and Water",Solid Waste,Landfilling,0.0654
+Electrical and Machinery,Solid Waste,Landfilling,4.4124
+"Education, Health and Other Services",Solid Waste,Landfilling,1.7867
+Construction,Solid Waste,Landfilling,2.1696
+Agriculture,Solid Waste,Landfilling,0.0211
+Wood and Paper,Solid Waste,Landfill biogas capture,0.1065
+Wholesale Trade,Solid Waste,Landfill biogas capture,0.4588
+Transport Equipment,Solid Waste,Landfill biogas capture,0.0483
+Transport,Solid Waste,Landfill biogas capture,0.9153
+Textiles and Wearing Apparel,Solid Waste,Landfill biogas capture,0.0033
+Retail Trade,Solid Waste,Landfill biogas capture,0.0645
+Recycling,Solid Waste,Landfill biogas capture,0.0026
+Re-export & Re-import,Solid Waste,Landfill biogas capture,0
+Public Administration,Solid Waste,Landfill biogas capture,0.0073
+Private Households,Solid Waste,Landfill biogas capture,0
+Post and Telecommunications,Solid Waste,Landfill biogas capture,0.1765
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Landfill biogas capture,0.1924
+Others,Solid Waste,Landfill biogas capture,0.0062
+Other Manufacturing,Solid Waste,Landfill biogas capture,0.0324
+Mining and Quarrying,Solid Waste,Landfill biogas capture,0.0724
+Metal Products,Solid Waste,Landfill biogas capture,0.2837
+Maintenance and Repair,Solid Waste,Landfill biogas capture,0.0078
+Hotels and Restaurants,Solid Waste,Landfill biogas capture,0.0517
+Food & Beverages,Solid Waste,Landfill biogas capture,0.0045
+Fishing,Solid Waste,Landfill biogas capture,0.0012
+Financial Intermediation and Business Activities,Solid Waste,Landfill biogas capture,0.8125
+"Electricity, Gas and Water",Solid Waste,Landfill biogas capture,3.9663
+Electrical and Machinery,Solid Waste,Landfill biogas capture,2.2917
+"Education, Health and Other Services",Solid Waste,Landfill biogas capture,0.0888
+Construction,Solid Waste,Landfill biogas capture,1.3863
+Agriculture,Solid Waste,Landfill biogas capture,0.008
+Wood and Paper,Solid Waste,Incineration for energy,0.1797
+Wholesale Trade,Solid Waste,Incineration for energy,0.8533
+Transport Equipment,Solid Waste,Incineration for energy,0.0889
+Transport,Solid Waste,Incineration for energy,0.3293
+Textiles and Wearing Apparel,Solid Waste,Incineration for energy,0.0056
+Retail Trade,Solid Waste,Incineration for energy,0.1102
+Recycling,Solid Waste,Incineration for energy,0.0021
+Re-export & Re-import,Solid Waste,Incineration for energy,0
+Public Administration,Solid Waste,Incineration for energy,0.0094
+Private Households,Solid Waste,Incineration for energy,0
+Post and Telecommunications,Solid Waste,Incineration for energy,0.2257
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Incineration for energy,0.2879
+Others,Solid Waste,Incineration for energy,0.0079
+Other Manufacturing,Solid Waste,Incineration for energy,0.0547
+Mining and Quarrying,Solid Waste,Incineration for energy,0.0384
+Metal Products,Solid Waste,Incineration for energy,0.6154
+Maintenance and Repair,Solid Waste,Incineration for energy,0.0138
+Hotels and Restaurants,Solid Waste,Incineration for energy,0.0483
+Food & Beverages,Solid Waste,Incineration for energy,0.0052
+Fishing,Solid Waste,Incineration for energy,0.0014
+Financial Intermediation and Business Activities,Solid Waste,Incineration for energy,1.0485
+"Electricity, Gas and Water",Solid Waste,Incineration for energy,1.7825
+Electrical and Machinery,Solid Waste,Incineration for energy,5.5714
+"Education, Health and Other Services",Solid Waste,Incineration for energy,0.0944
+Construction,Solid Waste,Incineration for energy,3.051
+Agriculture,Solid Waste,Incineration for energy,0.0117
+Wood and Paper,Solid Waste,Composting + biogas,0.2386
+Wholesale Trade,Solid Waste,Composting + biogas,0.6576
+Transport Equipment,Solid Waste,Composting + biogas,0.0673
+Transport,Solid Waste,Composting + biogas,1.247
+Textiles and Wearing Apparel,Solid Waste,Composting + biogas,0.0069
+Retail Trade,Solid Waste,Composting + biogas,0.0847
+Recycling,Solid Waste,Composting + biogas,0.4969
+Re-export & Re-import,Solid Waste,Composting + biogas,0
+Public Administration,Solid Waste,Composting + biogas,0.0112
+Private Households,Solid Waste,Composting + biogas,0
+Post and Telecommunications,Solid Waste,Composting + biogas,0.9979
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Composting + biogas,0.7358
+Others,Solid Waste,Composting + biogas,0.0085
+Other Manufacturing,Solid Waste,Composting + biogas,0.2918
+Mining and Quarrying,Solid Waste,Composting + biogas,0.1311
+Metal Products,Solid Waste,Composting + biogas,0.7253
+Maintenance and Repair,Solid Waste,Composting + biogas,0.0122
+Hotels and Restaurants,Solid Waste,Composting + biogas,0.0531
+Food & Beverages,Solid Waste,Composting + biogas,0.0134
+Fishing,Solid Waste,Composting + biogas,0.0034
+Financial Intermediation and Business Activities,Solid Waste,Composting + biogas,1.0196
+"Electricity, Gas and Water",Solid Waste,Composting + biogas,2.0306
+Electrical and Machinery,Solid Waste,Composting + biogas,2.5934
+"Education, Health and Other Services",Solid Waste,Composting + biogas,0.111
+Construction,Solid Waste,Composting + biogas,1.3309
+Agriculture,Solid Waste,Composting + biogas,0.0656
+Wood and Paper,Solid Waste,Biogas for energy,0.1065
+Wholesale Trade,Solid Waste,Biogas for energy,0.4588
+Transport Equipment,Solid Waste,Biogas for energy,0.0483
+Transport,Solid Waste,Biogas for energy,0.9153
+Textiles and Wearing Apparel,Solid Waste,Biogas for energy,0.0033
+Retail Trade,Solid Waste,Biogas for energy,0.0645
+Recycling,Solid Waste,Biogas for energy,0.0026
+Re-export & Re-import,Solid Waste,Biogas for energy,0
+Public Administration,Solid Waste,Biogas for energy,0.0073
+Private Households,Solid Waste,Biogas for energy,0
+Post and Telecommunications,Solid Waste,Biogas for energy,0.1765
+"Petroleum, Chemical and Non-Metallic Mineral Products",Solid Waste,Biogas for energy,0.1924
+Others,Solid Waste,Biogas for energy,0.0062
+Other Manufacturing,Solid Waste,Biogas for energy,0.0324
+Mining and Quarrying,Solid Waste,Biogas for energy,0.0724
+Metal Products,Solid Waste,Biogas for energy,0.2837
+Maintenance and Repair,Solid Waste,Biogas for energy,0.0078
+Hotels and Restaurants,Solid Waste,Biogas for energy,0.0517
+Food & Beverages,Solid Waste,Biogas for energy,0.0045
+Fishing,Solid Waste,Biogas for energy,0.0012
+Financial Intermediation and Business Activities,Solid Waste,Biogas for energy,0.8125
+"Electricity, Gas and Water",Solid Waste,Biogas for energy,3.9663
+Electrical and Machinery,Solid Waste,Biogas for energy,2.2917
+"Education, Health and Other Services",Solid Waste,Biogas for energy,0.0888
+Construction,Solid Waste,Biogas for energy,1.3863
+Agriculture,Solid Waste,Biogas for energy,0.008
+Wood and Paper,Transportation,Rail electrification,0.2672
+Wholesale Trade,Transportation,Rail electrification,1.140533333
+Transport Equipment,Transportation,Rail electrification,0.101733333
+Transport,Transportation,Rail electrification,0.627066667
+Textiles and Wearing Apparel,Transportation,Rail electrification,0.009366667
+Retail Trade,Transportation,Rail electrification,0.0703
+Recycling,Transportation,Rail electrification,0.003233333
+Re-export & Re-import,Transportation,Rail electrification,0
+Public Administration,Transportation,Rail electrification,0.014433333
+Private Households,Transportation,Rail electrification,0
+Post and Telecommunications,Transportation,Rail electrification,0.666033333
+"Petroleum, Chemical and Non-Metallic Mineral Products",Transportation,Rail electrification,1.954133333
+Others,Transportation,Rail electrification,0.0103
+Other Manufacturing,Transportation,Rail electrification,0.591533333
+Mining and Quarrying,Transportation,Rail electrification,0.0325
+Metal Products,Transportation,Rail electrification,1.274233333
+Maintenance and Repair,Transportation,Rail electrification,0.018133333
+Hotels and Restaurants,Transportation,Rail electrification,0.053266667
+Food & Beverages,Transportation,Rail electrification,0.009066667
+Fishing,Transportation,Rail electrification,0.0034
+Financial Intermediation and Business Activities,Transportation,Rail electrification,1.277433333
+"Electricity, Gas and Water",Transportation,Rail electrification,0.092333333
+Electrical and Machinery,Transportation,Rail electrification,6.152633333
+"Education, Health and Other Services",Transportation,Rail electrification,0.112733333
+Construction,Transportation,Rail electrification,0.2402
+Agriculture,Transportation,Rail electrification,0.016266667
+Wood and Paper,Transportation,Medium-duty fuel switch,0.1794
+Wholesale Trade,Transportation,Medium-duty fuel switch,1.1708
+Transport Equipment,Transportation,Medium-duty fuel switch,0.1208
+Transport,Transportation,Medium-duty fuel switch,0.7459
+Textiles and Wearing Apparel,Transportation,Medium-duty fuel switch,0.0074
+Retail Trade,Transportation,Medium-duty fuel switch,0.0606
+Recycling,Transportation,Medium-duty fuel switch,0.002
+Re-export & Re-import,Transportation,Medium-duty fuel switch,0
+Public Administration,Transportation,Medium-duty fuel switch,0.0122
+Private Households,Transportation,Medium-duty fuel switch,0
+Post and Telecommunications,Transportation,Medium-duty fuel switch,0.3942
+"Petroleum, Chemical and Non-Metallic Mineral Products",Transportation,Medium-duty fuel switch,0.8778
+Others,Transportation,Medium-duty fuel switch,0.0098
+Other Manufacturing,Transportation,Medium-duty fuel switch,0.0447
+Mining and Quarrying,Transportation,Medium-duty fuel switch,0.0163
+Metal Products,Transportation,Medium-duty fuel switch,0.8155
+Maintenance and Repair,Transportation,Medium-duty fuel switch,0.017
+Hotels and Restaurants,Transportation,Medium-duty fuel switch,0.049
+Food & Beverages,Transportation,Medium-duty fuel switch,0.0066
+Fishing,Transportation,Medium-duty fuel switch,0.0016
+Financial Intermediation and Business Activities,Transportation,Medium-duty fuel switch,1.2914
+"Electricity, Gas and Water",Transportation,Medium-duty fuel switch,0.0706
+Electrical and Machinery,Transportation,Medium-duty fuel switch,9.5701
+"Education, Health and Other Services",Transportation,Medium-duty fuel switch,0.1028
+Construction,Transportation,Medium-duty fuel switch,0.2083
+Agriculture,Transportation,Medium-duty fuel switch,0.0114
+Wood and Paper,Transportation,Light-duty EVs,0.3529
+Wholesale Trade,Transportation,Light-duty EVs,1.2136
+Transport Equipment,Transportation,Light-duty EVs,0.1198
+Transport,Transportation,Light-duty EVs,0.6987
+Textiles and Wearing Apparel,Transportation,Light-duty EVs,0.0117
+Retail Trade,Transportation,Light-duty EVs,0.0807
+Recycling,Transportation,Light-duty EVs,0.0048
+Re-export & Re-import,Transportation,Light-duty EVs,0
+Public Administration,Transportation,Light-duty EVs,0.0157
+Private Households,Transportation,Light-duty EVs,0
+Post and Telecommunications,Transportation,Light-duty EVs,0.2656
+"Petroleum, Chemical and Non-Metallic Mineral Products",Transportation,Light-duty EVs,0.6746
+Others,Transportation,Light-duty EVs,0.0116
+Other Manufacturing,Transportation,Light-duty EVs,1.6904
+Mining and Quarrying,Transportation,Light-duty EVs,0.0178
+Metal Products,Transportation,Light-duty EVs,2.6145
+Maintenance and Repair,Transportation,Light-duty EVs,0.0195
+Hotels and Restaurants,Transportation,Light-duty EVs,0.0537
+Food & Beverages,Transportation,Light-duty EVs,0.0077
+Fishing,Transportation,Light-duty EVs,0.0058
+Financial Intermediation and Business Activities,Transportation,Light-duty EVs,1.2461
+"Electricity, Gas and Water",Transportation,Light-duty EVs,0.084
+Electrical and Machinery,Transportation,Light-duty EVs,6.3793
+"Education, Health and Other Services",Transportation,Light-duty EVs,0.1049
+Construction,Transportation,Light-duty EVs,0.2308
+Agriculture,Transportation,Light-duty EVs,0.0161
+Wood and Paper,Wastewater treatment,Wastewater biogas capture,0.1065
+Wholesale Trade,Wastewater treatment,Wastewater biogas capture,0.4588
+Transport Equipment,Wastewater treatment,Wastewater biogas capture,0.0483
+Transport,Wastewater treatment,Wastewater biogas capture,0.9153
+Textiles and Wearing Apparel,Wastewater treatment,Wastewater biogas capture,0.0033
+Retail Trade,Wastewater treatment,Wastewater biogas capture,0.0645
+Recycling,Wastewater treatment,Wastewater biogas capture,0.0026
+Re-export & Re-import,Wastewater treatment,Wastewater biogas capture,0
+Public Administration,Wastewater treatment,Wastewater biogas capture,0.0073
+Private Households,Wastewater treatment,Wastewater biogas capture,0
+Post and Telecommunications,Wastewater treatment,Wastewater biogas capture,0.1765
+"Petroleum, Chemical and Non-Metallic Mineral Products",Wastewater treatment,Wastewater biogas capture,0.1924
+Others,Wastewater treatment,Wastewater biogas capture,0.0062
+Other Manufacturing,Wastewater treatment,Wastewater biogas capture,0.0324
+Mining and Quarrying,Wastewater treatment,Wastewater biogas capture,0.0724
+Metal Products,Wastewater treatment,Wastewater biogas capture,0.2837
+Maintenance and Repair,Wastewater treatment,Wastewater biogas capture,0.0078
+Hotels and Restaurants,Wastewater treatment,Wastewater biogas capture,0.0517
+Food & Beverages,Wastewater treatment,Wastewater biogas capture,0.0045
+Fishing,Wastewater treatment,Wastewater biogas capture,0.0012
+Financial Intermediation and Business Activities,Wastewater treatment,Wastewater biogas capture,0.8125
+"Electricity, Gas and Water",Wastewater treatment,Wastewater biogas capture,3.9663
+Electrical and Machinery,Wastewater treatment,Wastewater biogas capture,2.2917
+"Education, Health and Other Services",Wastewater treatment,Wastewater biogas capture,0.0888
+Construction,Wastewater treatment,Wastewater biogas capture,1.3863
+Agriculture,Wastewater treatment,Wastewater biogas capture,0.008
+Wood and Paper,Wastewater treatment,Septic compliance,0.2305
+Wholesale Trade,Wastewater treatment,Septic compliance,1.0306
+Transport Equipment,Wastewater treatment,Septic compliance,0.1009
+Transport,Wastewater treatment,Septic compliance,0.3102
+Textiles and Wearing Apparel,Wastewater treatment,Septic compliance,0.008
+Retail Trade,Wastewater treatment,Septic compliance,0.126
+Recycling,Wastewater treatment,Septic compliance,0.0016
+Re-export & Re-import,Wastewater treatment,Septic compliance,0
+Public Administration,Wastewater treatment,Septic compliance,0.0145
+Private Households,Wastewater treatment,Septic compliance,0.0002
+Post and Telecommunications,Wastewater treatment,Septic compliance,0.2999
+"Petroleum, Chemical and Non-Metallic Mineral Products",Wastewater treatment,Septic compliance,0.3546
+Others,Wastewater treatment,Septic compliance,0.0086
+Other Manufacturing,Wastewater treatment,Septic compliance,0.0678
+Mining and Quarrying,Wastewater treatment,Septic compliance,0.0108
+Metal Products,Wastewater treatment,Septic compliance,0.6913
+Maintenance and Repair,Wastewater treatment,Septic compliance,0.0165
+Hotels and Restaurants,Wastewater treatment,Septic compliance,0.063
+Food & Beverages,Wastewater treatment,Septic compliance,0.0204
+Fishing,Wastewater treatment,Septic compliance,0.0044
+Financial Intermediation and Business Activities,Wastewater treatment,Septic compliance,1.3575
+"Electricity, Gas and Water",Wastewater treatment,Septic compliance,0.0656
+Electrical and Machinery,Wastewater treatment,Septic compliance,6.3917
+"Education, Health and Other Services",Wastewater treatment,Septic compliance,3.6698
+Construction,Wastewater treatment,Septic compliance,3.1377
+Agriculture,Wastewater treatment,Septic compliance,0.0242

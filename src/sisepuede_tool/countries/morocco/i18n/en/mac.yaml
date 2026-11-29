@@ -1,0 +1,7 @@
+# MAC page texts that name the country's own pathways and files (en).
+# The other MAC texts are in resources/i18n/en/mac.yaml.
+
+"mac":
+  "by_transformation_tip": "The transformations that abate in each subsector, cheapest first, in the subsector order of the chart above. A transformation that abates in several subsectors appears under each, with its cost per tonne in that subsector (as ssp_morocco's file gives it for the subsector) and what it abates there (after the bar, MtCO₂e). The ones that raise the subsector's emissions come last, with what they raise there and no bar; they count in the net cost of the chart above. The LEDS and LEDS with Extra Ambition versions of a transformation share a row."
+  "names":
+    "TX:TRNS:SHIFT_FUEL_PUBLIC_STRATEGY_LEDS": "TRNS: Electrify urban public transport"

@@ -1,0 +1,71 @@
+# Conda environment for running the sisepuede_tool Shiny app against the
+# `biomass_fix` branch of sisepuede (https://github.com/jcsyme/sisepuede/tree/biomass_fix).
+#
+# Create (run from the repo root, because of `-e .[dev]` below):
+#   conda env create -f environment.yml
+#
+# Recreate from scratch (if the env already exists):
+#   conda env remove -n ssp_biomass_env -y && conda env create -f environment.yml
+#
+# Update an existing env to the sisepuede commit pinned below:
+#   conda activate ssp_biomass_env
+#   pip install --force-reinstall --no-deps "sisepuede @ git+https://github.com/jcsyme/sisepuede.git@b2e6b749d2596530b2f2b22f5ab382c28d9be526"
+#
+# Run the app, keeping a log of the server output:
+#   conda activate ssp_biomass_env
+#   mkdir -p logs && shiny run --reload --launch-browser src/sisepuede_tool/app.py 2>&1 | tee logs/app_$(date +%Y%m%d_%H%M%S).log
+#
+# Check which sisepuede commit is installed:
+#   pip show --verbose sisepuede ; cat $(python -c "import sisepuede,os;print(os.path.dirname(sisepuede.__file__))")/../sisepuede-*.dist-info/direct_url.json
+#
+# Note: the first energy-model run downloads Julia 1.13.0 + NemoMod via juliapkg
+# (~4 min, log looks stuck at "Importing Julia..."). That is expected.
+
+name: ssp_biomass_env
+channels:
+  - conda-forge
+dependencies:
+  # sisepuede and sisepuede_tool both pin Python 3.13
+  - python=3.13
+  - pip
+
+  # sisepuede dependencies (from sisepuede's environment.yaml / requirements.txt);
+  # installed from conda-forge because geopandas/rioxarray need compiled GDAL/PROJ
+  - geopandas>=1.0.1
+  - geopy>=2.1.0
+  - matplotlib=3.10.1
+  - munch=4.0.0
+  # exactly sisepuede's numpy (it requires numpy==2.5.3), from conda-forge: with
+  # a newer one here pip swaps in the PyPI build, whose maths library rounds
+  # differently, and Morocco's BASE and SNBC Baseline come out 2-7 Mt lower (a
+  # sisepuede bug: AFOLU.get_bcl_adjusted_hwp_inputs tests a scalar `< 1` that is
+  # 1 +/- 2e-16). With conda's build the results match ssp_morocco's runs.
+  - numpy=2.5.3
+  - openpyxl>=3.1.2
+  - pandas>=2.2.3
+  - pyxlsb=1.0.10
+  - pyyaml>=6.0
+  - qpsolvers>=4.4.0
+  - quadprog=0.1.13
+  - rioxarray=0.15.5
+  - scipy>=1.18.1
+  - sqlalchemy=2.0.37
+
+  - pip:
+    - juliacall==0.9.35
+    - juliapkg==0.1.26
+
+    # sisepuede, biomass_fix branch (SISEPUEDE v2), pinned: b2e6b74 (2026-11-28,
+    # transition matrices rounded to 12 decimals for the QP solver, NaN fix in
+    # conversion emissions with 0 area; quadprog/qpsolvers pins loosened), the version
+    # ssp_morocco 4a66946's recalibrated baseline and transformations are run with.
+    # Before: 6357fad (2026-11-27, FRST:INCREASE_SEQUESTRATION changes the biomass
+    # profile of new forests), 85198c0 (2026-11-24). To move on, change the hash and check the
+    # countries with scripts/country_snapshot.py (README, "Checking a change").
+    - "sisepuede @ git+https://github.com/jcsyme/sisepuede.git@b2e6b749d2596530b2f2b22f5ab382c28d9be526"
+
+    # costs_benefits_ssp from GitHub, main branch (the PyPI version is not the one used here)
+    - "costs_benefits_ssp @ git+https://github.com/sisepuede-framework/costs_benefits_ssp.git@main"
+
+    # sisepuede_tool itself (shiny, shinywidgets, plotly, ... come from pyproject.toml)
+    - -e .[dev]

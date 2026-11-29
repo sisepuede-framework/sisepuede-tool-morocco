@@ -1,0 +1,23 @@
+# UI text, French (Morocco). Draft: needs review by a Moroccan reviewer (see README.md).
+
+monitoring:
+  upload_title: "Charger les données de suivi"
+  dataset_csv: "CSV des données de suivi"
+  crosswalk_csv: "CSV de correspondance"
+  validate_load: "Valider et charger"
+  compare_title: "Comparer"
+  comparison: "Comparaison"
+  runs_to_compare: "Exécutions à comparer"
+  chart_title: "Observé / modélisé"
+  choose_both: "Choisissez un CSV de données de suivi et un CSV de correspondance."
+  crosswalk_errors: "Erreurs de correspondance :"
+  loaded:
+    one: "Chargé. {n} comparaison disponible."
+    other: "Chargé. {n} comparaisons disponibles."
+  data_loaded: "Données de suivi chargées."
+  no_data: "Aucune donnée de suivi chargée pour le moment."
+  chart_empty: "Chargez les données de validation, choisissez une comparaison et sélectionnez les exécutions à comparer."
+  axis_year: "Période"
+  axis_value: "Valeur"
+  metrics: "{label} : RMSE={rmse:.4g}, MAE={mae:.4g}, biais={bias:.4g}"
+  no_overlap: "Aucune période commune à évaluer."

@@ -1,0 +1,24 @@
+# Morocco's texts (fr): the UI text that names the country. Shared text is in
+# resources/i18n/fr; a key is in one place only.
+
+"cost_benefits":
+  "breakdown_tip": "Chaque type CB cumulé sur 2025–2050, regroupé par secteur CB (cb_data.csv). Positif = bénéfice, négatif = coût, par rapport au scénario tendanciel. Les couleurs correspondent à celles du graphique annuel ventilé par type CB."
+"data_input":
+  "label_placeholder": "p. ex. Maroc tendanciel 2024"
+"emissions":
+  "note_breakdown": "Les sources d'émission suivent une ventilation de type GIEC. Les zones négatives sont des absorptions."
+"jobs":
+  "baseline_tip": "Les emplois du Maroc sans la trajectoire bas carbone."
+"nav":
+  "mac":
+    "description": "Coût par tonne de CO₂e réduite, par sous-secteur et par transformation, pour les trajectoires LEDS et LEDS with Extra Ambition."
+  "article_6":
+    "description": "L'atténuation au-delà de l'objectif de la NDC qui pourrait être transférée."
+  "jobs":
+    "description": "Les emplois générés par les investissements des trajectoires, et l'effet d'une trajectoire bas carbone sur les emplois de la situation de référence du Maroc."
+"pathways":
+  "no_effect": "Avec ses paramètres par défaut, ce transformateur ne modifie pas la situation de référence du Maroc (les variables qu'il cible y sont nulles). Vérifiez ses paramètres dans les Options avancées."
+  "where_from_text": "Calculé par scripts/build_transformer_metadata.py avec les paramètres par défaut sur la situation de référence du Maroc. Les lignes « entrée » sont les leviers fixés par le transformateur ; les lignes « résultat » sont les sorties du modèle qui varient le plus. Les émissions proviennent d'une exécution sans le modèle électrique (NemoMod)."
+"shell":
+  "country": "Maroc"
+  "title": "Maroc : MRV avec SISEPUEDE"

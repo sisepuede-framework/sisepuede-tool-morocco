@@ -1,0 +1,306 @@
+# Transformer text from the transformer_catalog.yaml of countries/egypt (fr, Morocco). Draft: needs review by a Moroccan reviewer.
+# English is the catalog itself (curated value, else computed); see README.md.
+
+"data":
+  "transformers":
+    "TFR:AGRC:DEC_CH4_RICE":
+      "name": "AGRC: Améliorer la gestion de la riziculture"
+      "description": "Réduire de 45 % les émissions de CH₄ de la riziculture grâce à une meilleure gestion et à une submersion réduite."
+      "units_description": "Réduction proportionnelle du méthane émis par la riziculture"
+    "TFR:AGRC:DEC_EXPORTS":
+      "name": "AGRC: Réduire les exportations"
+      "description": "Réduire de 50 % les exportations agricoles (par rapport à la période finale)"
+      "units_description": "Réduction proportionnelle des exportations agricoles"
+    "TFR:AGRC:DEC_LOSSES_SUPPLY_CHAIN":
+      "name": "AGRC: Réduire les pertes dans la chaîne d'approvisionnement"
+      "description": "Réduire le gaspillage alimentaire dans la chaîne d'approvisionnement agricole (cultures), en amont du consommateur"
+      "units_description": "Réduction proportionnelle du gaspillage alimentaire dans la chaîne d'approvisionnement"
+    "TFR:AGRC:INC_PRODUCTIVITY":
+      "name": "AGRC: Améliorer la productivité des cultures"
+      "description": "Augmenter de 20 % les facteurs de rendement des cultures"
+      "units_description": "Augmentation proportionnelle de la productivité des cultures (masse/superficie)"
+    "TFR:AGRC:TARGET_RESIDUE_MANAGEMENT":
+      "name": "AGRC: Objectifs de gestion des résidus de culture"
+      "description": "Fixer, sous forme de fraction, des objectifs d'enlèvement des résidus pour les cultures concernées. Les résidus peuvent servir de source d'énergie (en remplacement de la demande de bois de feu dans ENTC), d'aliment pour le bétail (transmis au LDE), être brûlés ou laissés au champ (ce qui peut contribuer à l'agriculture de conservation)."
+      "units_description": "Fraction des résidus affectée à chaque filière ; peut être précisée par culture. L'agriculture de conservation peut également être activée ; elle exige de laisser au champ au moins 30 % des résidus."
+    "TFR:CCSQ:INC_CAPTURE":
+      "name": "CCSQ: Augmenter le captage direct dans l'air"
+      "description": "Porter le déploiement du captage direct dans l'air à 50 Mt CO₂e d'ici la période finale."
+      "units_description": "Spécification exogène de la capacité installée des installations de captage direct dans l'air, dans les unités de la variable."
+    "TFR:ENFU:ADJ_EXPORTS":
+      "name": "ENFU: Ajuster les exportations"
+      "description": "Augmenter ou réduire les exportations de combustibles"
+      "units_description": "Augmentation (+) ou réduction (-) proportionnelle des exportations par rapport à la période finale."
+    "TFR:ENFU:ADJ_PRICES":
+      "name": "ENFU: Ajuster les prix"
+      "description": "Augmenter ou réduire les prix des combustibles"
+      "units_description": "Augmentation (+) ou réduction (-) proportionnelle des prix par rapport à la période finale."
+    "TFR:ENTC:DEC_LOSSES":
+      "name": "ENTC: Réduire les pertes de transport d'électricité"
+      "description": "Réduire les pertes de transport en modernisant l'infrastructure de transport d'électricité."
+      "units_description": "Fraction maximale visée de l'électricité transportée qui est perdue en raison d'une infrastructure électrique inefficace ou insuffisante."
+    "TFR:ENTC:INCREASE_EFFICIENCY_FUEL_PROD":
+      "name": "ENTC: Améliorer l'efficacité de la production de combustibles"
+      "description": "Réduire le ratio d'activité des intrants dans la production de combustibles. S'applique uniquement aux technologies qui produisent un seul combustible. Pour le raffinage du pétrole, voir XXXX."
+      "units_description": "Indiquez un niveau d'efficacité visé. Par exemple, pour la production de charbon de bois, la valeur par défaut est de 10 %, soit un ratio d'activité des intrants de 10 (10:1) : 90 % de la biomasse en entrée est perdue. Un objectif de 40 % correspondrait à un ratio de 2.5:1 : 60 % de la biomasse est perdue, mais il faut 4 fois moins de biomasse pour produire la même quantité de charbon de bois. Cette transformation peut représenter des améliorations des fours à charbon de bois, de la production de gaz naturel, de la production d'hydrogène, de la production d'ammoniac, etc."
+    "TFR:ENTC:LEAST_COST_SOLUTION":
+      "name": "ENTC: Solution au moindre coût"
+      "description": "Calculer uniquement la solution au moindre coût pour la production d'électricité et de combustibles ; supprime toute contrainte sur les parts de production prévues."
+      "units_description": "Appliquer la solution NEMO au moindre coût, sans objectifs d'énergies renouvelables."
+    "TFR:ENTC:TARGET_CLEAN_HYDROGEN":
+      "name": "ENTC: Hydrogène propre"
+      "description": "Fixer un objectif de production d'hydrogène propre."
+      "units_description": "Fraction de l'hydrogène produite par électrolyse."
+    "TFR:ENTC:TARGET_RENEWABLE_ELEC":
+      "name": "Objectif d'électricité renouvelable"
+      "description": "Fixer un objectif d'électricité renouvelable. Comprend des objectifs minimaux pour des technologies renouvelables spécifiques."
+      "units_description": "Appliquer un objectif de part de la production d'origine renouvelable (les technologies renouvelables sont précisées dans le fichier d'entrée). Des parts minimales par technologie peuvent également être fixées."
+    "TFR:FGTV:DEC_LEAKS":
+      "name": "Réduire les fuites"
+      "description": "Réduire les fuites à l'origine d'émissions fugitives lors de la distribution, du transport et de l'acheminement des combustibles. La réduction par défaut est de 80 %."
+      "units_description": "Réduction proportionnelle des fuites de CO₂, CH₄ et N₂O (émissions fugitives)."
+    "TFR:FGTV:INC_FLARE":
+      "name": "Augmenter le torchage"
+      "description": "Passer de l'éventage au torchage afin de convertir les émissions de méthane en CO₂ ; l'ampleur par défaut est de 80 %."
+      "units_description": "Fraction du gaz qui serait autrement éventé et qui est torché à la place."
+    "TFR:FRST:INCREASE_SEQUESTRATION":
+      "name": "FRST: Augmenter la séquestration du carbone"
+      "description": "Augmenter la séquestration annuelle de carbone dans les forêts"
+      "units_description": "Augmentation proportionnelle de la séquestration. Des valeurs négatives peuvent être utilisées pour la réduire."
+    "TFR:FRST:TARGET_REMOVALS_DW":
+      "name": "FRST: Augmenter le prélèvement de bois mort"
+      "description": "Fixer la fraction visée du bois mort produit qui est prélevée pour satisfaire la demande de prélèvement. Cela peut avoir des effets sur la biodiversité, la santé des forêts et les stocks de carbone du sol."
+      "units_description": "Fraction visée de bois mort prélevé. Doit être comprise entre 0 et 1."
+    "TFR:GNRL:INC_DENSITY_URBAN":
+      "name": "GNRL: Augmenter la densité urbaine"
+      "description": "Augmenter la densité de la population urbaine, ce qui influe sur les établissements et sur la superficie de terres nécessaire aux zones urbanisées."
+      "units_description": "Augmentation proportionnelle de la densité de population ; p. ex., saisissez 20 % pour augmenter la densité de 20 %. Des valeurs négatives indiquent une baisse de la densité des zones urbaines."
+    "TFR:INEN:INC_EFFICIENCY_ENERGY":
+      "name": "Améliorer l'efficacité énergétique industrielle"
+      "description": "Améliorer l'efficacité énergétique des procédés de production industrielle. La valeur par défaut est de 30 %."
+      "units_description": "Amélioration proportionnelle de l'efficacité moyenne des technologies industrielles."
+    "TFR:INEN:INC_EFFICIENCY_PRODUCTION":
+      "name": "Améliorer l'efficacité de la production industrielle"
+      "description": "Améliorer l'efficacité des procédés de production industrielle (davantage de production par unité de demande). La valeur par défaut est de 40 %."
+      "units_description": "Amélioration proportionnelle de l'efficacité de production (p. ex., kJ/tonne)."
+    "TFR:INEN:SHIFT_FUEL_HEAT":
+      "name": "INEN: Substitution de combustibles dans les procédés thermiques à haute et basse température"
+      "description": "Les transformations portant sur la chaleur à basse et/ou à haute température doivent être mises en œuvre avec ce transformateur."
+      "units_description": "Cette transformation peut être paramétrée pour basculer 90 % de la chaleur à basse température (vers l'électricité) et à haute température (selon l'industrie, vers l'électricité et l'hydrogène)."
+    "TFR:IPPU:DEC_CLINKER":
+      "name": "IPPU: Réduire le clinker dans le ciment"
+      "description": "Réduire l'utilisation de clinker dans la production de ciment"
+      "units_description": "Réduction proportionnelle de l'utilisation de clinker dans la production de ciment."
+    "TFR:IPPU:DEC_DEMAND":
+      "name": "IPPU: Gestion de la demande"
+      "description": "Réduire la demande de production de l'industrie. Si elle est appliquée, la valeur par défaut est de 30 %."
+      "units_description": "Réduction proportionnelle de la demande de production. NOTE : ce transformateur est peu utilisé."
+    "TFR:IPPU:DEC_HFCS":
+      "name": "IPPU: Réduire l'utilisation des HFC"
+      "description": "Réduire les émissions de HFC dans les procédés industriels par le changement technologique, le contrôle des fuites et l'abandon de leur utilisation. La valeur par défaut est de 10 %."
+      "units_description": "Réduction proportionnelle des facteurs d'émission de HFC par quantité produite."
+    "TFR:IPPU:DEC_N2O":
+      "name": "IPPU: Réduire les émissions de protoxyde d'azote"
+      "description": "Réduire les émissions de N₂O dans les procédés industriels par le changement technologique, le contrôle des fuites et l'abandon de leur utilisation. La valeur par défaut est de 10 %."
+      "units_description": "Réduction proportionnelle des facteurs d'émission de N₂O par quantité produite."
+    "TFR:IPPU:DEC_OTHER_FCS":
+      "name": "IPPU: Réduire les autres composés fluorés"
+      "description": "Comprend le SF₆, le NF₃, les HCFC et d'autres composés"
+      "units_description": "Réduction proportionnelle des facteurs d'émission des autres composés fluorés par quantité produite."
+    "TFR:IPPU:DEC_PFCS":
+      "name": "IPPU: Réduire l'utilisation des PFC"
+      "description": "Réduire les émissions de PFC dans les procédés industriels par le changement technologique, le contrôle des fuites et l'abandon de leur utilisation. La valeur par défaut est de 10 %."
+      "units_description": "Réduction proportionnelle des facteurs d'émission de PFC par quantité produite."
+    "TFR:LNDU:BOUND_CLASSES":
+      "name": "LNDU: Borner les classes d'utilisation des terres"
+      "description": "Les classes d'utilisation des terres sont estimées à l'aide d'une matrice de transition et ajustées par un programme quadratique. Cette transformation permet de fixer des bornes supérieures et inférieures aux classes d'utilisation des terres susceptibles de changer. Elle peut représenter la création d'aires protégées au moyen d'une borne minimale, ou empêcher toute expansion supplémentaire au moyen de la borne maximale."
+      "units_description": "Superficies de terres à borner par classe (dans les unités des variables « Maximum Area » et « Minimum Area »)"
+    "TFR:LNDU:DEC_CLASS_LOSS":
+      "name": "LNDU: Réduire la perte de classes d'utilisation des terres"
+      "description": "Mettre fin à la perte d'une classe d'utilisation des terres donnée ; comme DEC_DEFORESTATION, augmente la probabilité qu'une classe demeure dans cette même classe. Toutefois, le transformateur DEC_DEFORESTATION empêche plusieurs classes de se convertir en d'autres."
+      "units_description": "Probabilité de transition visée pour qu'une classe d'utilisation des terres demeure dans cette classe (plus elle est proche de 1, moins il y a de pertes)"
+    "TFR:LNDU:DEC_DEFORESTATION":
+      "name": "Réduire la déforestation"
+      "description": "Mettre fin à la déforestation des forêts primaires et secondaires"
+      "units_description": "Probabilité de transition visée pour que les classes forestières demeurent dans cette classe (plus elle est proche de 1, moins il y a de pertes)"
+    "TFR:LNDU:DEC_SOC_LOSS_PASTURES":
+      "name": "LNDU: Étendre les pratiques de pâturage durable"
+      "description": "Réduire la perte de carbone organique du sol dans les prairies grâce à des pratiques de pâturage durable.\nPrairies : porter le F_MG des « grasslands » à 1.157 (voir GIEC, vol. 4, chapitre 6, tableau 6.2 [2019R], facteurs de gestion des prairies F_MG selon les différents régimes de gestion ; moyenne de « Improved Grassland »)"
+      "units_description": "Fraction des pâturages en pâturage durable"
+    "TFR:LNDU:INC_PRODUCTIVITY_PASTURES":
+      "name": "LNDU: Augmenter la productivité des pâturages"
+      "description": "Augmente le rendement moyen en matière sèche des pâturages. Il est plafonné par le rendement maximal réalisable des pâturages (défini dans « Maximum Pasture Dry Matter Yield Factor »), qui dépend généralement du niveau d'irrigation et du climat."
+      "units_description": "Augmentation proportionnelle visée du rendement moyen en matière sèche."
+    "TFR:LNDU:INC_REFORESTATION":
+      "name": "LNDU: Augmenter le reboisement"
+      "description": "Augmente la probabilité que les classes d'utilisation des terres d'origine soient converties en forêts secondaires. Cette transformation peut être définie pour des classes d'utilisation des terres spécifiques ; p. ex., convertir uniquement les terres arbustives et les terres cultivées en"
+      "units_description": "Augmentation proportionnelle visée de la superficie forestière"
+    "TFR:LNDU:INC_SILVOPASTURE":
+      "name": "LNDU: Étendre les systèmes sylvopastoraux"
+      "description": "Développer les systèmes sylvopastoraux en augmentant le facteur moyen de séquestration associé aux pâturages. Ce transformateur modélise les systèmes sylvopastoraux comme une fraction des pâturages comportant des plantations forestières. L'ampleur étant une fraction de superficie, le facteur moyen de séquestration est estimé par m*f, où m est l'ampleur (prévalence) et f le facteur de séquestration de la forêt secondaire."
+      "units_description": "Fraction des pâturages en systèmes sylvopastoraux. Applique à cette superficie les facteurs de séquestration du carbone de la forêt secondaire."
+    "TFR:LNDU:PLUR":
+      "name": "LNDU: Réaffectation partielle de l'utilisation des terres"
+      "description": "Fixer le facteur de réaffectation de l'utilisation des terres à 0.5"
+      "units_description": "Le facteur de réaffectation, compris entre 0 et 1, représente la réactivité de l'utilisation des terres à la demande agricole externe (cultures et élevage). Une valeur de 1 correspond à une réactivité totale (plein pouvoir de marché) et une valeur de 0 à une absence totale de réactivité (p. ex., utilisation des terres planifiée de manière centralisée)."
+    "TFR:LSMM:INC_CAPTURE_BIOGAS":
+      "name": "LSMM: Augmenter le captage du biogaz dans les installations de décomposition anaérobie"
+      "description": "Augmenter la fraction de biogaz captée à partir du fumier traité dans les installations anaérobies de traitement du fumier d'élevage"
+      "units_description": "Fraction minimale visée du biogaz capté dans les installations de gestion du fumier à décomposition anaérobie (y compris les lagunes)"
+    "TFR:LSMM:INC_MANAGEMENT_CATTLE_PIGS":
+      "name": "LSMM: Améliorer la gestion du fumier des bovins et des porcins"
+      "description": "95 % du fumier des bovins (laitiers et non laitiers) et des porcins est traité. Dans les conditions par défaut, le fumier traité est réparti comme suit :\n37.5 % digestion anaérobie\n12.5 % compostage\n25.0 % épandage quotidien\n12.5 % litière profonde\n12.5 % stockage solide"
+      "units_description": "Fractions du fumier des bovins et des porcins gérées par chaque système de gestion (LSMM). Tout système de destination peut être précisé."
+    "TFR:LSMM:INC_MANAGEMENT_OTHER":
+      "name": "LSMM: Améliorer la gestion du fumier des autres animaux"
+      "description": "95 % du fumier de tous les autres animaux est traité. Le fumier traité est réparti comme suit :\n37.5 % compostage\n12.5 % enclos sec\n25.0 % épandage quotidien\n25.0 % stockage solide"
+      "units_description": "Fractions du fumier des animaux autres que les bovins, les porcins et les volailles gérées par chaque système de gestion (LSMM). Tout système de destination peut être précisé."
+    "TFR:LSMM:INC_MANAGEMENT_POULTRY":
+      "name": "LSMM: Améliorer la gestion du fumier des volailles"
+      "description": "95 % du fumier des volailles (poulets) et des porcins est traité. Le fumier traité est réparti comme suit :\n100 % gestion du fumier de volaille"
+      "units_description": "Fractions du fumier de volaille gérées par chaque système de gestion (LSMM). Tout système de destination peut être précisé."
+    "TFR:LVST:DEC_ENTERIC_FERMENTATION":
+      "name": "LVST: Réduire la fermentation entérique"
+      "description": "Réduire la fermentation entérique au moyen d'additifs alimentaires, de vaccins contre les méthanogènes et d'autres procédés et adaptations technologiques.\nNOTE : cela n'inclut pas le changement d'alimentation, traité dans la transformation de changement de régime alimentaire."
+      "units_description": "Réduction proportionnelle de la fermentation entérique pour toutes les catégories"
+    "TFR:LVST:DEC_EXPORTS":
+      "name": "LVST: Réduire les exportations"
+      "description": "Réduire de 50 % les exportations de bétail et de produits de l'élevage (par rapport à la période finale)"
+      "units_description": "Réduction proportionnelle des exportations de l'élevage"
+    "TFR:LVST:INC_PRODUCTIVITY":
+      "name": "LVST: Augmenter la productivité de l'élevage"
+      "description": "Augmenter de 20 % la capacité de charge animale estimée"
+      "units_description": "Augmentation proportionnelle de la productivité de l'élevage"
+    "TFR:LVST:SHIFT_DIETARY_BOUNDS":
+      "name": "LVST: Modifier le régime alimentaire du bétail"
+      "description": "Ajuster les bornes du régime alimentaire du bétail aux niveaux minimaux et maximaux souhaités. Quatre options alimentaires sont disponibles : cultures céréalières, cultures non céréalières, résidus de culture et pâturages. La composition des cultures disponibles pour l'alimentation animale est définie par la fraction de chaque culture destinée au fourrage. Les changements de régime alimentaire influent sur la demande d'utilisation des terres, la fermentation entérique et l'azote (N) du fumier."
+      "units_description": "Pour chaque type de bétail, des fractions maximales et/ou minimales par type d'aliment peuvent être fixées. Pour une catégorie de bétail donnée, la somme des fractions minimales ne peut pas dépasser 1 et celle des fractions maximales ne peut pas être inférieure à 1. Les fractions du régime alimentaire sont résolues par l'estimateur du régime alimentaire du bétail (LDE)."
+    "TFR:PFLO:INC_HEALTHIER_DIETS":
+      "name": "PFLO: Modifier les régimes alimentaires"
+      "description": "Comprend une réduction de la demande de viande rouge et permet de modifier la demande de différentes cultures."
+      "units_description": "Fraction maximale visée de la demande par habitant de viande rouge (bovine)."
+    "TFR:PFLO:INC_IND_CCS":
+      "name": "PFLO: Captage et stockage du carbone dans l'industrie"
+      "description": "Met en œuvre le captage du carbone dans les installations industrielles, ce qui influe sur les émissions INEN et IPPU. Indiquez une fraction minimale visée d'installations industrielles équipées du captage du carbone (prévalence) et l'efficacité visée du captage dans ces installations."
+      "units_description": "Fraction minimale visée d'installations industrielles équipées du captage du carbone (prévalence) et efficacité visée du captage dans ces installations."
+    "TFR:SCOE:DEC_DEMAND_HEAT":
+      "name": "SCOE: Réduire la demande finale de chaleur en améliorant l'enveloppe des bâtiments"
+      "description": "Réduire la demande d'énergie thermique (cuisson et chauffage) dans les bâtiments résidentiels et tertiaires grâce à l'isolation et à l'amélioration des bâtiments. La valeur par défaut est de 50 %."
+      "units_description": "Variation proportionnelle de la demande de chaleur dans les bâtiments."
+    "TFR:SCOE:INC_EFFICIENCY_APPLIANCE":
+      "name": "SCOE: Améliorer l'efficacité des appareils électroménagers"
+      "description": "Améliorer l'efficacité des appareils électriques dans les bâtiments résidentiels et tertiaires grâce aux progrès technologiques (p. ex., programmes et normes d'efficacité). La valeur par défaut est de 50 %."
+      "units_description": "Augmentation proportionnelle de l'efficacité des appareils électriques dans les bâtiments (résidentiels et tertiaires/municipaux)."
+    "TFR:SCOE:INC_EFFICIENCY_HEAT":
+      "name": "SCOE: Améliorer l'efficacité thermique"
+      "description": "Améliorer l'efficacité des technologies de production de chaleur dans les bâtiments résidentiels et tertiaires grâce aux progrès technologiques (p. ex., programmes et normes d'efficacité). La valeur par défaut est de 20 %."
+      "units_description": "Augmentation proportionnelle de l'efficacité des technologies de fourniture de chaleur dans les bâtiments (résidentiels et tertiaires/municipaux). Les rendements non électriques sont plafonnés à 1."
+    "TFR:SCOE:SHIFT_FUEL_HEAT":
+      "name": "SCOE: Électrifier la chaleur au moyen de pompes à chaleur, de cuisinières électriques, etc."
+      "description": "Basculer l'énergie utilisée pour le chauffage et la cuisson vers d'autres combustibles par un changement de technologie. Par défaut, 95 % bascule vers l'électricité."
+      "units_description": "Fraction de l'énergie thermique basculée vers l'électricité."
+    "TFR:SOIL:DEC_LIME_APPLIED":
+      "name": "SOIL: Améliorer le chaulage"
+      "description": "Réduire la chaux appliquée aux sols (5 % par défaut)"
+      "units_description": "Réduction proportionnelle de la chaux appliquée aux sols"
+    "TFR:SOIL:DEC_N_APPLIED":
+      "name": "SOIL: Améliorer la fertilisation"
+      "description": "Réduire l'azote total appliqué grâce à une utilisation plus précise des engrais (5 % par défaut)"
+      "units_description": "Réduction proportionnelle de l'azote (N) des engrais appliqué aux sols"
+    "TFR:TRDE:DEC_DEMAND":
+      "name": "TRDE: Réduire la demande de transport"
+      "description": "Réduire la demande de transport grâce à une meilleure planification et à de meilleures infrastructures. La valeur par défaut est de 25 %."
+      "units_description": "Réduction proportionnelle de la demande agrégée de transport par type de demande TRDE (p. ex., public_private, regional ou freight)"
+    "TFR:TRNS:INC_EFFICIENCY_ELECTRIC":
+      "name": "TRNS: Améliorer l'efficacité énergétique du transport électrique"
+      "description": "Améliorer l'efficacité des véhicules électriques (p. ex., réduire les kWh/km). La valeur par défaut est de 25 %."
+      "units_description": "Augmentation proportionnelle de l'efficacité des véhicules électriques par rapport à la période finale."
+    "TFR:TRNS:INC_EFFICIENCY_NON_ELECTRIC":
+      "name": "TRNS: Améliorer l'efficacité énergétique du transport non électrique"
+      "description": "Améliorer l'efficacité des véhicules non électriques (p. ex., augmenter les km/l). La valeur par défaut est de 25 %."
+      "units_description": "Augmentation proportionnelle de l'efficacité des véhicules non électriques par rapport à la période finale"
+    "TFR:TRNS:INC_OCCUPANCY_LIGHT_DUTY":
+      "name": "TRNS: Augmenter le taux d'occupation des véhicules particuliers"
+      "description": "Augmenter le taux d'occupation des véhicules légers ; p. ex., grâce au covoiturage. La valeur par défaut est de 25 %."
+      "units_description": "Augmentation proportionnelle du taux d'occupation moyen des véhicules particuliers."
+    "TFR:TRNS:SHIFT_FUEL_LIGHT_DUTY":
+      "name": "TRNS: Électrifier le transport routier léger"
+      "description": "Basculer les véhicules légers vers des sources d'énergie moins intensives en carbone. Par défaut, 70 % bascule vers l'électricité."
+      "units_description": "Fraction minimale visée de véhicules légers fonctionnant à l'électricité. Peut servir à explorer d'autres substitutions de combustibles au moyen d'un dictionnaire."
+    "TFR:TRNS:SHIFT_FUEL_MARITIME":
+      "name": "TRNS: Substitution de combustibles dans le transport maritime"
+      "description": "Basculer les combustibles maritimes (embarcations et navires) vers des sources moins intensives en carbone. Par défaut, 70 % bascule vers l'hydrogène."
+      "units_description": "Fraction minimale visée du transport maritime fonctionnant à l'hydrogène. Peut servir à explorer d'autres combustibles, comme l'ammoniac, au moyen d'un dictionnaire."
+    "TFR:TRNS:SHIFT_FUEL_MEDIUM_DUTY":
+      "name": "TRNS: Substitution de combustibles dans le transport routier de moyen tonnage"
+      "description": "Basculer les véhicules de moyen tonnage vers des sources d'énergie moins intensives en carbone. Par défaut, 70 % bascule vers l'électricité."
+      "units_description": "Fraction minimale visée du transport routier de moyen tonnage fonctionnant à l'électricité. Peut servir à explorer d'autres substitutions de combustibles au moyen d'un dictionnaire."
+    "TFR:TRNS:SHIFT_FUEL_RAIL":
+      "name": "TRNS: Électrifier le transport ferroviaire"
+      "description": "Basculer le transport ferroviaire (fret et voyageurs) vers des sources d'énergie moins intensives en carbone. Par défaut, 25 % bascule vers l'électricité."
+      "units_description": "Fraction minimale visée du transport ferroviaire fonctionnant à l'électricité. Peut servir à explorer d'autres substitutions de combustibles au moyen d'un dictionnaire."
+    "TFR:TRNS:SHIFT_MODE_FREIGHT":
+      "name": "TRNS: Report modal du transport de marchandises"
+      "description": "Reporter un pourcentage de la demande de fret vers d'autres modes. Par défaut, 20 % du fret aérien et routier est reporté vers le ferroviaire."
+      "units_description": "Indiquez une réduction proportionnelle du facteur de correction du méthane moyen des décharges contrôlées. Peut représenter le passage à des décharges semi-aérobies. Des valeurs négatives _augmentent_ le MCF, ce qui représente le passage à des décharges anaérobies."
+      "magnitude_help": "Part du fret transférée hors des modes sélectionnés (par défaut l'aérien et le routier lourd) à la fin de la période."
+    "TFR:TRNS:SHIFT_MODE_PASSENGER":
+      "name": "TRNS: Report modal des voyageurs depuis les véhicules légers"
+      "description": "Reporter un pourcentage de la demande quotidienne de transport de voyageurs vers d'autres modes. Par défaut, 30 % des déplacements en voitures particulières sont reportés vers la mobilité électrique, la marche et le vélo, et les transports en commun."
+      "units_description": "Fraction de la demande de transport de voyageurs transférée des voyageurs-km en véhicules légers routiers vers d'autres modes (par défaut, mobilité active et légère). D'autres reports modaux peuvent être explorés au moyen d'un dictionnaire."
+    "TFR:TRNS:SHIFT_MODE_REGIONAL":
+      "name": "TRNS: Report modal des déplacements régionaux de voyageurs"
+      "description": "Reporter un pourcentage de la demande régionale de transport de voyageurs vers d'autres modes. Par défaut, 10 % de l'aérien et 20 % de la demande régionale en véhicules légers sont reportés vers le ferroviaire de voyageurs."
+      "units_description": "Fraction de la demande régionale de transport de voyageurs transférée des voyageurs-km en véhicules légers routiers et en aérien vers le transport routier lourd."
+    "TFR:TRWW:INC_CAPTURE_BIOGAS":
+      "name": "TRWW: Augmenter le captage du biogaz"
+      "description": "Capter le biogaz dans les stations d'épuration des eaux usées. Le niveau de captage par défaut est de 85 %."
+      "units_description": "Fraction minimale visée de stations d'épuration anaérobies équipées du captage du biogaz."
+    "TFR:TRWW:INC_COMPLIANCE_SEPTIC":
+      "name": "TRWW: Améliorer la conformité des fosses septiques"
+      "description": "Améliorer la conformité réglementaire des fosses septiques en service ; la conformité réduit les émissions dues aux fuites, aux débordements et aux eaux usées stagnantes."
+      "units_description": "Fraction minimale visée de fosses septiques pleinement conformes."
+    "TFR:WALI:INC_TREATMENT_INDUSTRIAL":
+      "name": "WALI: Améliorer le traitement des eaux usées industrielles"
+      "description": "Augmenter le traitement des eaux usées industrielles. Par défaut, 80 % des eaux usées industrielles sont dirigées vers un traitement tertiaire anaérobie, 10 % vers un traitement secondaire aérobie et 10 % vers un traitement secondaire anaérobie."
+      "units_description": "Répartition minimale visée entre les filières de traitement des eaux usées dans les installations industrielles. Toute filière peut être précisée."
+    "TFR:WALI:INC_TREATMENT_RURAL":
+      "name": "WALI: Améliorer le traitement des eaux usées en milieu rural"
+      "description": "Augmenter le traitement des eaux usées en milieu rural. Par défaut, 100 % des eaux usées rurales sont dirigées vers des fosses septiques."
+      "units_description": "Répartition minimale visée entre les filières de traitement des eaux usées en milieu rural. Toute filière peut être précisée."
+    "TFR:WALI:INC_TREATMENT_URBAN":
+      "name": "WALI: Améliorer le traitement des eaux usées urbaines"
+      "description": "Augmenter le traitement des eaux usées urbaines. Par défaut, 30 % des eaux usées sont dirigées vers un traitement tertiaire anaérobie, 30 % vers un traitement tertiaire aérobie, 20 % vers un traitement secondaire aérobie et 20 % vers un traitement secondaire anaérobie."
+      "units_description": "Répartition minimale visée entre les filières de traitement des eaux usées en milieu urbain. Toute filière peut être précisée."
+    "TFR:WASO:DEC_CONSUMER_FOOD_WASTE":
+      "name": "WASO: Réduire le gaspillage alimentaire des consommateurs"
+      "description": "Réduire la quantité de déchets alimentaires produite par habitant"
+      "units_description": "Réduction proportionnelle des déchets alimentaires produits par habitant par rapport à la période finale"
+    "TFR:WASO:DEC_MCF_LANDFILLS":
+      "name": "WASO: Réduire le facteur de correction du méthane moyen des décharges contrôlées"
+      "description": "Indiquez une réduction proportionnelle du facteur de correction du méthane moyen des décharges contrôlées. Peut représenter le passage à des décharges semi-aérobies. Des valeurs négatives _augmentent_ le MCF, ce qui représente le passage à des décharges anaérobies."
+      "units_description": "Indiquez une réduction proportionnelle du facteur de correction du méthane moyen des décharges contrôlées. Peut représenter le passage à des décharges semi-aérobies. Des valeurs négatives _augmentent_ le MCF, ce qui représente le passage à des décharges anaérobies."
+    "TFR:WASO:INC_ANAEROBIC_AND_COMPOST":
+      "name": "WASO: Augmenter le compostage et le biogaz"
+      "description": "Augmenter la fraction des déchets verts, des déchets alimentaires et des boues traités dans des digesteurs anaérobies ou par compostage"
+      "units_description": "Objectifs, sous forme de fraction, de déchets organiques traités par compostage et dans des digesteurs anaérobies. Des fractions différentes peuvent être précisées."
+    "TFR:WASO:INC_CAPTURE_BIOGAS":
+      "name": "WASO: Augmenter le captage du biogaz"
+      "description": "Augmenter la fraction de biogaz captée dans les décharges contrôlées et les digesteurs anaérobies"
+      "units_description": "Fraction minimale visée d'installations anaérobies d'élimination des déchets solides (décharges et digesteurs) équipées du captage du biogaz."
+    "TFR:WASO:INC_ENERGY_FROM_BIOGAS":
+      "name": "WASO: Biogaz pour la production d'énergie"
+      "description": "Augmenter la fraction du biogaz collecté qui est valorisée sous forme d'énergie"
+      "units_description": "Fraction minimale visée du biogaz capté utilisée pour la production d'énergie."
+    "TFR:WASO:INC_ENERGY_FROM_INCINERATION":
+      "name": "WASO: Incinération pour la production d'énergie"
+      "description": "Augmente la fraction des déchets incinérés qui est valorisée sous forme d'énergie. La fraction par défaut est de 85 %."
+      "units_description": "Fraction minimale visée de déchets incinérés avec valorisation énergétique."
+    "TFR:WASO:INC_LANDFILLING":
+      "name": "WASO: Augmenter la mise en décharge contrôlée"
+      "description": "Augmenter la fraction des déchets non traités par ailleurs (c.-à-d. après recyclage, compostage, etc.) qui est envoyée en décharge contrôlée"
+      "units_description": "Fraction visée des déchets non recyclés par ailleurs (y compris le compostage des déchets organiques) qui est envoyée en décharge contrôlée."
+    "TFR:WASO:INC_RECYCLING":
+      "name": "WASO: Augmenter le recyclage"
+      "description": "Augmente la quantité de déchets recyclables effectivement recyclés ; les déchets alimentaires et les déchets verts sont inclus dans cette transformation et envoyés au compostage. La valeur par défaut est de 95 %."
+      "units_description": "Fraction visée des déchets recyclés (les déchets organiques et les déchets verts sont compostés)."

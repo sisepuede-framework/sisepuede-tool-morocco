@@ -1,0 +1,111 @@
+# Morocco's country pack (see countries/__init__.py and README.md, Countries).
+# Paths are relative to this folder unless said otherwise. What is still
+# missing for Morocco is listed in README.md next to this file.
+
+name: Morocco
+iso: MAR                      # shown next to the country name in the sidebar
+flag: flag.svg
+
+# interface colours (ui/theme.py): sidebar, accent (buttons, links), gold (highlights)
+theme:
+  sidebar: "#33100F"
+  accent: "#0E6B47"
+  gold: "#D1A84A"
+
+# language switcher: these, in this order; the page opens in default_language
+languages: [fr, ar, en, es]
+default_language: fr
+
+# pages kept out of the sidebar (ids in ui/shell_nav.py). Jobs stays hidden
+# until Morocco's data for it is in (README.md); Jobs & skills shows
+# the jobs workbook's exports in jobs/data
+hidden_pages: [macroeconomic_impacts, validation, persistence, jobs]
+
+# the model runs 2015-2070, as ssp_morocco's runs (sisepuede's default: to 2050)
+last_year: 2070
+
+# example baseline preloaded at session start; refreshed from `sources`
+baseline: baseline.csv
+# no announced-projects list: no Projects page, no project links anywhere
+projects: null
+# cost factors, Morocco's own (ssp_morocco cost-benefits/cb_config_files)
+cb_config: ref/cb_config_params.xlsx
+# transformer cards, computed on the baseline by scripts/build_transformer_metadata.py
+transformer_catalog: transformer_catalog.yaml
+# Tableau download: emissions_<prefix>.csv, drivers_<prefix>.csv
+tableau_prefix: morocco
+
+# ready-made transformations: ssp_morocco's transformations_ssp_v2 folder (its
+# transformation_*.yaml and strategy_definitions.csv, refreshed from `sources`)
+libraries:
+  ssp_v2:
+    dir: library/ssp_v2
+    label: SSP v2
+    strategy_definitions: strategy_definitions.csv   # in dir: the strategies below
+
+# NemoMod's fixed historical years for a pathway without its own base year:
+# up to sisepuede's time_period_u0 (the year after the current one), as
+# ssp_morocco's runs (SISEPUEDE.project_scenarios). services/run_service.py
+nemomod_base: time_period_u0
+
+# name of strategy 0 (the tool's baseline run, the reference for costs & benefits),
+# as ssp_morocco calls it; else "Business as usual" in each language
+baseline_name: BASE
+
+# pathways added when the example baseline loads: strategies of a set's
+# strategy_definitions.csv (by strategy_code), with their id, name ("strategy"
+# column) and transformations. BASE (strategy 0) is the tool's own baseline.
+pathways:
+  - library: ssp_v2
+    strategy: PFLO:BAU        # SNBC Baseline (BAU)
+  - library: ssp_v2
+    strategy: PFLO:LEDS       # LEDS (NDC/LEDS)
+  - library: ssp_v2
+    strategy: PFLO:LEDS_AMB   # LEDS with Extra Ambition (6005, demonstrates A6)
+# (strategy_definitions.csv also has All Actions, 6002 PFLO:ALL, and the TORNADO /
+# WHIRLPOOL strategies 6006-6173: not run for Morocco, only the ones above are read)
+
+# files that come from another repo: scripts/update_country_data.py --country morocco
+sources:
+  baseline.csv:
+    repo: sisepuede-framework/ssp_morocco
+    branch: main
+    path: ssp_modeling/input_data/mar_calibrated_sspv2_latest.csv
+    region: morocco           # the file has no region column
+    last_year: 2070           # as the model (last_year above)
+  library/ssp_v2/:
+    repo: sisepuede-framework/ssp_morocco
+    branch: main
+    path: ssp_modeling/transformations_ssp_v2
+    files: ["transformation_*.yaml", "strategy_definitions.csv"]
+  ref/cb_config_params.xlsx:
+    repo: sisepuede-framework/ssp_morocco
+    branch: main
+    path: ssp_modeling/cost-benefits/cb_config_files/cb_config_params.xlsx
+  article6/:
+    repo: sisepuede-framework/ssp_morocco
+    branch: main
+    path: ssp_modeling/experiments_article_6
+    files: ["*.csv"]
+
+# Article 6 and MAC pages: ssp_modeling/experiments_article_6 of ssp_morocco
+# (James's own runs; refreshed from `sources`), in article6/. The credits are
+# computed by the sisepuede_a6 clone (../sisepuede_a6) from the
+# tool's runs, against `targets` (the LEDS pathway's emissions by group, 2026-2070).
+article6:
+  dir: article6               # in this folder
+  groupings: emission_groupings_example.csv
+  targets: ndc_targets_for_a6_demo.csv
+  targets_column: target_mt_co2e   # sisepuede_a6's own files call it target_mt_co2e_ndc2
+  prices: carbon_prices_example.csv
+  ranked: temporary_a6_ranked_mac_bar_df.csv
+  ranked_aggregate: temporary_a6_ranked_mac_bar_df_all_aggregate.csv
+  mac: temporary_mac.csv
+  # MAC file strategy_id_stressed -> pathway, in page order
+  mac_pathways: {6004: LEDS, 6005: LEDS with Extra Ambition}
+  # no "after the NDC targets" band: the targets are the LEDS run to 2070
+  ndc_last_year: null
+  # the targets' pathway, and the pathways whose transformations earn no credits
+  # (only a pathway with transformations beyond them does: LEDS with Extra Ambition)
+  reference_pathway: PFLO:LEDS
+  no_credit_pathways: [PFLO:BAU, PFLO:LEDS]

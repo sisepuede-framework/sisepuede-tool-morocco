@@ -1,0 +1,7 @@
+# MAC page texts that name the country's own pathways and files (fr).
+# The other MAC texts are in resources/i18n/fr/mac.yaml.
+
+"mac":
+  "by_transformation_tip": "Les transformations qui réduisent les émissions dans chaque sous-secteur, de la moins chère à la plus chère, dans l'ordre des sous-secteurs du graphique ci-dessus. Une transformation qui réduit les émissions dans plusieurs sous-secteurs apparaît sous chacun d'eux, avec son coût par tonne dans ce sous-secteur (tel que le fichier de ssp_morocco le donne pour le sous-secteur) et ce qu'elle y réduit (après la barre, MtCO₂e). Celles qui augmentent les émissions du sous-secteur viennent en dernier, avec ce qu'elles y augmentent et sans barre ; elles comptent dans le coût net du graphique ci-dessus. Les versions LEDS et LEDS with Extra Ambition d'une transformation partagent une ligne."
+  "names":
+    "TX:TRNS:SHIFT_FUEL_PUBLIC_STRATEGY_LEDS": "TRNS: Électrifier les transports publics urbains"

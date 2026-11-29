@@ -1,0 +1,54 @@
+{
+ "baseline.csv": {
+  "repo": "sisepuede-framework/ssp_morocco",
+  "path": "ssp_modeling/input_data/mar_calibrated_sspv2_latest.csv",
+  "commit": "9bf7a9751d7a4dd52303a4a6f1bcad5f6eab8680",
+  "commit_date": "2026-11-27T22:53:04Z",
+  "commit_message": "fixed transformations for V2 and worked on a calibration",
+  "updated": "2026-11-29",
+  "notes": [
+   "source: 56 rows (2015-2070), 2469 columns",
+   "validated: region morocco, 56 time periods"
+  ]
+ },
+ "ref/cb_config_params.xlsx": {
+  "repo": "sisepuede-framework/ssp_morocco",
+  "path": "ssp_modeling/cost-benefits/cb_config_files/cb_config_params.xlsx",
+  "commit": "e3851a8078122abb797d0d10d1af4146004865fb",
+  "commit_date": "2026-09-22T21:50:06Z",
+  "commit_message": "update cb factors",
+  "updated": "2026-11-29",
+  "notes": []
+ },
+ "library/ssp_v2/": {
+  "repo": "sisepuede-framework/ssp_morocco",
+  "path": "ssp_modeling/transformations_ssp_v2",
+  "files": [
+   "transformation_*.yaml",
+   "strategy_definitions.csv"
+  ],
+  "commit": "319b78e5d2ab0810c08f1045bee5a1aa2b99a7a7",
+  "commit_date": "2026-11-29T13:20:39Z",
+  "commit_message": "fixed strategy tables to use ambition instead of effort and add emissions groupings",
+  "updated": "2026-11-29",
+  "notes": [
+   "209 files: 0 added, 0 changed, 0 removed"
+  ]
+ },
+ "article6/": {
+  "repo": "sisepuede-framework/ssp_morocco",
+  "path": "ssp_modeling/experiments_article_6",
+  "files": [
+   "*.csv"
+  ],
+  "commit": "4fdcdf6d57bc1c20d27639647c5058f881496cdf",
+  "commit_date": "2026-11-29T22:19:55Z",
+  "commit_message": "update data for A6 for morocco",
+  "updated": "2026-11-29",
+  "notes": [
+   "8 files: 2 added, 2 changed, 0 removed",
+   "added: ndc_targets_for_a6_demo.csv, temporary_mac.csv",
+   "changed: temporary_a6_ranked_mac_bar_df.csv, temporary_a6_ranked_mac_bar_df_all_aggregate.csv"
+  ]
+ }
+}

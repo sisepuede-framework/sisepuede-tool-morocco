@@ -1,0 +1,140 @@
+id,name,type,status,jurisdiction
+ETS_AL,Albania ETS,ETS,Under consideration,Albania
+ETS_AR,Argentina ETS,ETS,Under consideration,Argentina 
+ETS_AT,Austria ETS,ETS,Implemented,Austria
+ETS_AU1,Australia CPM,ETS,Abolished,Australia
+ETS_AU2,Australia Safeguard Mechanism,ETS,Implemented,Australia
+ETS_BO,Bolivia ETS,ETS,Under consideration,Bolivia
+ETS_BR,Brazil ETS,ETS,Under development,Brazil
+ETS_CA,Canada federal OBPS,ETS,Implemented,Canada
+ETS_CA2,Canada ETS,ETS,Under development,Canada
+ETS_CA_Alberta,Alberta TIER,ETS,Implemented,Alberta
+ETS_CA_BC,BC OBPS,ETS,Implemented,British Columbia
+ETS_CA_NB,New Brunswick OBPS,ETS,Implemented,New Brunswick
+ETS_CA_NL,Newfoundland and Labrador PSS,ETS,Implemented,Newfoundland and Labrador
+ETS_CA_NS,Nova Scotia OBPS,ETS,Implemented,Nova Scotia
+ETS_CA_Ontario,Ontario CaT,ETS,Abolished,Ontario
+ETS_CA_Ontario2,Ontario EPS,ETS,Implemented,Ontario
+ETS_CA_Quebec,Quebec CaT,ETS,Implemented,Quebec
+ETS_CA_SK,Saskatchewan OBPS,ETS,Abolished,Saskatchewan
+ETS_CH,Switzerland ETS,ETS,Implemented,Switzerland
+ETS_CL,Chile ETS,ETS,Under development,Chile
+ETS_CN,China national ETS,ETS,Implemented,China
+ETS_CN_Beijing,Beijing pilot ETS,ETS,Implemented,Beijing
+ETS_CN_Chongqing,Chongqing pilot ETS,ETS,Implemented,Chongqing
+ETS_CN_Fujian,Fujian pilot ETS,ETS,Implemented,Fujian
+ETS_CN_Guangdong,Guangdong pilot ETS,ETS,Implemented,Guangdong (except Shenzhen)
+ETS_CN_Hubei,Hubei pilot ETS,ETS,Implemented,Hubei
+ETS_CN_Shanghai,Shanghai pilot ETS,ETS,Implemented,Shanghai
+ETS_CN_Shenzhen,Shenzhen pilot ETS,ETS,Implemented,Shenzhen
+ETS_CN_Taiwan,"Taiwan, China ETS",ETS,Under consideration,"Taiwan, China"
+ETS_CN_Tianjin,Tianjin pilot ETS,ETS,Implemented,Tianjin
+ETS_CO,Colombia ETS,ETS,Under development,Colombia
+ETS_DE,Germany ETS,ETS,Implemented,Germany
+ETS_DO,Dominican Republic ETS,ETS,Under consideration,Dominican Republic
+ETS_EU,EU ETS,ETS,Implemented,EU27+
+ETS_EU2,EU ETS2,ETS,Under development,EU27+
+ETS_EU_IS,EU ETS,ETS,Implemented,Iceland
+ETS_EU_LI,EU ETS,ETS,Implemented,Liechtenstein
+ETS_EU_NO,EU ETS,ETS,Implemented,Norway
+ETS_ID,Indonesia ETS,ETS,Implemented,Indonesia
+ETS_IN,India ETS,ETS,Implemented,India
+ETS_JP,Japan ETS,ETS,Implemented,Japan
+ETS_JP_Saitama,Saitama ETS,ETS,Implemented,Saitama
+ETS_JP_Tokyo,Tokyo CaT,ETS,Implemented,Tokyo
+ETS_KR,Korea ETS,ETS,Implemented,"Korea, Rep."
+ETS_KZ,Kazakhstan ETS,ETS,Implemented,Kazakhstan
+ETS_MO,Montenegro ETS,ETS,Implemented,Montenegro
+ETS_MX,Mexico ETS,ETS,Implemented,Mexico
+ETS_MY,Malaysia ETS,ETS,Under consideration,Malaysia
+ETS_NZ,New Zealand ETS,ETS,Implemented,New Zealand
+ETS_PH,Philippines ETS,ETS,Under consideration,Philippines
+ETS_PK,Pakistan ETS,ETS,Under consideration,Pakistan
+ETS_RGGI,RGGI,ETS,Implemented,RGGI
+ETS_RU_Sakhalin,Sakhalin ETS,ETS,Under development,Sakhalin
+ETS_TH,Thailand ETS,ETS,Under consideration,Thailand
+ETS_TR,Türkiye ETS,ETS,Under development,Türkiye
+ETS_UA,Ukraine ETS,ETS,Under development,Ukraine
+ETS_UK,UK ETS,ETS,Implemented,United Kingdom
+ETS_US_CO,Colorado GHG crediting trading system,ETS,Implemented,Colorado
+ETS_US_California,California CaT,ETS,Implemented,California
+ETS_US_MA,Massachusetts ETS,ETS,Implemented,Massachusetts
+ETS_US_Maryland,Maryland ETS,ETS,Under consideration,Maryland
+ETS_US_NJ,New Jersey ETS,ETS,Under consideration,New Jersey
+ETS_US_NY,New York State ETS,ETS,Under development,New York State
+ETS_US_Oregon,Oregon ETS,ETS,Implemented,Oregon
+ETS_US_PE,Pennsylvania ETS,ETS,Under consideration,Pennsylvania
+ETS_US_VT,Vermont ETS,ETS,Under consideration,Vermont
+ETS_US_Washington,Washington CCA,ETS,Implemented,Washington
+ETS_VN,Viet Nam ETS,ETS,Implemented,Viet Nam
+Tax_AL,Albania carbon tax,Carbon tax,Implemented,Albania
+Tax_AN,Andorra carbon tax,Carbon tax,Implemented,Andorra
+Tax_AR,Argentina carbon tax,Carbon tax,Implemented,Argentina
+Tax_BH,Bahrain carbon tax,Carbon tax,Under consideration,Bahrain
+Tax_BW,Botswana carbon tax,Carbon tax,Under consideration,Botswana
+Tax_CA,Canada federal fuel charge,Carbon tax,Abolished,Canada
+Tax_CAT,Catalonia carbon tax,Carbon tax,Under consideration,Catalonia
+Tax_CA_Alberta,Alberta carbon tax,Carbon tax,Abolished,Alberta
+Tax_CA_BC,BC carbon tax,Carbon tax,Abolished,British Columbia
+Tax_CA_NB,New Brunswick carbon tax,Carbon tax,Abolished,New Brunswick
+Tax_CA_NL,Newfoundland and Labrador carbon tax,Carbon tax,Abolished,Newfoundland and Labrador
+Tax_CA_NT,Northwest Territories carbon tax,Carbon tax,Abolished,Northwest Territories
+Tax_CA_PE,Prince Edward Island carbon tax,Carbon tax,Abolished,Prince Edward Island
+Tax_CD,Côte d’Ivoire carbon tax,Carbon tax,Under consideration,Côte d’Ivoire
+Tax_CH,Switzerland carbon tax,Carbon tax,Implemented,Switzerland
+Tax_CL,Chile carbon tax,Carbon tax,Implemented,Chile
+Tax_CN_Taiwan,"Taiwan, China carbon fee",Carbon tax,Implemented,"Taiwan, China"
+Tax_CO,Colombia carbon tax,Carbon tax,Implemented,Colombia
+Tax_DK,Denmark carbon tax,Carbon tax,Implemented,Denmark
+Tax_EE,Estonia carbon tax,Carbon tax,Implemented,Estonia
+Tax_ES,Spain carbon tax,Carbon tax,Implemented,Spain
+Tax_FI,Finland carbon tax,Carbon tax,Implemented,Finland
+Tax_FR,France carbon tax,Carbon tax,Implemented,France
+Tax_GY,Guyana carbon tax,Carbon tax,Under consideration,Guyana
+Tax_HU,Hungary carbon tax,Carbon tax,Implemented,Hungary
+Tax_ID,Indonesia carbon tax,Carbon tax,Under development,Indonesia
+Tax_IE,Ireland carbon tax,Carbon tax,Implemented,Ireland
+Tax_IL,Israel carbon tax,Carbon tax,Implemented,Israel
+Tax_IS,Iceland carbon tax,Carbon tax,Implemented,Iceland
+Tax_JP,Japan carbon tax,Carbon tax,Implemented,Japan
+Tax_KE,Kenya carbon tax,Carbon tax,Under consideration,Kenya
+Tax_LI,Liechtenstein carbon tax,Carbon tax,Implemented,Liechtenstein
+Tax_LT,Latvia carbon Tax,Carbon tax,Implemented,Latvia
+Tax_LU,Luxembourg carbon tax,Carbon tax,Implemented,Luxembourg
+Tax_MA,Morocco carbon tax,Carbon tax,Under consideration,Morocco
+Tax_MR,Mauritania carbon tax,Carbon tax,Implemented,Mauritania
+Tax_MX,Mexico carbon tax,Carbon tax,Implemented,Mexico
+Tax_MX_BC,Baja California carbon tax,Carbon tax,Abolished,Baja California
+Tax_MX_Colima,Colima carbon tax,Carbon tax,Implemented,Colima
+Tax_MX_Durango,Durango carbon tax,Carbon tax,Implemented,Durango
+Tax_MX_Guanajuato,Guanajuato carbon tax,Carbon tax,Implemented,Guanajuato
+Tax_MX_JA,Jalisco carbon tax,Carbon tax,Under consideration,Jalisco
+Tax_MX_MC,Mexico City carbon tax,Carbon tax,Implemented,Mexico City
+Tax_MX_MO,Morelos carbon tax,Carbon tax,Implemented,Morelos
+Tax_MX_Queretaro,Queretaro carbon tax,Carbon tax,Implemented,Queretaro
+Tax_MX_SLP,San Luis Potosí carbon tax,Carbon tax,Implemented,San Luis Potosí
+Tax_MX_SoMexico,State of Mexico carbon tax,Carbon tax,Implemented,State of Mexico
+Tax_MX_TA,Tamaulipas carbon tax,Carbon tax,Implemented,Tamaulipas
+Tax_MX_Yucatan,Yucatan carbon tax,Carbon tax,Implemented,Yucatan
+Tax_MX_ZA,Zacatecas carbon tax,Carbon tax,Implemented,Zacatecas
+Tax_MY,Malaysia carbon tax,Carbon tax,Under development,Malaysia
+Tax_NG,Nigeria carbon tax,Carbon tax,Implemented,Nigeria
+Tax_NL,Netherlands carbon tax,Carbon tax,Implemented,Netherlands
+Tax_NO,Norway carbon tax,Carbon tax,Implemented,Norway
+Tax_NZ,New Zealand carbon tax,Carbon tax,Under consideration,New Zealand
+Tax_PL,Poland carbon tax,Carbon tax,Implemented,Poland
+Tax_PT,Portugal carbon tax,Carbon tax,Implemented,Portugal
+Tax_PY,Paraguay carbon tax,Carbon tax,Under consideration,Paraguay
+Tax_RS,Serbia carbon tax,Carbon tax,Implemented,Serbia
+Tax_SE,Sweden carbon tax,Carbon tax,Implemented,Sweden
+Tax_SG,Singapore carbon tax,Carbon tax,Implemented,Singapore
+Tax_SL,Slovenia carbon tax,Carbon tax,Implemented,Slovenia
+Tax_SN,Senegal carbon tax,Carbon tax,Under consideration,Senegal
+Tax_TH,Thailand carbon tax,Carbon tax,Under development,Thailand
+Tax_UA,Ukraine carbon tax,Carbon tax,Implemented,Ukraine
+Tax_UK,UK Carbon Price Support,Carbon tax,Implemented,United Kingdom
+Tax_US_HI,Hawaii carbon tax,Carbon tax,Under consideration,Hawaii
+Tax_US_Minneapolis,Minneapolis carbon tax,Carbon tax,Implemented,Minneapolis
+Tax_UY,Uruguay CO2 tax,Carbon tax,Implemented,Uruguay
+Tax_ZA,South Africa carbon tax,Carbon tax,Implemented,South Africa
+UND_BN,Brunei Darussalam Undecided,Undefined,Under consideration,Brunei Darussalam
