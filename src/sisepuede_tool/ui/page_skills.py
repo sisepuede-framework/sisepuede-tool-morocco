@@ -38,7 +38,7 @@ ALL = ""  # a transformation picker's "all transformations"
 BOTH = "both"
 MEASURE_KEYS = {sk.CURRENT: "current", sk.DEMAND: "demand"}
 MEASURE_COLORS = dict(zip(sk.MEASURES, rc.SHARE_COLORS))  # each measure keeps its colour when shown alone
-PATHWAY = "LEP"  # the only pathway shown (the workbook also has NDC)
+PATHWAY = "LTS"  # the pathway of the jobs over time export (its only one)
 COLUMN_CHARS = 42  # a heatmap column's name is cut after this (the whole name on hover)
 
 # the transformation pickers: input id -> (table, label of "all" or None)

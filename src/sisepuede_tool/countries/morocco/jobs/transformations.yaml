@@ -36,6 +36,7 @@
 "Recycling": {code: "TFR:WASO:INC_RECYCLING"}
 "Reduce N2O": {code: "TFR:IPPU:DEC_N2O"}
 "Reduce PFCs": {code: "TFR:IPPU:DEC_PFCS"}
+"Reduce other F-gases": {code: "TFR:IPPU:DEC_OTHER_FCS"}
 "Reforestation": {code: "TFR:LNDU:INC_REFORESTATION"}
 "Septic compliance": {code: "TFR:TRWW:INC_COMPLIANCE_SEPTIC"}
 "Silvopasture": {code: "TFR:LNDU:INC_SILVOPASTURE"}

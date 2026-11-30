@@ -74,7 +74,7 @@ def test_names_as_the_pathways_page():
     assert sk.transformation_name("TFR:FGTV:DEC_LEAKS", "en") == "Reduce leaks"
     assert sk.transformation_name("TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV", "en") == "Renewable electricity target: Solar PV"
     assert sk.transformation_name("TFR:ENTC:TARGET_RENEWABLE_ELEC|Solar PV", "fr", short=True) == "Solaire photovoltaïque"
-    choices = sk.choices(sk.transformations(DATA, "over_time"), "en", {"": "All"})
+    choices = sk.choices(sk.transformations(DATA, "io"), "en", {"": "All"})
     assert list(choices)[:2] == ["", "Agriculture"]  # then by subsector
     # the two "Increase biogas capture" stay apart, each under its subsector
     assert "TFR:WASO:INC_CAPTURE_BIOGAS" in choices["Solid waste"] and "TFR:TRWW:INC_CAPTURE_BIOGAS" in choices["Wastewater treatment"]
@@ -84,9 +84,11 @@ def test_names_as_the_pathways_page():
 def test_jobs_over_time_reproduce_the_workbook():
     d = sk.jobs_over_time(DATA["over_time"])
     total = d.groupby(["pathway", "year"])["value"].sum()
-    assert round(total[("LEP", 2046)]) == 396884 and total[("NDC", 2030)] < 0  # the workbook's chart
+    # jobs_over_time_detailed.csv (2026-11-29): LTS only, the most jobs in 2035
+    assert set(d["pathway"]) == {"LTS"} and total.idxmax() == ("LTS", 2035)
+    assert round(total[("LTS", 2035)]) == 107997 and round(total[("LTS", 2050)]) == 78823
     one = sk.jobs_over_time(DATA["over_time"], "TFR:TRNS:SHIFT_FUEL_RAIL")
-    raw = DATA["over_time"][DATA["over_time"][sk.OT_TRANSFORMATION] == "TRNS: Electrify rail"]
+    raw = DATA["over_time"][DATA["over_time"][sk.OT_TRANSFORMATION] == "Rail electrification"]
     assert one["value"].sum() == pytest.approx(raw[sk.OT_VALUE].sum())
 
 
@@ -178,16 +180,16 @@ def test_all_occupations_are_the_average_of_the_transformations():
 
 @needs_data
 def test_jobs_over_time_of_one_pathway():
-    d = sk.jobs_over_time(DATA["over_time"], pathway="LEP")
-    assert set(d["pathway"]) == {"LEP"}
+    d = sk.jobs_over_time(DATA["over_time"], pathway="LTS")
+    assert set(d["pathway"]) == {"LTS"}
 
 
 @needs_data
 def test_jobs_over_time_years_picked():
     years = sk.years(DATA["over_time"])
-    d = sk.jobs_over_time(DATA["over_time"], pathway="LEP", first=2030, last=2040)
+    d = sk.jobs_over_time(DATA["over_time"], pathway="LTS", first=2030, last=2040)
     assert sorted(d["year"].unique()) == [y for y in years if 2030 <= y <= 2040]
-    whole = sk.jobs_over_time(DATA["over_time"], pathway="LEP")
+    whole = sk.jobs_over_time(DATA["over_time"], pathway="LTS")
     assert d.equals(whole[whole["year"].between(2030, 2040)].reset_index(drop=True))
 
 

@@ -11,8 +11,8 @@ Tableau's crosstab download saves them (tab-separated UTF-16):
 - jobs_per_musd_by_transformation.csv: Economic Sector, Ssp Sector, Column
   Label (the transformation; electricity split by generation technology),
   Jobs Per Musd (total jobs, direct and indirect, from the input-output model)
-- jobs_over_time_by_transformation.csv: Column Label, Pathway (NDC, LEP),
-  Year, Economic Sector, Total Jobs
+- jobs_over_time_detailed.csv: column_label, Pathway (LTS), Year,
+  economic_sector, total_jobs (its other columns are not shown)
 - occupations_by_transformation.csv: Transformation Label, Occupation Label,
   Measure Names, Measure Values (shares, 0-1)
 - skills_by_transformation.csv: Transformation Label, Domain, Element Name,
@@ -47,7 +47,7 @@ CROSSWALK_FILE = jobs_service.JOBS_DIR / "transformations.yaml"
 
 FILES = {
     "io": "jobs_per_musd_by_transformation.csv",
-    "over_time": "jobs_over_time_by_transformation.csv",
+    "over_time": "jobs_over_time_detailed.csv",
     "occupations": "occupations_by_transformation.csv",
     "skills": "skills_by_transformation.csv",
 }
@@ -61,11 +61,11 @@ IO_TRANSFORMATION = "Column Label"
 IO_VALUE = "Jobs Per Musd"
 
 # jobs over time
-OT_TRANSFORMATION = "Column Label"
+OT_TRANSFORMATION = "column_label"
 OT_PATHWAY = "Pathway"
 OT_YEAR = "Year"
-OT_SECTOR = "Economic Sector"
-OT_VALUE = "Total Jobs"
+OT_SECTOR = "economic_sector"
+OT_VALUE = "total_jobs"
 
 # occupations and skills tables
 TRANSFORMATION = "Transformation Label"
