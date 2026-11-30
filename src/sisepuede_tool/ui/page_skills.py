@@ -13,7 +13,7 @@ and lists them by subsector. Charts, as the workbook:
   sector, by subsector within it; the renewable electricity target by
   generation technology), values optional, with each transformation's total;
 - jobs by year and economic sector, LEP only (the workbook also has NDC),
-  for one transformation or all of them;
+  for one transformation or all of them, the years picked on its slider;
 - occupations of one transformation, the shares as the export gives them, or
   of all of them, their average; or the difference between them (2050 demand
   minus 2014 workforce, percentage points); both in the order of that gap;
@@ -64,6 +64,15 @@ def _picker(data, picker: str) -> ui.Tag:
     return ui.input_select(picker, i18n.t("skills.transformation"), _choices(data, picker), width="600px")
 
 
+def _years_slider(data):
+    """The jobs over time chart's years, all of them at first (none without that table)."""
+    if "over_time" not in data:
+        return None
+    years = sk.years(data["over_time"])
+    return ui.input_slider("ot_years", i18n.t("results.years"), years[0], years[-1], (years[0], years[-1]),
+                           step=1, sep="", ticks=False, width="260px")
+
+
 def _controls(*items) -> ui.Tag:
     return ui.div(*items, class_="res-controls skills-controls")
 
@@ -95,7 +104,7 @@ def page_skills_ui():
         ),
         ui.div(
             _head("over_time_chart", "over_time", "over_time_tip", "unit_jobs"),
-            _controls(_picker(data, "ot_transformation")),
+            _controls(_picker(data, "ot_transformation"), _years_slider(data)),
             output_widget("over_time_chart"),
             class_="box",
         ),
@@ -192,7 +201,8 @@ def page_skills_server(input, output, session, state: AppState):
         if (empty := _missing("over_time")) is not None:
             return empty
         lang = state.lang()
-        d = sk.jobs_over_time(data["over_time"], _picked("ot_transformation"), PATHWAY)
+        first, last = (int(y) for y in input.ot_years())
+        d = sk.jobs_over_time(data["over_time"], _picked("ot_transformation"), PATHWAY, first, last)
         if d.empty:
             return rc.empty_figure(_t("empty"), height=260)
         grid = {"": {PATHWAY: d}}

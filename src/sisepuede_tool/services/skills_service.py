@@ -5,7 +5,8 @@ occupation, and of each skill or knowledge, in the current workforce and in
 the workforce a transformation demands.
 
 The tables are the Tableau exports of the jobs workbook, kept as they are, in
-the country's jobs/data (country.yaml `jobs`):
+the country's jobs/data (country.yaml `jobs`), comma-separated UTF-8 or as
+Tableau's crosstab download saves them (tab-separated UTF-16):
 
 - jobs_per_musd_by_transformation.csv: Economic Sector, Ssp Sector, Column
   Label (the transformation; electricity split by generation technology),
@@ -101,6 +102,19 @@ def key(label: str) -> str:
     return f"{entry['code']}|{entry['technology']}" if entry.get("technology") else entry["code"]
 
 
+def read_export(path: Union[str, pathlib.Path]) -> pd.DataFrame:
+    """A Tableau export as it is: comma-separated UTF-8, or tab-separated
+    UTF-16 (Tableau's crosstab download, which starts with a byte-order mark)."""
+    path = pathlib.Path(path)
+    with open(path, "rb") as f:
+        start = f.read(2)
+    if start in (b"\xff\xfe", b"\xfe\xff"):
+        return pd.read_csv(path, encoding="utf-16", sep="\t")
+    with open(path, encoding="utf-8-sig") as f:
+        first = f.readline()
+    return pd.read_csv(path, encoding="utf-8-sig", sep="\t" if "\t" in first else ",")
+
+
 @functools.lru_cache(maxsize=1)
 def load(data_dir: Union[str, pathlib.Path] = DATA_DIR) -> Dict[str, pd.DataFrame]:
     """The tables in `data_dir` (keys of FILES; missing files left out), each
@@ -109,7 +123,7 @@ def load(data_dir: Union[str, pathlib.Path] = DATA_DIR) -> Dict[str, pd.DataFram
     out = {}
     for k, f in FILES.items():
         if (data_dir / f).exists():
-            df = pd.read_csv(data_dir / f)
+            df = read_export(data_dir / f)
             df[KEY] = df[LABEL_COLUMNS[k]].map(key)
             out[k] = df
     return out
@@ -255,12 +269,23 @@ def shares(df: pd.DataFrame, item: str, transformation: Optional[str] = None, do
     return wide.sort_values([last] + [m for m in measures if m != last], ascending=False)
 
 
-def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathway: Optional[str] = None) -> pd.DataFrame:
+def years(df: pd.DataFrame) -> List[int]:
+    """The years of the jobs over time table, in order."""
+    return sorted(int(y) for y in df[OT_YEAR].unique())
+
+
+def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathway: Optional[str] = None,
+                   first: Optional[int] = None, last: Optional[int] = None) -> pd.DataFrame:
     """Jobs by pathway, year and economic sector ([pathway, year, series,
     value]) of one transformation (a key()), or all added up (None); of one
-    pathway (`pathway`, as the data names it) or all."""
+    pathway (`pathway`, as the data names it) or all; the years `first` to
+    `last` (both included; None: from the first, to the last)."""
     d = df if transformation is None else df[df[KEY] == transformation]
     if pathway is not None:
         d = d[d[OT_PATHWAY] == pathway]
+    if first is not None:
+        d = d[d[OT_YEAR] >= first]
+    if last is not None:
+        d = d[d[OT_YEAR] <= last]
     out = d.groupby([OT_PATHWAY, OT_YEAR, OT_SECTOR], as_index=False)[OT_VALUE].sum()
     return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", OT_SECTOR: "series", OT_VALUE: "value"})

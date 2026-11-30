@@ -16,11 +16,13 @@ needs_data = pytest.mark.skipif(set(DATA) != set(sk.FILES), reason="the country 
 
 @needs_data
 def test_skills_reproduce_the_workbook():
-    # the jobs workbook, all transformations, "Skills - essential" (percent of total)
+    # the jobs workbook, all transformations, "Skills - essential" (percent of
+    # total), from the export of 2026-11-29 (the one before, from the workbook
+    # view: Critical Thinking 12.40 / 17.10)
     wide = sk.shares(DATA["skills"], sk.ELEMENT, None, "Skills - essential", of_total=True)
     got = (wide * 100).round(2)
-    expected = {"Critical Thinking": (12.40, 17.10), "Monitoring": (12.03, 16.75), "Writing": (9.90, 15.61),
-                "Science": (2.45, 8.07), "Speaking": (12.76, 5.17), "Mathematics": (7.52, 3.61)}
+    expected = {"Critical Thinking": (12.40, 19.13), "Monitoring": (12.06, 17.30), "Writing": (9.87, 16.66),
+                "Science": (2.60, 8.88), "Speaking": (12.71, 3.89), "Mathematics": (7.51, 3.79)}
     for element, (current, demand) in expected.items():
         assert got.loc[element, sk.CURRENT] == current and got.loc[element, sk.DEMAND] == demand, element
     assert list(wide.index[:3]) == ["Critical Thinking", "Monitoring", "Writing"]  # largest 2050 share first
@@ -178,6 +180,23 @@ def test_all_occupations_are_the_average_of_the_transformations():
 def test_jobs_over_time_of_one_pathway():
     d = sk.jobs_over_time(DATA["over_time"], pathway="LEP")
     assert set(d["pathway"]) == {"LEP"}
+
+
+@needs_data
+def test_jobs_over_time_years_picked():
+    years = sk.years(DATA["over_time"])
+    d = sk.jobs_over_time(DATA["over_time"], pathway="LEP", first=2030, last=2040)
+    assert sorted(d["year"].unique()) == [y for y in years if 2030 <= y <= 2040]
+    whole = sk.jobs_over_time(DATA["over_time"], pathway="LEP")
+    assert d.equals(whole[whole["year"].between(2030, 2040)].reset_index(drop=True))
+
+
+def test_read_export_reads_both_tableau_formats(tmp_path):
+    df = pd.DataFrame({"Transformation Label": ["Heat pumps", "Réforestation"], "Measure Values": [0.25, 0.5]})
+    df.to_csv(tmp_path / "comma.csv", index=False)
+    df.to_csv(tmp_path / "crosstab.csv", index=False, sep="\t", encoding="utf-16")  # Tableau's crosstab download
+    for f in ("comma.csv", "crosstab.csv"):
+        pd.testing.assert_frame_equal(sk.read_export(tmp_path / f), df)
 
 
 @needs_data
