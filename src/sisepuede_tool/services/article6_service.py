@@ -36,7 +36,7 @@ from sisepuede_tool import config
 DELIM_SSP_FIELDS = "|"
 FIELD_GROUP = "emission_grouping"
 FIELD_SSP_FIELDS = "sisepuede_fields"
-FIELD_TARGET = "target_mt_co2e_ndc2"
+FIELD_TARGET = "target_mt_co2e"
 FIELD_PRICE = "price_mm_usd_carbon_per_mt"
 
 # the country's files and parameters (country.yaml `article6`)
@@ -196,17 +196,27 @@ def credit_estimate(df_output: pd.DataFrame, model_attributes, ref: Optional[Dic
     groupings, targets, prices = ref["groupings"], ref["targets"], ref["prices"]
     keys = [tp.field_year, m._FIELD_EMISSION_GROUPING]
 
-    diff = m.get_emissions_from_target_years(df_output, groupings, targets, m._FIELD_VALUE_NDC2, model_attributes, tp)
-    value = m.get_credit_estimate(df_output, prices, groupings, targets, m._FIELD_VALUE_NDC2, model_attributes, tp)
+
+    diff = m.get_emissions_from_target_years(df_output, groupings, targets, None, "model", model_attributes, tp, )
+    grouping_target_ssp = m.EmissionGroupingTarget(
+        targets,
+        groupings,
+        model_attributes,
+        "model",
+    )
+
+    value = m.get_credit_estimate(df_output, prices, grouping_target_ssp, )
     tradeable = m.get_credit_estimate_from_diff(diff, prices.assign(**{m._FIELD_PRICE_CARBON: 1.0}), tp)
+    field_ndc_target = m.get_field_emission_target("model", model_attributes, )
 
     df = (
-        diff.rename(columns={"emission_total_co2e": "emissions", m._FIELD_VALUE_NDC2: "target", m._FIELD_EMISSION_DIFF: "diff"})
+        diff.rename(columns={"emission_total_co2e": "emissions", field_ndc_target: "target", m._FIELD_EMISSION_DIFF: "diff"})
         .merge(prices.rename(columns={m._FIELD_PRICE_CARBON: "price"})[[tp.field_year, "price"]], on=tp.field_year, how="left")
         .merge(tradeable.rename(columns={m._FIELD_CREDIT_VALUE: "credits_mt"}), on=keys, how="left")
         .merge(value.rename(columns={m._FIELD_CREDIT_VALUE: "value_musd"}), on=keys, how="left")
         .rename(columns={tp.field_year: "year"})
     )
+
     # a group without a target (NaN) has no credits
     df[["credits_mt", "value_musd"]] = df[["credits_mt", "value_musd"]].fillna(0.0)
     df["modelled"] = (df["emissions"] != 0) | (df["target"].fillna(0) == 0)
@@ -231,7 +241,7 @@ def emissions_by_year(df_output: pd.DataFrame, model_attributes, ref: Optional[D
         [(y, g, 0.0) for y in years for g in _target_groups(ref["targets"])],
         columns=[tp.field_year, FIELD_GROUP, m._FIELD_VALUE_NDC2],
     )
-    em = m.get_emissions_from_target_years(df_output, ref["groupings"], every_year, m._FIELD_VALUE_NDC2, model_attributes, tp)
+    em = m.get_emissions_from_target_years(df_output, ref["groupings"], every_year, m._FIELD_VALUE_NDC2, "model", model_attributes, tp, )
     out = em.groupby(tp.field_year)["emission_total_co2e"].sum()
     out.index = out.index.astype(int)
     return out

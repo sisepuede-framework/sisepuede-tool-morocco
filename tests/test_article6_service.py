@@ -25,7 +25,7 @@ def _ref():
             }
         ),
         "targets": pd.DataFrame(
-            {"year": [2030, 2030, 2035, 2035], "emission_grouping": ["Energy", "Waste", "Energy", "Waste"], "target_mt_co2e_ndc2": [100.0, 10.0, 90.0, 10.0]}
+            {"year": [2030, 2030, 2035, 2035], "emission_grouping": ["Energy", "Waste", "Energy", "Waste"], "target_mt_co2e": [100.0, 10.0, 90.0, 10.0]}
         ),
         "prices": pd.DataFrame({"year": [2030, 2035], "price_mm_usd_carbon_per_mt": [10.0, 20.0]}),
     }
@@ -113,7 +113,7 @@ def test_headline_years_are_the_milestones():
 
 def test_emissions_by_year_sums_the_groups_with_a_target(model_attributes):
     ref = _ref()
-    ref["targets"].loc[ref["targets"]["emission_grouping"] == "Waste", "target_mt_co2e_ndc2"] = float("nan")
+    ref["targets"].loc[ref["targets"]["emission_grouping"] == "Waste", "target_mt_co2e"] = float("nan")
     s = a6.emissions_by_year(_output(), model_attributes, ref)
     assert list(s.index) == [2029, 2030, 2035]  # every year of the run, not only the target years
     assert s.to_dict() == {2029: 100.0, 2030: 90.0, 2035: 80.0}  # Energy only: Waste has no target
@@ -199,7 +199,7 @@ def test_without_targets_the_reference_has_no_target_years():
     if a6.HAS_TARGETS:
         pytest.skip("the country has its NDC targets")
     ref = a6.load_reference()
-    assert ref["targets"].empty and list(ref["targets"].columns) == ["year", "emission_grouping", "target_mt_co2e_ndc2"]
+    assert ref["targets"].empty and list(ref["targets"].columns) == ["year", "emission_grouping", "target_mt_co2e"]
     assert a6.target_years(ref["targets"]) == []
     assert not a6.load_ranked().empty  # the ranked charts still have their files
 
