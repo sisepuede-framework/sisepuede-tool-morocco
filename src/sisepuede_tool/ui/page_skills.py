@@ -3,7 +3,7 @@ million USD invested, by economic sector; the jobs the pathways'
 transformations demand each year; and, for the LEP pathway's
 transformations, the share of each occupation, and of each skill or knowledge
 area, in today's workforce (2014) and in the workforce the transformation
-demands (2050).
+demands (2035).
 
 The numbers are static: services/skills_service.py reads the jobs workbook's
 Tableau exports in countries/<country>/jobs/data. Every chart names the
@@ -15,7 +15,7 @@ and lists them by subsector. Charts, as the workbook:
 - jobs by year and economic sector, LEP only (the workbook also has NDC),
   for one transformation or all of them, the years picked on its slider;
 - occupations of one transformation, the shares as the export gives them, or
-  of all of them, their average; or the difference between them (2050 demand
+  of all of them, their average; or the difference between them (2035 demand
   minus 2014 workforce, percentage points); both in the order of that gap;
 - skills of one domain (knowledge, essential or transferable skills), for one
   transformation or all of them added up, each as a percent of the domain's
@@ -231,7 +231,7 @@ def page_skills_server(input, output, session, state: AppState):
         wide = sk.shares(data["occupations"], sk.OCCUPATION, _picked("occ_transformation"), mean=True)
         if wide.empty:
             return rc.empty_figure(_t("empty"), height=260)
-        # both views in the order of the gap, modelled demand (2050) minus
+        # both views in the order of the gap, modelled demand (2035) minus
         # current workforce (2014), largest gain first
         diff = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
         if input.occ_view() == "difference":

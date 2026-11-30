@@ -77,7 +77,9 @@ VALUE = "Measure Values"
 
 LABEL_COLUMNS = {"io": IO_TRANSFORMATION, "over_time": OT_TRANSFORMATION, "occupations": TRANSFORMATION, "skills": TRANSFORMATION}
 
-# the two measures, in the order the bars are drawn (current first)
+# the two measures, in the order the bars are drawn (current first), as the
+# exports name them; the modelled demand is for 2035, although its name says
+# 2050 (the page says 2035: i18n skills.measures)
 CURRENT = "Share of current force [2014]"
 DEMAND = "Share of modeled demand [2050]"
 MEASURES = (CURRENT, DEMAND)
