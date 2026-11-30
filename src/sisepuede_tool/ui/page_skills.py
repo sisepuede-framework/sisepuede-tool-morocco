@@ -15,7 +15,8 @@ and lists them by subsector. Charts, as the workbook:
 - jobs by year and economic sector, LEP only (the workbook also has NDC),
   for one transformation or all of them;
 - occupations of one transformation, the shares as the export gives them, or
-  of all of them, their average;
+  of all of them, their average; or the difference between them (2050 demand
+  minus 2014 workforce, percentage points);
 - skills of one domain (knowledge, essential or transferable skills), for one
   transformation or all of them added up, each as a percent of the domain's
   total (the workbook's percent of total), either measure or both.
@@ -100,7 +101,15 @@ def page_skills_ui():
         ),
         ui.div(
             _head("occupation_chart", "occupations", "occupations_tip", "unit_occupations"),
-            _controls(_picker(data, "occ_transformation")),
+            _controls(
+                _picker(data, "occ_transformation"),
+                ui.div(
+                    ui.input_radio_buttons("occ_view", i18n.t("skills.view"),
+                                           {"shares": i18n.t("skills.view_shares"), "difference": i18n.t("skills.view_difference")},
+                                           selected="shares", inline=True),
+                    class_="seg",
+                ),
+            ),
             output_widget("occupation_chart"),
             class_="box",
         ),
@@ -212,6 +221,11 @@ def page_skills_server(input, output, session, state: AppState):
         wide = sk.shares(data["occupations"], sk.OCCUPATION, _picked("occ_transformation"), mean=True)
         if wide.empty:
             return rc.empty_figure(_t("empty"), height=260)
+        if input.occ_view() == "difference":
+            # modelled demand (2050) minus current workforce (2014), largest gain first
+            diff = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False)
+            return rc.share_difference_bars(diff, _labels("occupation_names", diff.index), _t("difference_axis"), _t("difference_hover"),
+                                            colors=tuple(MEASURE_COLORS[m] for m in sk.MEASURES))
         return rc.share_bars(wide, _labels("occupation_names", wide.index), _measure_labels(), MEASURE_COLORS)
 
     @render_plotly

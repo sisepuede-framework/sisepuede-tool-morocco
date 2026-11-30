@@ -1368,6 +1368,39 @@ def share_bars(
     return fig
 
 
+def share_difference_bars(
+    diff: pd.Series,
+    item_labels: Dict[str, str],
+    axis_title: str,
+    hover_name: str,
+    colors: Tuple[str, str] = SHARE_COLORS,
+) -> go.Figure:
+    """The difference between two shares (`diff`, 0-1, e.g. modelled demand
+    2050 minus current workforce 2014), a horizontal bar per item in `diff`'s
+    order (first at the top), labelled in percentage points ("+7.0 pp", one
+    line). Above zero in colors[1] (the second measure's colour: it needs more
+    than the first has), below in colors[0]."""
+    items = list(diff.index)
+    v = diff.to_numpy(float) * 100
+    ylab = [item_labels.get(i, i) for i in items]
+    fig = go.Figure(go.Bar(
+        y=ylab, x=v, orientation="h", marker_color=[colors[1] if x >= 0 else colors[0] for x in v],
+        text=[f"{x:+.1f} pp".replace("-", "−") for x in v], textposition="outside", cliponaxis=False,
+        textfont=dict(family=MONO, size=fs(13), color=TEXT), customdata=ylab,
+        hovertemplate="%{customdata}<br>" + hover_name + ": %{x:+.2f} pp<extra></extra>",
+    ))
+    lo, hi = (float(np.nanmin(v)), float(np.nanmax(v))) if len(v) else (0.0, 0.0)
+    pad = 0.18 * max(hi - min(lo, 0.0), max(hi, 0.0) - lo, 1.0)
+    fig = _base_layout(fig, max(220, 30 * len(items) + 90), legend=False)
+    fig.update_xaxes(title_text=axis_title, title_font=dict(size=fs(12.5), color=LABEL), range=[min(lo, 0.0) - pad, max(hi, 0.0) + pad],
+                     ticksuffix=" pp", showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor=NET, zerolinewidth=1.2,
+                     tickfont=dict(family=MONO, size=fs(12), color=LABEL))
+    fig.update_yaxes(autorange="reversed", showgrid=False, zeroline=False, automargin=True, ticks="",
+                     tickfont=dict(family=FONT, size=fs(14), color=TEXT))
+    fig.update_layout(bargap=0.3, hovermode="closest", margin=dict(t=16))
+    return fig
+
+
 def io_heatmap(
     table: pd.DataFrame,
     rows: List[str],
