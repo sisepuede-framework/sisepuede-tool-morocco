@@ -78,7 +78,7 @@ nav:
     label: "Empleos"
   skills:
     label: "Empleos y habilidades"
-    description: "Empleos que demanda cada transformación por millón de USD invertido, y las ocupaciones y habilidades de las transformaciones del LEP frente a la fuerza laboral actual."
+    description: "Empleos que demanda cada transformación por millón de USD invertido, y las ocupaciones y habilidades de las transformaciones LEDS frente a la fuerza laboral actual."
   fiscal_policies:
     label: "Políticas fiscales"
     description: "Hasta dónde llegan por sí solas las políticas fiscales de CPAT hacia la trayectoria, cuánto cuestan, quién paga y su efecto en la economía, los hogares y la salud (demostrativo)."

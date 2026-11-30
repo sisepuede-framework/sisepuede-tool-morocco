@@ -78,7 +78,7 @@ nav:
     label: "Emplois"
   skills:
     label: "Emplois et compétences"
-    description: "Emplois que demande chaque transformation par million d'USD investi, et les métiers et compétences des transformations du LEP par rapport à la main-d'œuvre actuelle."
+    description: "Emplois que demande chaque transformation par million d'USD investi, et les métiers et compétences des transformations LEDS par rapport à la main-d'œuvre actuelle."
   fiscal_policies:
     label: "Politiques fiscales"
     description: "Jusqu'où les politiques fiscales de CPAT mènent seules vers la trajectoire, ce qu'elles coûtent, qui paie, et leur effet sur l'économie, les ménages et la santé (démonstratif)."

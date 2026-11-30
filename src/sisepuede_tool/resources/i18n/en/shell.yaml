@@ -79,7 +79,7 @@ nav:
     label: "Jobs"
   skills:
     label: "Jobs & skills"
-    description: "Jobs each transformation demands per million USD invested, and the occupations and skills of the LEP's transformations compared with today's workforce."
+    description: "Jobs each transformation demands per million USD invested, and the occupations and skills of the LEDS transformations compared with today's workforce."
   fiscal_policies:
     label: "Fiscal policies"
     description: "How far CPAT's fiscal policies go toward the pathway on their own, what they cost, who pays, and their effect on the economy, households and health (demonstrative)."

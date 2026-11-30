@@ -1,6 +1,6 @@
 """Jobs & skills page (results): the jobs each transformation demands per
 million USD invested, by economic sector; the jobs the pathways'
-transformations demand each year; and, for the LEP pathway's
+transformations demand each year; and, for the LEDS pathway's
 transformations, the share of each occupation, and of each skill or knowledge
 area, in today's workforce (2014) and in the workforce the transformation
 demands (2035).
@@ -12,7 +12,7 @@ and lists them by subsector. Charts, as the workbook:
 - jobs per million USD by economic sector and transformation (under their
   sector, by subsector within it; the renewable electricity target by
   generation technology), values optional, with each transformation's total;
-- jobs by year and economic sector, LEP only (the workbook also has NDC),
+- jobs by year and economic sector, the LEDS pathway (LTS in the export),
   for one transformation or all of them, the years picked on its slider;
 - occupations of one transformation, the shares as the export gives them, or
   of all of them, their average; or the difference between them (2035 demand
@@ -39,6 +39,7 @@ BOTH = "both"
 MEASURE_KEYS = {sk.CURRENT: "current", sk.DEMAND: "demand"}
 MEASURE_COLORS = dict(zip(sk.MEASURES, rc.SHARE_COLORS))  # each measure keeps its colour when shown alone
 PATHWAY = "LTS"  # the pathway of the jobs over time export (its only one)
+PATHWAY_LABEL = "LEDS"  # its name on the chart (Morocco's pathway)
 COLUMN_CHARS = 42  # a heatmap column's name is cut after this (the whole name on hover)
 
 # the transformation pickers: input id -> (table, label of "all" or None)
@@ -205,7 +206,7 @@ def page_skills_server(input, output, session, state: AppState):
         d = sk.jobs_over_time(data["over_time"], _picked("ot_transformation"), PATHWAY, first, last)
         if d.empty:
             return rc.empty_figure(_t("empty"), height=260)
-        grid = {"": {PATHWAY: d}}
+        grid = {"": {PATHWAY_LABEL: d}}
         order = [s for s in SECTOR_COLORS if s in set(d["series"])] + sorted(set(d["series"]) - set(SECTOR_COLORS))
         fig = rc.jobs_bars(grid, SECTOR_COLORS, order, _t("unit_jobs"), labels={s: sector_name(s, lang) for s in order}, height=560,
                            lang=lang)
