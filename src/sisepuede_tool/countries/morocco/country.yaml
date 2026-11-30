@@ -90,13 +90,14 @@ sources:
 
 # Article 6 and MAC pages: ssp_modeling/experiments_article_6 of ssp_morocco
 # (James's own runs; refreshed from `sources`), in article6/. The credits are
-# computed by the sisepuede_a6 clone (../sisepuede_a6) from the
+# computed by sisepuede_a6's code (copied into sisepuede_tool/vendor) from the
 # tool's runs, against `targets` (the LEDS pathway's emissions by group, 2026-2070).
 article6:
   dir: article6               # in this folder
   groupings: emission_groupings_example.csv
   targets: ndc_targets_for_a6_demo.csv
-  targets_column: target_mt_co2e   # sisepuede_a6's own files call it target_mt_co2e_ndc2
+  targets_column: target_mt_co2e
+  targets_source: model       # from a model run (the LEDS pathway), not an inventory
   prices: carbon_prices_example.csv
   ranked: temporary_a6_ranked_mac_bar_df.csv
   ranked_aggregate: temporary_a6_ranked_mac_bar_df_all_aggregate.csv

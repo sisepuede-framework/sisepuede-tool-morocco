@@ -6,9 +6,9 @@ pathways made of NDC transformations only are left out
 (article6_service.earns_credits), e.g. the preloaded LEP pathway is shown and
 the NDC pathway is not.
 
-The credits are computed by sisepuede_a6 (ssp_asix.get_credit_estimate, called
-from services/article6_service.py) for each NDC target year and emission group
-in its ref/ files. Shows:
+The credits are computed by sisepuede_a6's code (ssp_asix.get_credit_estimate,
+copied into sisepuede_tool/vendor, called from services/article6_service.py)
+for each target year and emission group in the country's article6/ files. Shows:
 - one tile per pathway: credits (MtCO2e) and their value (million USD) over
   all the target years and in the milestone years (every fifth year);
 - the carbon price used, as a range and average (each year in the ⓘ); in

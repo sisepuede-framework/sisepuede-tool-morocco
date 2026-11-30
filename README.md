@@ -52,19 +52,11 @@ conda activate ssp_biomass_env
 Run `conda env create` from the repo root, because the env file installs `.`
 in editable mode.
 
-The app also needs a clone of
-[`sisepuede_a6`](https://github.com/jcsyme/sisepuede_a6) next to this repo: the
-Article 6 page calls its `ssp_asix.py` from disk (it isn't a pip package), and
-the app does not start without it. The repository is private: ask for access,
-and clone it with your GitHub credentials (SSH shown here):
-
-```bash
-cd ..
-git clone git@github.com:jcsyme/sisepuede_a6.git
-```
-
-To keep it somewhere else, set `SISEPUEDE_A6_DIR` to its path before starting
-the app.
+Nothing else is needed: the app runs from this repo alone. The Article 6
+calculation (`ssp_asix.py` of
+[`sisepuede_a6`](https://github.com/jcsyme/sisepuede_a6)) is copied into
+`src/sisepuede_tool/vendor/`, and its data is in
+`src/sisepuede_tool/countries/morocco/article6/`.
 
 ## Running the app
 
@@ -116,10 +108,11 @@ The *Article 6* tab estimates the credits a country could transfer under
 Article 6 of the Paris Agreement: the emission reductions a pathway achieves
 **beyond its targets**, valued at a carbon price. The app doesn't do the
 calculation itself: for each pathway it calls `get_credit_estimate` from
-[`sisepuede_a6`](https://github.com/jcsyme/sisepuede_a6)
-(`sisepuede_a6/src/ssp_asix.py`), with the app's `ModelAttributes` and a
-`TimePeriods` built from them. Any change to that function changes the app's
-results; `git pull` the clone and restart the app.
+[`sisepuede_a6`](https://github.com/jcsyme/sisepuede_a6)'s `ssp_asix.py`, with
+the app's `ModelAttributes`. That file is copied unchanged into
+`src/sisepuede_tool/vendor/ssp_asix.py` (the commit it comes from, and how to
+update it, are in `src/sisepuede_tool/vendor/README.md`). A new version of the
+file changes the app's results.
 
 The credits are computed for each target year (2026-2070) and each emission
 group (Agriculture, Transportation, IPPU, ...), and valued at the carbon price

@@ -1,5 +1,6 @@
 """Article 6 credit estimate (services/article6_service.py), which calls
-sisepuede_a6 (ssp_asix), on a synthetic output."""
+sisepuede_a6's ssp_asix (copied into sisepuede_tool/vendor), on a synthetic
+output."""
 
 import pandas as pd
 import pytest
@@ -7,9 +8,6 @@ import pytest
 from sisepuede_tool.services import article6_service as a6
 from sisepuede_tool.services import catalog_service
 from sisepuede_tool.services.emissions_service import YEAR_0
-
-pytestmark = pytest.mark.skipif(not a6.A6_MODULE_PATH.exists(), reason=f"sisepuede_a6 not found at {a6.A6_DIR}")
-
 
 @pytest.fixture(scope="module")
 def model_attributes():
@@ -46,9 +44,10 @@ def _output():
 def test_value_is_sisepuede_a6_get_credit_estimate(model_attributes):
     ref = _ref()
     m = a6.asix()
-    expected = m.get_credit_estimate(
-        _output(), ref["prices"], ref["groupings"], ref["targets"], m._FIELD_VALUE_NDC2, model_attributes, a6._time_periods(model_attributes)
-    ).set_index(["year", "emission_grouping"])[m._FIELD_CREDIT_VALUE]
+    field = m.get_field_emission_target(a6.TARGETS_SOURCE, model_attributes)
+    target = m.EmissionGroupingTarget(ref["targets"].rename(columns={a6.FIELD_TARGET: field}), ref["groupings"], model_attributes,
+                                      a6.TARGETS_SOURCE)
+    expected = m.get_credit_estimate(_output(), ref["prices"], target).set_index(["year", "emission_grouping"])[m._FIELD_CREDIT_VALUE]
     est = a6.credit_estimate(_output(), model_attributes, ref).set_index(["year", "emission_grouping"])
     assert sorted(est.index.get_level_values("year").unique()) == [2030, 2035]
     pd.testing.assert_series_equal(est["value_musd"], expected.reindex(est.index), check_names=False)
@@ -70,6 +69,12 @@ def test_groups_without_emissions_are_flagged(model_attributes):
     out["emission_co2e_subsector_total_waso"] = 0.0  # e.g. not modelled in this run
     est = a6.credit_estimate(out, model_attributes, _ref())
     assert a6.not_modelled(est) == ["Waste"]
+
+
+def test_runs_from_this_repo():
+    # the calculation is the copy in sisepuede_tool/vendor, not a clone next to the repo
+    assert a6.asix().__name__ == "sisepuede_tool.vendor.ssp_asix"
+    assert a6.A6_REF_DIR.is_relative_to(a6.config.SISEPUEDE_TOOL_PACKAGE_DIR)
 
 
 def test_shipped_reference_is_consistent():
@@ -146,7 +151,7 @@ def test_shipped_ranked_file_groups_are_known():
 def test_aggregate_file_in_one_group():
     df = a6.load_ranked_aggregate()
     if df.empty:
-        pytest.skip("no sisepuede_a6 clone")
+        pytest.skip("no aggregate ranked file")
     assert list(df.columns) == ["year", a6.FIELD_GROUP, a6.FIELD_KERNEL, "mac", "value_musd"]
     assert set(df[a6.FIELD_GROUP]) == {a6.WHOLE_ECONOMY}
     y = df[df["year"] == 2050]

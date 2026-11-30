@@ -1,19 +1,21 @@
-"""Article 6 credit estimate, computed by the sisepuede_a6 repository.
+"""Article 6 credit estimate, computed by sisepuede_a6's code.
 
 The calculation is not done here: credit_estimate() calls
-ssp_asix.get_credit_estimate() from a local clone of sisepuede_a6
-(https://github.com/jcsyme/sisepuede_a6), so a change to that function changes
-the tool's results. The clone is found at $SISEPUEDE_A6_DIR, or next to this
-repo (../sisepuede_a6) when the variable is not set.
+ssp_asix.get_credit_estimate() of sisepuede_a6
+(https://github.com/jcsyme/sisepuede_a6), copied unchanged into this repo
+(sisepuede_tool/vendor/ssp_asix.py, its commit in vendor/README.md), so the app
+needs nothing outside this repo. A new version of that file changes the tool's
+results.
 
 Reference data, kept in this repo: the country's article6/ folder (country.yaml
-`article6.dir`; Egypt: sisepuede_a6's ref/, Morocco: ssp_morocco's
-experiments_article_6, both refreshed by scripts/update_country_data.py), or the
-clone's ref/ folder for a country without `dir`. A country without NDC targets
-yet (`targets: null`) gets only the ranked files' charts:
+`article6.dir`; Morocco: ssp_morocco's experiments_article_6, refreshed by
+scripts/update_country_data.py). A country without targets yet
+(`targets: null`) gets only the ranked files' charts:
 - emission_groupings_example.csv: emission_grouping, sisepuede_fields
   ("|"-separated output fields summed into the group);
-- ndc_targets_for_a6_demo.csv: year, emission_grouping, target_mt_co2e_ndc2;
+- ndc_targets_for_a6_demo.csv: year, emission_grouping, the target (MtCO2e;
+  column `targets_column`, where they come from `targets_source`: "inventory"
+  or "model", a model run, as ssp_asix.EmissionGroupingTarget takes them);
 - carbon_prices_example.csv: year, price_mm_usd_carbon_per_mt (million USD per
   MtCO2e = USD per tCO2e);
 - temporary_a6_ranked_mac_bar_df.csv (static, sisepuede_a6's own LEP run):
@@ -23,9 +25,8 @@ yet (`targets: null`) gets only the ranked files' charts:
 """
 
 import functools
-import importlib.util
-import os
 import pathlib
+import warnings
 from typing import Dict, Iterable, Optional
 
 import pandas as pd
@@ -41,14 +42,14 @@ FIELD_PRICE = "price_mm_usd_carbon_per_mt"
 
 # the country's files and parameters (country.yaml `article6`)
 _A6 = config.COUNTRY.article6
+# where the targets come from, as ssp_asix takes it: "inventory" or "model"
+TARGETS_SOURCE = _A6.get("targets_source", "inventory")
 
 # last year of the NDC targets (Egypt: NDC2.0, 2035); the a6 targets after it
 # carry on its NDC run, they are not part of the NDC
 NDC_LAST_YEAR = _A6.get("ndc_last_year")
 
-A6_DIR = pathlib.Path(os.environ.get("SISEPUEDE_A6_DIR", config.REPO_ROOT.parent / "sisepuede_a6"))
-A6_MODULE_PATH = A6_DIR / "sisepuede_a6" / "src" / "ssp_asix.py"
-A6_REF_DIR = config.COUNTRY.path(_A6["dir"]) if _A6.get("dir") else A6_DIR / _A6.get("ref_dir", "ref")
+A6_REF_DIR = config.COUNTRY.path(_A6.get("dir", "article6"))
 RANKED_PATH = A6_REF_DIR / _A6["ranked"]
 # NDC targets by group and year: without them (`targets: null`, or no file) no
 # credits from the tool's runs, only the ranked files' charts
@@ -66,17 +67,12 @@ WHOLE_ECONOMY = "All"
 
 @functools.lru_cache(maxsize=1)
 def asix():
-    """The ssp_asix module of the sisepuede_a6 clone (the repo is not a package,
-    so the file is loaded by path)."""
-    if not A6_MODULE_PATH.exists():
-        raise FileNotFoundError(
-            f"sisepuede_a6 not found at {A6_DIR}: clone https://github.com/jcsyme/sisepuede_a6 "
-            "next to this repo or set SISEPUEDE_A6_DIR"
-        )
-    spec = importlib.util.spec_from_file_location("ssp_asix", A6_MODULE_PATH)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    """sisepuede_a6's ssp_asix module (the copy in sisepuede_tool/vendor)."""
+    with warnings.catch_warnings():
+        # its notice on import that the cost units are fixed in the module
+        warnings.filterwarnings("ignore", message="_UNITS_COST hard coded")
+        from sisepuede_tool.vendor import ssp_asix
+    return ssp_asix
 
 
 @functools.lru_cache(maxsize=1)
@@ -85,7 +81,8 @@ def load_reference() -> Dict[str, pd.DataFrame]:
     empty (no rows) when the country has none yet (HAS_TARGETS)."""
     return {
         "groupings": pd.read_csv(A6_REF_DIR / _A6["groupings"]),
-        # the target column under sisepuede_a6's name (Morocco's file calls it target_mt_co2e)
+        # the target column under one name here (FIELD_TARGET); credit_estimate()
+        # hands it to ssp_asix under the name it expects for TARGETS_SOURCE
         "targets": pd.read_csv(TARGETS_PATH).rename(columns={_A6.get("targets_column", FIELD_TARGET): FIELD_TARGET})
         if HAS_TARGETS else pd.DataFrame(columns=["year", FIELD_GROUP, FIELD_TARGET]),
         "prices": pd.read_csv(A6_REF_DIR / _A6["prices"]),
@@ -193,34 +190,32 @@ def credit_estimate(df_output: pd.DataFrame, model_attributes, ref: Optional[Dic
     ref = ref or load_reference()
     m = asix()
     tp = _time_periods(model_attributes)
-    groupings, targets, prices = ref["groupings"], ref["targets"], ref["prices"]
+    groupings, prices = ref["groupings"], ref["prices"]
+    field, targets = _asix_targets(ref["targets"], model_attributes)
     keys = [tp.field_year, m._FIELD_EMISSION_GROUPING]
 
-
-    diff = m.get_emissions_from_target_years(df_output, groupings, targets, None, "model", model_attributes, tp, )
-    grouping_target_ssp = m.EmissionGroupingTarget(
-        targets,
-        groupings,
-        model_attributes,
-        "model",
-    )
-
-    value = m.get_credit_estimate(df_output, prices, grouping_target_ssp, )
+    diff = m.get_emissions_from_target_years(df_output, groupings, targets, field, TARGETS_SOURCE, model_attributes, tp)
+    value = m.get_credit_estimate(df_output, prices, m.EmissionGroupingTarget(targets, groupings, model_attributes, TARGETS_SOURCE))
     tradeable = m.get_credit_estimate_from_diff(diff, prices.assign(**{m._FIELD_PRICE_CARBON: 1.0}), tp)
-    field_ndc_target = m.get_field_emission_target("model", model_attributes, )
 
     df = (
-        diff.rename(columns={"emission_total_co2e": "emissions", field_ndc_target: "target", m._FIELD_EMISSION_DIFF: "diff"})
+        diff.rename(columns={"emission_total_co2e": "emissions", field: "target", m._FIELD_EMISSION_DIFF: "diff"})
         .merge(prices.rename(columns={m._FIELD_PRICE_CARBON: "price"})[[tp.field_year, "price"]], on=tp.field_year, how="left")
         .merge(tradeable.rename(columns={m._FIELD_CREDIT_VALUE: "credits_mt"}), on=keys, how="left")
         .merge(value.rename(columns={m._FIELD_CREDIT_VALUE: "value_musd"}), on=keys, how="left")
         .rename(columns={tp.field_year: "year"})
     )
-
     # a group without a target (NaN) has no credits
     df[["credits_mt", "value_musd"]] = df[["credits_mt", "value_musd"]].fillna(0.0)
     df["modelled"] = (df["emissions"] != 0) | (df["target"].fillna(0) == 0)
     return df[["year", FIELD_GROUP, "emissions", "target", "diff", "modelled", "price", "credits_mt", "value_musd"]]
+
+
+def _asix_targets(targets: pd.DataFrame, model_attributes):
+    """(column, targets): the targets with their column named as ssp_asix
+    expects it for TARGETS_SOURCE (get_field_emission_target)."""
+    field = asix().get_field_emission_target(TARGETS_SOURCE, model_attributes)
+    return field, targets.rename(columns={FIELD_TARGET: field})
 
 
 def _target_groups(targets: pd.DataFrame) -> list:
@@ -237,11 +232,12 @@ def emissions_by_year(df_output: pd.DataFrame, model_attributes, ref: Optional[D
     m = asix()
     tp = _time_periods(model_attributes)
     years = sorted(tp.tps_to_years(df_output[[tp.field_time_period]])[tp.field_year].unique())
+    field = m.get_field_emission_target(TARGETS_SOURCE, model_attributes)
     every_year = pd.DataFrame(
         [(y, g, 0.0) for y in years for g in _target_groups(ref["targets"])],
-        columns=[tp.field_year, FIELD_GROUP, m._FIELD_VALUE_NDC2],
+        columns=[tp.field_year, FIELD_GROUP, field],
     )
-    em = m.get_emissions_from_target_years(df_output, ref["groupings"], every_year, m._FIELD_VALUE_NDC2, "model", model_attributes, tp, )
+    em = m.get_emissions_from_target_years(df_output, ref["groupings"], every_year, field, TARGETS_SOURCE, model_attributes, tp)
     out = em.groupby(tp.field_year)["emission_total_co2e"].sum()
     out.index = out.index.astype(int)
     return out
