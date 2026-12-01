@@ -31,7 +31,7 @@
   "pick_pathway": "Sélectionnez au moins une trajectoire en plus du scénario tendanciel."
   "no_change": "Aucun changement ici par rapport au scénario tendanciel."
   "note_delta": "Les barres à gauche de zéro sont des réductions par rapport au scénario tendanciel."
-  "note_default": "Les zones sous zéro sont des absorptions (forêts, utilisation des terres). La ligne foncée représente les émissions nettes. Cliquez sur un élément de la légende pour le masquer. Choisir un sous-secteur ici ou dans les facteurs ci-dessous filtre les deux."
+  "note_default": "Les zones sous zéro sont des absorptions (p. ex. forêts, captage du carbone), celles au-dessus des émissions ; un sous-secteur peut changer de côté d'une année à l'autre. La ligne foncée représente les émissions nettes. Cliquez sur un élément de la légende pour le masquer. Choisir un sous-secteur ici ou dans les facteurs ci-dessous filtre les deux."
   "net_emissions": "Émissions nettes"
   "scope_in_2050": "{scope} en 2050 :"
   "biggest_changes": "Principaux écarts par rapport au tendanciel en 2050 :"

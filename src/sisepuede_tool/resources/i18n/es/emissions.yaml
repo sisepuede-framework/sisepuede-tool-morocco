@@ -31,7 +31,7 @@
   "pick_pathway": "Seleccione al menos una trayectoria además del escenario tendencial."
   "no_change": "Aquí no hay cambios respecto al escenario tendencial."
   "note_delta": "Las barras a la izquierda del cero son reducciones respecto al escenario tendencial."
-  "note_default": "Las áreas bajo cero son absorciones (bosques, uso del suelo). La línea oscura son las emisiones netas. Haga clic en un elemento de la leyenda para ocultarlo. Elegir un subsector aquí o en los factores de abajo filtra ambos."
+  "note_default": "Las áreas bajo cero son absorciones (p. ej., bosques, captura de carbono) y las de encima, emisiones; un subsector puede cambiar de lado de un año a otro. La línea oscura son las emisiones netas. Haga clic en un elemento de la leyenda para ocultarlo. Elegir un subsector aquí o en los factores de abajo filtra ambos."
   "net_emissions": "Emisiones netas"
   "scope_in_2050": "{scope} en 2050:"
   "biggest_changes": "Mayores cambios vs. tendencial en 2050:"

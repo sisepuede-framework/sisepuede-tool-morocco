@@ -31,7 +31,7 @@
   "pick_pathway": "Select at least one pathway besides business as usual."
   "no_change": "No change vs business as usual here."
   "note_delta": "Bars left of zero are reductions compared with business as usual."
-  "note_default": "Areas below zero are removals (forests, land use). The dark line is net emissions. Click a legend item to hide it. Picking a subsector here or in the drivers below filters both."
+  "note_default": "Areas above zero are emissions, below zero removals (e.g. forest, carbon capture); a subsector can switch sides from one year to the next. The dark line is net emissions. Click a legend item to hide it. Picking a subsector here or in the drivers below filters both."
   "net_emissions": "Net emissions"
   "scope_in_2050": "{scope} in 2050:"
   "biggest_changes": "Biggest changes vs BAU in 2050:"
