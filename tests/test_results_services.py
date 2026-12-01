@@ -452,3 +452,27 @@ def test_largest_items_have_unique_names_for_the_chart():
     assert set(items["display_name"]) == {"Fuel savings (Energy)", "Fuel savings (Transport)"}
     fig = rc.item_bars_by_pathway(items, {"A": "#000000", "B": "#111111"}, "bn USD")
     assert len(fig.data) == 2
+
+
+def test_stacked_panels_sign_by_year_and_legend_from_any_panel():
+    """Morocco: Forest is a sink in some years and a source in others (BAU), so
+    its sign is not assumed: each year stacks on its own side of zero and the
+    areas add up to the net line, the signed sum of the subsectors. Carbon
+    capture, only in LEDS (the last panel), is in the legend all the same."""
+    from sisepuede_tool.ui.components import result_charts as rc
+
+    years = [2025, 2026, 2027]
+    bau = pd.DataFrame({"year": years * 2, "series": ["Energy"] * 3 + ["Forest"] * 3, "value": [10, 10, 10, -2, 1, 3]})
+    leds = pd.concat([bau, pd.DataFrame({"year": years, "series": "Carbon capture", "value": [0, -1, -2]})])
+    frames = {"BAU": bau, "LEDS": leds}
+    net = {k: f.groupby("year")["value"].sum() for k, f in frames.items()}
+    assert list(net["BAU"]) == [8, 11, 13]
+    fig = rc.stacked_panels(frames, {}, ["Energy", "Forest", "Carbon capture"], "Mt", net=net)
+    for ax, title in (("x", "BAU"), ("x2", "LEDS")):
+        traces = [t for t in fig.data if t.xaxis == ax]
+        stacks = sum(pd.Series(t.y, index=t.x) for t in traces if t.stackgroup)
+        assert (stacks - net[title]).abs().max() < 1e-9
+    forest = [t for t in fig.data if t.xaxis == "x" and t.legendgroup == "Forest"]
+    assert [(t.stackgroup, list(t.y)) for t in forest] == [("pos", [0, 1, 3]), ("neg", [-2, 0, 0])]
+    assert list(forest[0].customdata) == [-2, 1, 3] and forest[1].hoverinfo == "skip"
+    assert [t.legendgroup for t in fig.data if t.showlegend] == ["Energy", "Forest", "net_total", "Carbon capture"]

@@ -413,18 +413,25 @@ def stacked_panels(
             y = wide[name]
             if (y.abs() < 1e-12).all():
                 continue
-            neg = y.sum() < 0
             label = series_label(name, lang)
-            fig.add_trace(
-                go.Scatter(
-                    x=wide.index, y=y, name=label, legendgroup=name, showlegend=name not in shown, legendrank=rank[name],
-                    mode="lines", line=dict(width=0.6, color=colors.get(name, OTHER_COLOR)),
-                    fillcolor=colors.get(name, OTHER_COLOR), stackgroup="neg" if neg else "pos",
-                    visible="legendonly" if name in hidden else True,
-                    hovertemplate=f"{label}: %{{y:,.3~g}} {unit}<extra></extra>",
-                ),
-                row=1, col=j,
-            )
+            # each year in the stack of its own sign: a series that is negative
+            # in some years and positive in others (Forest: a sink, then a
+            # source) is split in two traces, one legend entry and one hover
+            # line (its signed value, from customdata) for both
+            halves = [(stack, p) for stack, p in (("pos", y.clip(lower=0)), ("neg", y.clip(upper=0))) if (p.abs() >= 1e-12).any()]
+            for k, (stack, part) in enumerate(halves):
+                fig.add_trace(
+                    go.Scatter(
+                        x=wide.index, y=part, customdata=y.values, name=label, legendgroup=name,
+                        showlegend=k == 0 and name not in shown, legendrank=rank[name],
+                        mode="lines", line=dict(width=0.6, color=colors.get(name, OTHER_COLOR)),
+                        fillcolor=colors.get(name, OTHER_COLOR), stackgroup=stack,
+                        visible="legendonly" if name in hidden else True,
+                        hoverinfo="skip" if k else None,
+                        hovertemplate=f"{label}: %{{customdata:,.3~g}} {unit}<extra></extra>",
+                    ),
+                    row=1, col=j,
+                )
             shown.add(name)
         if net and title in net:
             s = net[title]
