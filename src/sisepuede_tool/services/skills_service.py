@@ -83,6 +83,7 @@ LABEL_COLUMNS = {"io": IO_TRANSFORMATION, "over_time": OT_TRANSFORMATION, "occup
 CURRENT = "Share of current force [2014]"
 DEMAND = "Share of modeled demand [2050]"
 MEASURES = (CURRENT, DEMAND)
+DEMAND_YEAR = 2035  # the year of the modelled demand
 
 
 @functools.lru_cache(maxsize=1)
@@ -291,3 +292,38 @@ def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathw
         d = d[d[OT_YEAR] <= last]
     out = d.groupby([OT_PATHWAY, OT_YEAR, OT_SECTOR], as_index=False)[OT_VALUE].sum()
     return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", OT_SECTOR: "series", OT_VALUE: "value"})
+
+
+def jobs_by_occupation(occupations: pd.DataFrame, over_time: pd.DataFrame, transformation: Optional[str] = None,
+                       pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.DataFrame:
+    """The occupations in jobs, wide like shares(): a row per OCCUPATION, a
+    column per measure (MEASURES): for each transformation, the occupation's
+    share times the jobs the transformation demands in `year` (jobs over
+    time, `pathway`, all economic sectors), i.e. the jobs it would get with
+    today's mix (CURRENT) and with the demanded one (DEMAND); one
+    transformation (a key()), or all of them added up (None). A
+    transformation without jobs that year counts 0; one whose jobs are
+    negative (a phase-out) gives negative jobs. Largest gap (DEMAND minus
+    CURRENT) first."""
+    d = occupations if transformation is None else occupations[occupations[KEY] == transformation]
+    wide = d.pivot_table(index=[KEY, OCCUPATION], columns=MEASURE, values=VALUE, aggfunc="sum").reindex(columns=MEASURES).fillna(0.0)
+    if wide.empty:
+        return pd.DataFrame(columns=list(MEASURES), dtype=float).rename_axis(OCCUPATION)
+    ot = over_time if transformation is None else over_time[over_time[KEY] == transformation]
+    if pathway is not None:
+        ot = ot[ot[OT_PATHWAY] == pathway]
+    jobs = ot[ot[OT_YEAR] == year].groupby(KEY)[OT_VALUE].sum()
+    weights = wide.index.get_level_values(KEY).map(jobs).fillna(0.0).to_numpy(float)
+    out = wide.mul(weights, axis=0).groupby(level=OCCUPATION).sum()
+    gap = (out[DEMAND] - out[CURRENT]).sort_values(ascending=False, kind="stable")
+    return out.loc[gap.index]
+
+
+def difference_jobs(occupations: pd.DataFrame, over_time: pd.DataFrame, transformation: Optional[str] = None,
+                    pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.Series:
+    """The occupations' gap in jobs (a Series by OCCUPATION, largest first):
+    jobs_by_occupation(), the demanded mix minus today's, i.e. for each
+    transformation the share gap times the jobs it demands in `year`; a
+    phase-out (negative jobs) turns its gap round."""
+    wide = jobs_by_occupation(occupations, over_time, transformation, pathway, year)
+    return (wide[DEMAND] - wide[CURRENT]).sort_values(ascending=False, kind="stable")

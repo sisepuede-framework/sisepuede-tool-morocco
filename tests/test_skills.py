@@ -212,3 +212,43 @@ def test_heatmap_columns_by_sector():
     assert len(runs) == len(set(runs))  # each sector's columns side by side
     assert runs == [s for s in emissions_service.SECTOR_ORDER if s in runs]  # in the app's order
     assert sk.sector("TFR:PFLO:INC_IND_CCS") == "IPPU"  # a cross-sector transformer where it acts
+
+
+@needs_data
+def test_difference_in_jobs_is_the_share_gap_times_the_2035_jobs():
+    occ, ot = DATA["occupations"], DATA["over_time"]
+    jobs = ot[(ot[sk.KEY] == REFORESTATION) & (ot[sk.OT_PATHWAY] == "LTS") & (ot[sk.OT_YEAR] == sk.DEMAND_YEAR)][sk.OT_VALUE].sum()
+    wide = sk.shares(occ, sk.OCCUPATION, REFORESTATION)
+    got = sk.difference_jobs(occ, ot, REFORESTATION, "LTS")
+    expected = ((wide[sk.DEMAND] - wide[sk.CURRENT]) * jobs).sort_values(ascending=False)
+    pd.testing.assert_series_equal(got, expected, check_names=False)
+    # all transformations: each one's gap in jobs, added up
+    total = sum(sk.difference_jobs(occ, ot, k, "LTS").reindex(got.index.union(sk.difference_jobs(occ, ot).index), fill_value=0.0)
+                for k in sk.transformations(DATA, "occupations"))
+    pd.testing.assert_series_equal(sk.difference_jobs(occ, ot, None, "LTS").sort_index(), total.sort_index(), check_names=False)
+    fig = rc.share_difference_bars(got, {}, "jobs", "2035 − 2014", jobs=True)
+    assert fig.data[0].text[0].startswith("+") and " pp" not in fig.data[0].text[0]
+
+
+@needs_data
+def test_occupations_in_jobs_are_the_shares_times_the_2035_jobs():
+    occ, ot = DATA["occupations"], DATA["over_time"]
+    jobs = ot[(ot[sk.KEY] == REFORESTATION) & (ot[sk.OT_PATHWAY] == "LTS") & (ot[sk.OT_YEAR] == sk.DEMAND_YEAR)][sk.OT_VALUE].sum()
+    got = sk.jobs_by_occupation(occ, ot, REFORESTATION, "LTS")
+    wide = sk.shares(occ, sk.OCCUPATION, REFORESTATION)
+    pd.testing.assert_frame_equal(got.sort_index(), (wide * jobs).sort_index(), check_names=False)
+    every = sk.jobs_by_occupation(occ, ot, None, "LTS")
+    gap = sk.difference_jobs(occ, ot, None, "LTS")
+    assert list(every.index) == list(gap.index)  # in the order of the gap
+    pd.testing.assert_series_equal(every[sk.DEMAND] - every[sk.CURRENT], gap, check_names=False)
+
+
+def test_share_charts_in_jobs_with_the_other_unit_on_hover():
+    wide = pd.DataFrame({sk.CURRENT: [1200.0, -300.0], sk.DEMAND: [2500.0, -100.0]}, index=["a", "b"])
+    extra = pd.DataFrame({sk.CURRENT: ["10.00%", "5.00%"], sk.DEMAND: ["20.00%", ""]}, index=["a", "b"])
+    fig = rc.share_bars(wide, {}, {}, jobs=True, hover_extra=extra)
+    assert list(fig.data[0].text) == ["1,200", "−300"]
+    assert fig.data[0].customdata[0][1] == "1,200 · 10.00%" and fig.data[1].customdata[1][1] == "−100"
+    assert fig.layout.xaxis.range[0] < -300  # room for the negative bars
+    fig = rc.share_difference_bars(pd.Series([0.05], index=["a"]), {}, "pp", "2035 − 2014", hover_extra=pd.Series(["+1,234 jobs"], index=["a"]))
+    assert fig.data[0].text[0] == "+5.0 pp" and fig.data[0].customdata[0][1] == "+5.00 pp · +1,234 jobs"

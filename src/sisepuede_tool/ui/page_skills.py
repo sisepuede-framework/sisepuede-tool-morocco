@@ -16,13 +16,18 @@ and lists them by subsector. Charts, as the workbook:
   for one transformation or all of them, the years picked on its slider;
 - occupations of one transformation, the shares as the export gives them, or
   of all of them, their average; or the difference between them (2035 demand
-  minus 2014 workforce, percentage points); both in the order of that gap;
+  minus 2014 workforce, percentage points); in % or in jobs (each
+  transformation's shares times the jobs it demands in 2035, LEDS, all of
+  them added up: the 2035 jobs with today's mix and with the demanded one, or
+  the gap between them), the hover giving the other unit too; in the order
+  of the gap in the unit shown;
 - skills of one domain (knowledge, essential or transferable skills), for one
   transformation or all of them added up, each as a percent of the domain's
   total (the workbook's percent of total), either measure or both.
 """
 
-from shiny import module, reactive, ui
+import pandas as pd
+from shiny import module, reactive, render, ui
 from shinywidgets import output_widget, render_plotly
 
 from sisepuede_tool import config
@@ -36,6 +41,7 @@ from sisepuede_tool.ui.state import AppState
 
 ALL = ""  # a transformation picker's "all transformations"
 BOTH = "both"
+PCT, JOBS = "pct", "jobs"  # the occupations chart's units
 MEASURE_KEYS = {sk.CURRENT: "current", sk.DEMAND: "demand"}
 MEASURE_COLORS = dict(zip(sk.MEASURES, rc.SHARE_COLORS))  # each measure keeps its colour when shown alone
 PATHWAY = "LTS"  # the pathway of the jobs over time export (its only one)
@@ -78,11 +84,12 @@ def _controls(*items) -> ui.Tag:
     return ui.div(*items, class_="res-controls skills-controls")
 
 
-def _head(chart_id: str, title_key: str, tip_key: str, unit_key: str, *extra) -> ui.Tag:
+def _head(chart_id: str, title_key: str, tip_key: str, unit, *extra) -> ui.Tag:
+    """A box's heading; `unit`: the key of its unit's text, or a tag (an output)."""
     return ui.div(
         ui.span(i18n.t(f"skills.{title_key}"), class_="section-label"),
         info_tip(i18n.t(f"skills.{tip_key}")),
-        ui.span(i18n.t(f"skills.{unit_key}"), class_="small muted"),
+        ui.span(i18n.t(f"skills.{unit}") if isinstance(unit, str) else unit, class_="small muted"),
         ui.div(*extra, export_button(chart_id, i18n.t(f"skills.{title_key}")), class_="btn-row"),
         class_="box-head",
     )
@@ -110,13 +117,19 @@ def page_skills_ui():
             class_="box",
         ),
         ui.div(
-            _head("occupation_chart", "occupations", "occupations_tip", "unit_occupations"),
+            _head("occupation_chart", "occupations", "occupations_tip", ui.output_text("occ_unit_text", inline=True)),
             _controls(
                 _picker(data, "occ_transformation"),
                 ui.div(
                     ui.input_radio_buttons("occ_view", i18n.t("skills.view"),
                                            {"shares": i18n.t("skills.view_shares"), "difference": i18n.t("skills.view_difference")},
                                            selected="shares", inline=True),
+                    class_="seg",
+                ),
+                ui.div(
+                    ui.input_radio_buttons("occ_unit", i18n.t("skills.units"),
+                                           {PCT: i18n.t("skills.unit_pct"), JOBS: i18n.t("skills.unit_jobs_toggle")},
+                                           selected=PCT, inline=True),
                     class_="seg",
                 ),
             ),
@@ -217,8 +230,24 @@ def page_skills_server(input, output, session, state: AppState):
         fig.update_annotations(font_size=rc.fs(14))
         return fig
 
-    def _measure_labels():
-        return {m: _t(f"measures.{k}") for m, k in MEASURE_KEYS.items()}
+    def _measure_labels(group="measures"):
+        return {m: _t(f"{group}.{k}") for m, k in MEASURE_KEYS.items()}
+
+    @reactive.effect
+    @reactive.event(input.occ_view, ignore_init=True)
+    def _occ_default_unit():
+        # the shares in % and the difference in jobs at first; either can be changed
+        ui.update_radio_buttons("occ_unit", selected=JOBS if input.occ_view() == "difference" else PCT)
+
+    @render.text
+    def occ_unit_text():
+        if input.occ_unit() == JOBS:
+            return _t("unit_occupations_jobs")
+        return _t("unit_pp") if input.occ_view() == "difference" else _t("unit_occupations")
+
+    def _as_text(values, fmt):
+        """Values (a Series or DataFrame) as hover text, '' where missing."""
+        return values.map(lambda x: "" if pd.isna(x) else fmt(x).replace("-", "−"))
 
     def _labels(group, names):
         lang = state.lang()
@@ -229,17 +258,39 @@ def page_skills_server(input, output, session, state: AppState):
     def occupation_chart():
         if (empty := _missing("occupations")) is not None:
             return empty
-        wide = sk.shares(data["occupations"], sk.OCCUPATION, _picked("occ_transformation"), mean=True)
+        picked = _picked("occ_transformation")
+        wide = sk.shares(data["occupations"], sk.OCCUPATION, picked, mean=True)
         if wide.empty:
             return rc.empty_figure(_t("empty"), height=260)
-        # both views in the order of the gap, modelled demand (2035) minus
+        in_jobs = input.occ_unit() == JOBS
+        if in_jobs and (empty := _missing("over_time")) is not None:
+            return empty
+        # in jobs: each transformation's shares times the jobs it demands in
+        # 2035 (LEDS), added up over the transformations; None without the
+        # jobs over time table (then the hover gives % only)
+        jobs = sk.jobs_by_occupation(data["occupations"], data["over_time"], picked, PATHWAY) if "over_time" in data else None
+        # either unit in the order of its gap, modelled demand (2035) minus
         # current workforce (2014), largest gain first
-        diff = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+        gap = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+        jobs_gap = None if jobs is None else (jobs[sk.DEMAND] - jobs[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+        word = _t("jobs_word")
+        colors = tuple(MEASURE_COLORS[m] for m in sk.MEASURES)
         if input.occ_view() == "difference":
-            return rc.share_difference_bars(diff, _labels("occupation_names", diff.index), _t("difference_axis"), _t("difference_hover"),
-                                            colors=tuple(MEASURE_COLORS[m] for m in sk.MEASURES))
-        wide = wide.loc[diff.index]
-        return rc.share_bars(wide, _labels("occupation_names", wide.index), _measure_labels(), MEASURE_COLORS)
+            if in_jobs:
+                extra = _as_text(gap.reindex(jobs_gap.index) * 100, lambda x: f"{x:+.2f} pp")
+                return rc.share_difference_bars(jobs_gap, _labels("occupation_names", jobs_gap.index), _t("difference_axis"),
+                                                _t("difference_hover"), colors=colors, jobs=True, hover_extra=extra, jobs_unit=word)
+            extra = None if jobs_gap is None else _as_text(jobs_gap.reindex(gap.index), lambda x: f"{x:+,.0f} {word}")
+            return rc.share_difference_bars(gap, _labels("occupation_names", gap.index), _t("difference_axis_pp"),
+                                            _t("difference_hover"), colors=colors, hover_extra=extra)
+        if in_jobs:
+            shown = jobs.loc[jobs_gap.index]
+            extra = _as_text(wide.reindex(shown.index), lambda x: f"{x:.2%}")
+            return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels("measures_jobs"), MEASURE_COLORS,
+                                 jobs=True, hover_extra=extra, jobs_unit=word)
+        shown = wide.loc[gap.index]
+        extra = None if jobs is None else _as_text(jobs.reindex(shown.index), lambda x: f"{x:,.0f} {word}")
+        return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels(), MEASURE_COLORS, hover_extra=extra)
 
     @render_plotly
     @rc.bidi_for(state.lang)

@@ -1328,17 +1328,34 @@ def jobs_heatmap(
 SHARE_COLORS = ("#4F7CAC", "#E07B1F")  # current workforce, modelled demand (as the jobs workbook)
 
 
+def _signed(text: str) -> str:
+    return text.replace("-", "−")
+
+
+def _extra(hover_extra, item, measure=None) -> str:
+    """' · <the other unit's value>' for a hover, '' without one."""
+    if hover_extra is None:
+        return ""
+    v = hover_extra.get(item) if measure is None else (hover_extra.at[item, measure] if item in hover_extra.index else None)
+    return f" · {v}" if v else ""
+
+
 def share_bars(
     wide: pd.DataFrame,
     item_labels: Dict[str, str],
     measure_labels: Dict[str, str],
     colors: Optional[Dict[str, str]] = None,
+    jobs: bool = False,
+    hover_extra: Optional[pd.DataFrame] = None,
+    jobs_unit: str = "",
 ) -> go.Figure:
     """Shares (0-1) of occupations or skills, horizontal bars: a row per item
     (`wide`'s index, in its order, first at the top), a bar per measure
-    (`wide`'s columns, the first one on top), each labelled with its percent.
-    The names on one line: Safari places the second line of a wrapped tick
-    label on the next row."""
+    (`wide`'s columns, the first one on top), each labelled with its percent;
+    `jobs`: `wide` is in jobs ("1,234", negative ones to the left of zero;
+    "1,234 `jobs_unit`" on hover). `hover_extra`: text added to each bar's hover (the same item and measure),
+    e.g. the value in the other unit. The names on one line: Safari places the
+    second line of a wrapped tick label on the next row."""
     items = list(wide.index)
     ylab = [item_labels.get(i, i) for i in items]
     colors = colors or {}
@@ -1346,18 +1363,24 @@ def share_bars(
     for k, m in enumerate(wide.columns):
         v = wide[m].to_numpy(float)
         name = measure_labels.get(m, m)
+        text = [_signed(f"{x:,.0f}") for x in v] if jobs else [f"{x:.1%}" for x in v]
+        hover = [_signed(f"{x:,.0f}") + (f" {jobs_unit}" if jobs_unit else "") if jobs else f"{x:.2%}" for x in v]
         fig.add_trace(go.Bar(
             y=ylab, x=v, orientation="h", name=name, marker_color=colors.get(m, SHARE_COLORS[k % len(SHARE_COLORS)]),
-            text=[f"{x:.1%}" for x in v], textposition="outside", cliponaxis=False,
+            text=text, textposition="outside", cliponaxis=False,
             textfont=dict(family=MONO, size=fs(13), color=TEXT),
-            customdata=[item_labels.get(i, i) for i in items],
-            hovertemplate="%{customdata}<br>" + name + ": %{x:.2%}<extra></extra>",
+            customdata=[[ylab[j], hover[j] + _extra(hover_extra, i, m)] for j, i in enumerate(items)],
+            hovertemplate="%{customdata[0]}<br>" + name + ": %{customdata[1]}<extra></extra>",
         ))
-    top = float(np.nanmax(wide.to_numpy(float))) if wide.size else 0.0
+    values = wide.to_numpy(float)
+    top = float(np.nanmax(values)) if wide.size else 0.0
+    low = min(float(np.nanmin(values)), 0.0) if wide.size else 0.0
     n = max(len(wide.columns), 1)
     row = max(16 + 18 * n, 32)
     fig = _base_layout(fig, max(220, row * len(items) + 100), legend_right=False)
-    fig.update_xaxes(tickformat=".0%", range=[0, (top or 0.01) * 1.16], showgrid=True, gridcolor=GRID, zeroline=False,
+    pad = 0.16 * max(top - low, 0.01 if not jobs else 1.0)
+    fig.update_xaxes(tickformat="," if jobs else ".0%", range=[low - pad if low < 0 else 0, max(top, 0.0) + pad],
+                     showgrid=True, gridcolor=GRID, zeroline=low < 0, zerolinecolor=NET, zerolinewidth=1.2,
                      tickfont=dict(family=MONO, size=fs(12), color=LABEL))
     # reversed: the first item, and the first measure of each, on top
     fig.update_yaxes(autorange="reversed", showgrid=False, zeroline=False, automargin=True, ticks="",
@@ -1374,26 +1397,35 @@ def share_difference_bars(
     axis_title: str,
     hover_name: str,
     colors: Tuple[str, str] = SHARE_COLORS,
+    jobs: bool = False,
+    hover_extra: Optional[pd.Series] = None,
+    jobs_unit: str = "",
 ) -> go.Figure:
     """The difference between two shares (`diff`, 0-1, e.g. modelled demand
-    2050 minus current workforce 2014), a horizontal bar per item in `diff`'s
+    2035 minus current workforce 2014), a horizontal bar per item in `diff`'s
     order (first at the top), labelled in percentage points ("+7.0 pp", one
-    line). Above zero in colors[1] (the second measure's colour: it needs more
-    than the first has), below in colors[0]."""
+    line); `jobs`: `diff` is in jobs ("+1,234"; "+1,234 `jobs_unit`" on
+    hover). Above zero in colors[1] (the
+    second measure's colour: it needs more than the first has), below in
+    colors[0]. `hover_extra`: text added to each item's hover, e.g. the
+    difference in the other unit."""
     items = list(diff.index)
-    v = diff.to_numpy(float) * 100
+    v = diff.to_numpy(float) * (1 if jobs else 100)
+    text_fmt, hover_fmt, suffix = (",.0f", ",.0f", "") if jobs else (".1f", ".2f", " pp")
+    hover_suffix = (f" {jobs_unit}" if jobs_unit else "") if jobs else suffix
     ylab = [item_labels.get(i, i) for i in items]
     fig = go.Figure(go.Bar(
         y=ylab, x=v, orientation="h", marker_color=[colors[1] if x >= 0 else colors[0] for x in v],
-        text=[f"{x:+.1f} pp".replace("-", "−") for x in v], textposition="outside", cliponaxis=False,
-        textfont=dict(family=MONO, size=fs(13), color=TEXT), customdata=ylab,
-        hovertemplate="%{customdata}<br>" + hover_name + ": %{x:+.2f} pp<extra></extra>",
+        text=[_signed(f"{x:+{text_fmt}}{suffix}") for x in v], textposition="outside", cliponaxis=False,
+        textfont=dict(family=MONO, size=fs(13), color=TEXT),
+        customdata=[[ylab[j], _signed(f"{x:+{hover_fmt}}{hover_suffix}") + _extra(hover_extra, i)] for j, (i, x) in enumerate(zip(items, v))],
+        hovertemplate="%{customdata[0]}<br>" + hover_name + ": %{customdata[1]}<extra></extra>",
     ))
     lo, hi = (float(np.nanmin(v)), float(np.nanmax(v))) if len(v) else (0.0, 0.0)
     pad = 0.18 * max(hi - min(lo, 0.0), max(hi, 0.0) - lo, 1.0)
     fig = _base_layout(fig, max(220, 30 * len(items) + 90), legend=False)
     fig.update_xaxes(title_text=axis_title, title_font=dict(size=fs(12.5), color=LABEL), range=[min(lo, 0.0) - pad, max(hi, 0.0) + pad],
-                     ticksuffix=" pp", showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor=NET, zerolinewidth=1.2,
+                     ticksuffix=suffix, tickformat="," if jobs else None, showgrid=True, gridcolor=GRID, zeroline=True, zerolinecolor=NET, zerolinewidth=1.2,
                      tickfont=dict(family=MONO, size=fs(12), color=LABEL))
     fig.update_yaxes(autorange="reversed", showgrid=False, zeroline=False, automargin=True, ticks="",
                      tickfont=dict(family=FONT, size=fs(14), color=TEXT))
