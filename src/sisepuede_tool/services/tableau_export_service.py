@@ -189,14 +189,24 @@ _ACCOUNTING_PREFIXES = ("nbmass_", "bmass_", "fuel_")
 
 EMISSION_FIELD_RE = re.compile(r"^emission_co2e_(?P<gas>.+?)_(?P<sub>" + "|".join(SSP_SUBSECTORS) + r")_(?P<cat>.+)$")
 
-# fields that restate others (summing them double counts)
+# fields that restate others (summing them double counts): electricity
+# re-attributed to the sectors using it, the land-use conversion roll-ups (the
+# table keeps the conversions by land-use class, which add up to them) and the
+# IPPU F-gas groups (hfcs = the sum of the named HFCs, as pfcs and other_fcs;
+# sisepuede's IPPU subsector total counts them twice, its list of total
+# emission fields, which the tool's charts use, once)
+FGAS_GROUPS = ("emission_co2e_hfcs_", "emission_co2e_pfcs_", "emission_co2e_other_fcs_")
 DOUBLE_COUNTING_PATTERNS = (
     "_entc_generation_for_",
     "_lndu_conversion_away_",
     "_lndu_conversion_agb_away_",
     "_lndu_conversion_bgb_away_",
-)
-BIOGENIC_CO2_RE = re.compile(r"^emission_co2e_co2_[a-z]+_bmass_")
+) + FGAS_GROUPS
+# biogenic CO2 (IPCC: a memo item, not in the national total; the carbon lost
+# is in the forest and land-use stock changes, as fuelwood removals): biomass
+# burnt for energy, in the power plants too, and the CO2 of forest fires.
+# Their CH4 and N2O count
+BIOGENIC_CO2_RE = re.compile(r"^emission_co2e_co2_(?:[a-z]+_bmass_|entc_generation_pp_biomass$|frst_forest_fires$)")
 
 
 def _strip_accounting_prefix(category: str) -> str:
@@ -232,6 +242,13 @@ def _subsector_totals(df: pd.DataFrame) -> List[str]:
     return [c for c in df.columns if c.startswith("emission_co2e_subsector_total_")]
 
 
+def _model_total(df: pd.DataFrame, totals: List[str]) -> pd.Series:
+    """sisepuede's subsector totals summed, less the F-gas groups its IPPU
+    total counts twice (Egypt: some MtCO2e, as much as its biogenic CO2)."""
+    groups = [c for c in df.columns if c.startswith(FGAS_GROUPS)]
+    return df[totals].sum(axis=1) - df[groups].sum(axis=1)
+
+
 def _biogenic_in_totals(df: pd.DataFrame, fields: List[str]) -> bool:
     """True if the subsector totals include the biogenic CO2 fields (sisepuede
     1.4), False if they leave them out (2.0): whichever reconciles better."""
@@ -239,7 +256,7 @@ def _biogenic_in_totals(df: pd.DataFrame, fields: List[str]) -> bool:
     totals = _subsector_totals(df)
     if not biogenic or not totals:
         return True
-    want = df[totals].sum(axis=1)
+    want = _model_total(df, totals)
     diff_with = float((df[fields].sum(axis=1) - want).abs().max())
     diff_without = float((df[[f for f in fields if f not in biogenic]].sum(axis=1) - want).abs().max())
     return diff_with <= diff_without
@@ -249,7 +266,7 @@ def _check_reconciles(df: pd.DataFrame, fields: List[str], tol: float = 1e-4) ->
     totals = _subsector_totals(df)
     if not totals:
         return
-    worst = float((df[fields].sum(axis=1) - df[totals].sum(axis=1)).abs().max())
+    worst = float((df[fields].sum(axis=1) - _model_total(df, totals)).abs().max())
     if worst > tol:
         logger.warning("tableau export: emission fields off the subsector totals by up to %.6f MtCO2e", worst)
 

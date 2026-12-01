@@ -361,15 +361,65 @@ def test_tableau_model_only_and_matches_the_run(tableau_tables):
     assert set(drv["Data_Type"]) == {"sisepuede simulation"}
     assert e["Year"].min() == 2015 and drv["Year"].min() == 2015
 
-    # emissions add up to the model's subsector totals
+    # emissions add up to the model's subsector totals, less the IPPU F-gas
+    # groups (hfcs = the sum of the named HFCs...), which sisepuede's IPPU total
+    # counts twice
     wide = tableau_tables["wide"]
     totals = [c for c in wide.columns if c.startswith("emission_co2e_subsector_total_")]
-    # sisepuede's FRST subsector total leaves out emission_co2e_co2_frst_forest_fires (total =
-    # sum of its parts minus the fires; ~1 kt a year for Morocco), which the Tableau table keeps
-    fires = [c for c in wide.columns if c == "emission_co2e_co2_frst_forest_fires"]
-    want = wide.assign(Year=wide["time_period"] + 2015).groupby(["strategy_id", "Year"])[totals + fires].sum().sum(axis=1)
+    groups = [c for c in wide.columns if c.startswith(("emission_co2e_hfcs_", "emission_co2e_pfcs_", "emission_co2e_other_fcs_"))]
+    by_run = wide.assign(Year=wide["time_period"] + 2015).groupby(["strategy_id", "Year"])
+    want = by_run[totals].sum().sum(axis=1) - by_run[groups].sum().sum(axis=1)
     got = e.groupby(["strategy_id", "Year"])["value"].sum()
-    assert (want - got.reindex(want.index)).abs().max() < 1e-3
+    assert (want - got.reindex(want.index)).abs().max() < 1e-6
+
+
+def test_tableau_emissions_match_the_tool(tableau_tables, egypt_runs):
+    """The Tableau download's emissions are the tool's chart's, by pathway, year
+    and subsector: no biogenic CO2, no field counted twice."""
+    from sisepuede_tool.services import tableau_export_service as tes
+
+    e = tableau_tables["emissions"]
+    sub = e["variable"].map(lambda v: tes.EMISSION_FIELD_RE.match(v).group("sub"))
+    got = e.assign(subsector_abv=sub).groupby(["strategy_id", "Year", "subsector_abv"])["value"].sum()
+    want = pd.concat(
+        {sid: emissions_service.by_subsector(r.df_output).groupby(["year", "subsector_abv"])["value"].sum()
+         for sid, r in egypt_runs["results"].items()},
+        names=["strategy_id", "Year", "subsector_abv"],
+    )
+    diff = want.sub(got, fill_value=0.0).abs()
+    assert diff.max() < 1e-6, diff[diff >= 1e-6].head(10)
+
+
+def test_tableau_leaves_out_biogenic_co2_and_fgas_groups():
+    """Biomass burnt in power plants and forest-fire CO2 are biogenic, as the
+    _bmass_ fields; an F-gas group restates the named gases. The model's
+    totals and the tool leave them out, and so does the Tableau download (with
+    no NemoMod in the tests, the run fixtures have no power-plant emissions)."""
+    from sisepuede_tool.services import tableau_export_service as tes
+
+    values = {
+        "emission_co2e_co2_entc_generation_pp_coal": 10.0,
+        "emission_co2e_co2_entc_generation_pp_biomass": 2.0,  # biogenic
+        "emission_co2e_ch4_entc_generation_pp_biomass": 0.1,
+        "emission_co2e_co2_scoe_bmass_residential": 3.0,  # biogenic
+        "emission_co2e_co2_frst_forest_fires": 0.01,  # biogenic
+        "emission_co2e_ch4_frst_methane_primary": 0.02,
+        "emission_co2e_ch2f2_ippu_product_use_product_use_ods_refrigeration": 0.5,
+        "emission_co2e_hfcs_ippu_product_use_product_use_ods_refrigeration": 0.5,  # = the named HFCs
+        # sisepuede's totals: no biogenic CO2, the HFC group counted twice
+        "emission_co2e_subsector_total_entc": 10.1,
+        "emission_co2e_subsector_total_frst": 0.02,
+        "emission_co2e_subsector_total_ippu": 1.0,
+    }
+    wide = pd.DataFrame([{"region": "morocco", "strategy_id": 0, "time_period": 0, **values}])
+    attr = pd.DataFrame([{"strategy_id": 0, "strategy_code": "BASE", "strategy": tes.BASE_NAME}])
+    e = tes.emissions_table(wide, attr)
+    assert sorted(e["variable"]) == sorted([
+        "emission_co2e_co2_entc_generation_pp_coal", "emission_co2e_ch4_entc_generation_pp_biomass",
+        "emission_co2e_ch4_frst_methane_primary", "emission_co2e_ch2f2_ippu_product_use_product_use_ods_refrigeration",
+    ])
+    assert e["value"].sum() == pytest.approx(10.62)
+    assert emissions_service.by_subsector(wide)["value"].sum() == pytest.approx(10.62)
 
     # calibrated to 2015: every pathway equals BAU there (up to sisepuede's AFOLU
     # forest carbon, which moves slightly with the runs before it in a process:
