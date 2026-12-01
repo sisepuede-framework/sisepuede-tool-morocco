@@ -252,3 +252,18 @@ def test_share_charts_in_jobs_with_the_other_unit_on_hover():
     assert fig.layout.xaxis.range[0] < -300  # room for the negative bars
     fig = rc.share_difference_bars(pd.Series([0.05], index=["a"]), {}, "pp", "2035 − 2014", hover_extra=pd.Series(["+1,234 jobs"], index=["a"]))
     assert fig.data[0].text[0] == "+5.0 pp" and fig.data[0].customdata[0][1] == "+5.00 pp · +1,234 jobs"
+
+
+@needs_data
+def test_all_occupations_weighted_by_jobs_match_the_jobs_view():
+    # a share of all the transformations times their 2035 jobs is the bar in
+    # jobs, and both units rank the occupations alike (the check a reader does)
+    occ, ot = DATA["occupations"], DATA["over_time"]
+    pathway = "LTS"
+    weighted = sk.weighted_shares(occ, ot, pathway)
+    jobs = sk.jobs_by_occupation(occ, ot, None, pathway)
+    total = sk.jobs_demanded(ot, pathway).reindex(occ[sk.KEY].unique()).fillna(0.0).sum()
+    pd.testing.assert_frame_equal(weighted * total, jobs)
+    gap = (weighted[sk.DEMAND] - weighted[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+    assert list(gap.index) == list(sk.difference_jobs(occ, ot, None, pathway).index)
+    assert (weighted >= 0).all().all()

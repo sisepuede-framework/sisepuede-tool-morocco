@@ -294,6 +294,13 @@ def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathw
     return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", OT_SECTOR: "series", OT_VALUE: "value"})
 
 
+def jobs_demanded(over_time: pd.DataFrame, pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.Series:
+    """The jobs each transformation demands in `year` (a Series by key(); jobs
+    over time, `pathway`, all economic sectors added up)."""
+    ot = over_time if pathway is None else over_time[over_time[OT_PATHWAY] == pathway]
+    return ot[ot[OT_YEAR] == year].groupby(KEY)[OT_VALUE].sum()
+
+
 def jobs_by_occupation(occupations: pd.DataFrame, over_time: pd.DataFrame, transformation: Optional[str] = None,
                        pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.DataFrame:
     """The occupations in jobs, wide like shares(): a row per OCCUPATION, a
@@ -309,10 +316,7 @@ def jobs_by_occupation(occupations: pd.DataFrame, over_time: pd.DataFrame, trans
     wide = d.pivot_table(index=[KEY, OCCUPATION], columns=MEASURE, values=VALUE, aggfunc="sum").reindex(columns=MEASURES).fillna(0.0)
     if wide.empty:
         return pd.DataFrame(columns=list(MEASURES), dtype=float).rename_axis(OCCUPATION)
-    ot = over_time if transformation is None else over_time[over_time[KEY] == transformation]
-    if pathway is not None:
-        ot = ot[ot[OT_PATHWAY] == pathway]
-    jobs = ot[ot[OT_YEAR] == year].groupby(KEY)[OT_VALUE].sum()
+    jobs = jobs_demanded(over_time, pathway, year)
     weights = wide.index.get_level_values(KEY).map(jobs).fillna(0.0).to_numpy(float)
     out = wide.mul(weights, axis=0).groupby(level=OCCUPATION).sum()
     gap = (out[DEMAND] - out[CURRENT]).sort_values(ascending=False, kind="stable")
@@ -327,3 +331,19 @@ def difference_jobs(occupations: pd.DataFrame, over_time: pd.DataFrame, transfor
     phase-out (negative jobs) turns its gap round."""
     wide = jobs_by_occupation(occupations, over_time, transformation, pathway, year)
     return (wide[DEMAND] - wide[CURRENT]).sort_values(ascending=False, kind="stable")
+
+
+def weighted_shares(occupations: pd.DataFrame, over_time: pd.DataFrame, pathway: Optional[str] = None,
+                    year: int = DEMAND_YEAR) -> pd.DataFrame:
+    """The shares of all the transformations together, each weighted by the
+    jobs it demands in `year`: jobs_by_occupation() over the jobs of the
+    transformations of `occupations` (net: a phase-out's negative jobs count
+    against the rest), so that a share times that total is the occupation's
+    jobs, and the shares and the jobs rank the occupations alike. Wide like
+    shares(), in jobs_by_occupation()'s order; empty when the total is not
+    above zero."""
+    jobs = jobs_by_occupation(occupations, over_time, None, pathway, year)
+    total = jobs_demanded(over_time, pathway, year).reindex(occupations[KEY].unique()).fillna(0.0).sum()
+    if jobs.empty or not total > 0:
+        return pd.DataFrame(columns=list(MEASURES), dtype=float).rename_axis(OCCUPATION)
+    return jobs / total

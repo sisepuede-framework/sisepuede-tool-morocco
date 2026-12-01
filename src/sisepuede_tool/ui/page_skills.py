@@ -15,7 +15,8 @@ and lists them by subsector. Charts, as the workbook:
 - jobs by year and economic sector, the LEDS pathway (LTS in the export),
   for one transformation or all of them, the years picked on its slider;
 - occupations of one transformation, the shares as the export gives them, or
-  of all of them, their average; or the difference between them (2035 demand
+  of all of them, each weighted by the jobs it demands in 2035 (LEDS; their
+  plain average without the jobs over time table); or the difference between them (2035 demand
   minus 2014 workforce, percentage points); in % or in jobs (each
   transformation's shares times the jobs it demands in 2035, LEDS, all of
   them added up: the 2035 jobs with today's mix and with the demanded one, or
@@ -269,6 +270,13 @@ def page_skills_server(input, output, session, state: AppState):
         # 2035 (LEDS), added up over the transformations; None without the
         # jobs over time table (then the hover gives % only)
         jobs = sk.jobs_by_occupation(data["occupations"], data["over_time"], picked, PATHWAY) if "over_time" in data else None
+        if picked is None and jobs is not None:
+            # all of them: each transformation's shares weighted by its 2035
+            # jobs, so that a share times the total jobs is the jobs bar and
+            # both units rank the occupations alike
+            weighted = sk.weighted_shares(data["occupations"], data["over_time"], PATHWAY)
+            if not weighted.empty:
+                wide = weighted
         # either unit in the order of its gap, modelled demand (2035) minus
         # current workforce (2014), largest gain first
         gap = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
