@@ -374,11 +374,15 @@ def stacked_panels(
     legend_right: bool = True,
     lang: Optional[str] = None,
     years: Years = None,
+    hidden: Optional[Iterable[str]] = None,
 ) -> go.Figure:
     """One panel per pathway (`frames`: {title: [year, series, value]}), stacked
     areas by series in `order`. Negative series stack below zero. `share`
-    normalises each year to 100%. `net`: optional {title: Series by year} line.
-    `years`: only those years."""
+    normalises each year to 100%. `net`: optional {title: Series by year} line
+    (the caller sums it: of every series, or of those shown). `years`: only
+    those years. `hidden`: series switched off in the legend (and "net_total",
+    the net line), kept in it greyed out (visible="legendonly")."""
+    hidden = set(hidden or ())
     frames = {k: f[in_years(f["year"], years)] for k, f in frames.items()}
     net = {k: s[in_years(s.index, years)] for k, s in net.items()} if net else net
     if years and mark_year and not years[0] < mark_year < years[1]:
@@ -411,6 +415,7 @@ def stacked_panels(
                     x=wide.index, y=y, name=label, legendgroup=name, showlegend=(j == 1),
                     mode="lines", line=dict(width=0.6, color=colors.get(name, OTHER_COLOR)),
                     fillcolor=colors.get(name, OTHER_COLOR), stackgroup="neg" if neg else "pos",
+                    visible="legendonly" if name in hidden else True,
                     hovertemplate=f"{label}: %{{y:,.3~g}} {unit}<extra></extra>",
                 ),
                 row=1, col=j,
@@ -420,12 +425,13 @@ def stacked_panels(
             fig.add_trace(
                 go.Scatter(
                     x=s.index, y=s.values, name=net_name, legendgroup="net_total", showlegend=(j == 1),
+                    visible="legendonly" if "net_total" in hidden else True,
                     mode="lines", line=dict(color=NET, width=2.4),
                     hovertemplate=f"{i18n.t('results.net', lang)}: %{{y:,.1f}} {unit}<extra></extra>",
                 ),
                 row=1, col=j,
             )
-            if s.empty:
+            if s.empty or "net_total" in hidden:
                 continue
             last = s.index.max()
             fig.add_annotation(x=last, y=float(s[last]), text=f"{fmt(float(s[last]))}", showarrow=False, xanchor="right",

@@ -10,6 +10,7 @@
   "view_delta": "Change vs BAU"
   "all_subsectors": "All subsectors"
   "breakdown": "Break down by emission source"
+  "net_follows_legend": "Net line follows the legend"
   "drives_before": "What drives"
   "drives_after": "emissions"
   "context_switch": "Population & GDP"

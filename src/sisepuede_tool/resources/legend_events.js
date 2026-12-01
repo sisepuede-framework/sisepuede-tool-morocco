@@ -5,7 +5,9 @@
 // redrawn with the bar totals of the series shown (plotly alone would keep the
 // totals of all of them). The chart's box has data-legend-event (the event
 // type) and data-legend-input (the Shiny input); the event is
-// {type, value: the entry's legendgroup, only: true on a double click}.
+// {type, value: the entry's legendgroup, only: true on a double click}. A
+// figure with layout.meta.legend = "plotly" in such a box (the emissions
+// chart's other view) keeps plotly's own toggle.
 (function() {
   function send(box, gd, ev, only) {
     var tr = ev && gd.data && gd.data[ev.curveNumber];
@@ -23,12 +25,15 @@
       // plotly fires legendclick on both clicks of a double click: a click is
       // sent only when no second one follows (as plotly's own delay)
       var timer = null;
+      function native() { return !!(gd.layout && gd.layout.meta && gd.layout.meta.legend === 'plotly'); }
       gd.on('plotly_legendclick', function(ev) {
+        if (native()) return true;
         if (timer) { clearTimeout(timer); timer = null; return false; }
         timer = setTimeout(function() { timer = null; send(box, gd, ev, false); }, 300);
         return false;
       });
       gd.on('plotly_legenddoubleclick', function(ev) {
+        if (native()) return true;
         if (timer) { clearTimeout(timer); timer = null; }
         return send(box, gd, ev, true);
       });

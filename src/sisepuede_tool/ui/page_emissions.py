@@ -110,9 +110,15 @@ def page_emissions_ui():
                     "input.focus !== ''",
                     ui.div(ui.input_switch("breakdown", i18n.t("emissions.breakdown"), value=False), class_="adv-only"),
                 ),
+                # off: the net of every series; on: of those left in the legend
+                ui.panel_conditional(
+                    "input.view === 'emissions'",
+                    ui.input_switch("net_follows_legend", i18n.t("emissions.net_follows_legend"), value=False),
+                ),
                 class_="res-controls",
             ),
-            output_widget("emis_chart"),
+            # its plotly legend's clicks come here (legend_events.js)
+            ui.div(output_widget("emis_chart"), **{"data-legend-event": "emis_series", "data-legend-input": resolve_id("ui_event")}),
             ui.output_ui("emis_note"),
             class_="box",
         ),
@@ -159,6 +165,10 @@ def page_emissions_server(input, output, session, state: AppState):
     ev_id = resolve_id("ui_event")
     results_bar.bar_server(input, state, ev_id)
     groups = results_groups_service.load_groups()
+    # the emissions chart's legend: series switched off (and "net_total", the
+    # net line), and the series of the chart drawn last (for a double click)
+    hidden_series = reactive.value(frozenset())
+    chart_series = {"names": frozenset()}
 
     def _t(key, **fmt):
         return i18n.t(f"emissions.{key}", state.lang(), **fmt)
@@ -222,6 +232,13 @@ def page_emissions_server(input, output, session, state: AppState):
             state.results_custom_vars.set([v for v in state.results_custom_vars.get() if v != value])
         elif kind == "focus":
             ui.update_select("focus", selected=value)
+        elif kind == "emis_series":
+            if ev.get("only"):
+                # a double click: that series alone (the net line kept), or all again when it already is
+                others = frozenset(chart_series["names"] - {value})
+                hidden_series.set(frozenset() if hidden_series.get() == others else others)
+            else:
+                hidden_series.set(hidden_series.get() ^ {value})
 
     # one subsector selection, shown in two places: the chart filter and the drivers header
     @reactive.effect
@@ -336,7 +353,6 @@ def page_emissions_server(input, output, session, state: AppState):
                 d = d[d["subsector_abv"].map(_shown)]
                 f = d.assign(series=d["subsector_abv"].map(emissions_service.subsector_label))[["year", "series", "value"]]
                 frames[name] = f
-                net[name] = f.groupby("year")["value"].sum()
         else:
             for _, name, rr in rows:
                 d = emissions_service.detail(rr.df_output, focus)
@@ -344,9 +360,17 @@ def page_emissions_server(input, output, session, state: AppState):
                     d = d[d["gas_group"] == gas]
                 f = d.groupby(["year", "detail"], as_index=False)["value"].sum().rename(columns={"detail": "series"})
                 frames[name] = f
-                net[name] = f.groupby("year")["value"].sum()
             frames, order = rc.lumped(frames, n=10)
             colors = rc.series_colors(order)
+        # the net: the sum of the series' own values (each with its sign, every
+        # year: Forest is a sink in some years and a source in others), of every
+        # series, or, with the switch on, of those left in the legend
+        hidden = hidden_series.get()
+        chart_series["names"] = frozenset(s for f in frames.values() for s in f["series"].unique())
+        follow = bool(input.net_follows_legend())
+        for name, f in frames.items():
+            shown = f[~f["series"].isin(hidden)] if follow else f
+            net[name] = shown.groupby("year")["value"].sum().reindex(sorted(f["year"].unique()), fill_value=0.0)
         titles = {}
         bau_net = net.get(results_bar.pathway_name(state, _BAU))
         if bau_net is None and bau_run() is not None:
@@ -364,7 +388,7 @@ def page_emissions_server(input, output, session, state: AppState):
             titles[name] = rc.panel_title(name, _t("panel_title", value=rc.fmt(v), pct=pct, year=ly))
         frames = {titles[k]: v for k, v in frames.items()}
         net = {titles[k]: v for k, v in net.items()}
-        return rc.stacked_panels(frames, colors, order, "MtCO₂e", net=net, height=380, lang=lang, years=years)
+        return rc.stacked_panels(frames, colors, order, "MtCO₂e", net=net, height=380, lang=lang, years=years, hidden=hidden)
 
     def _delta_figure(rows, focus, gas):
         bau = bau_run()
@@ -397,7 +421,9 @@ def page_emissions_server(input, output, session, state: AppState):
         deltas = deltas[deltas["subsector"].isin(keep[keep > 0.01].index)]
         if deltas.empty:
             return rc.empty_figure(_t("no_change"))
-        return rc.delta_bars(deltas, pcolors, height=max(300, 34 * deltas["subsector"].nunique() + 120), lang=state.lang())
+        fig = rc.delta_bars(deltas, pcolors, height=max(300, 34 * deltas["subsector"].nunique() + 120), lang=state.lang())
+        # plotly's own legend toggle here, not legend_events.js
+        return fig.update_layout(meta={"legend": "plotly"})
 
     @render.ui
     def emis_note():
