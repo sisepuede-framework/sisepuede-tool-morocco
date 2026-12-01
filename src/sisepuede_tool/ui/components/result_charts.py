@@ -397,6 +397,11 @@ def stacked_panels(
     fig = make_subplots(rows=1, cols=max(len(titles), 1), shared_yaxes=True,
                         subplot_titles=[figures for _, figures in parts], horizontal_spacing=0.07)
     n_titles = len(fig.layout.annotations)
+    # a series' legend entry comes with the first panel that has it (one only in
+    # a later pathway, as carbon capture in LEDS, is in the legend too), ranked
+    # by `order` whatever the panel, and the net line last
+    rank = {name: k for k, name in enumerate(order)}
+    shown = set()
     for j, title in enumerate(titles, start=1):
         wide = frames[title].pivot_table(index="year", columns="series", values="value", aggfunc="sum").fillna(0.0)
         if share:
@@ -412,7 +417,7 @@ def stacked_panels(
             label = series_label(name, lang)
             fig.add_trace(
                 go.Scatter(
-                    x=wide.index, y=y, name=label, legendgroup=name, showlegend=(j == 1),
+                    x=wide.index, y=y, name=label, legendgroup=name, showlegend=name not in shown, legendrank=rank[name],
                     mode="lines", line=dict(width=0.6, color=colors.get(name, OTHER_COLOR)),
                     fillcolor=colors.get(name, OTHER_COLOR), stackgroup="neg" if neg else "pos",
                     visible="legendonly" if name in hidden else True,
@@ -420,11 +425,12 @@ def stacked_panels(
                 ),
                 row=1, col=j,
             )
+            shown.add(name)
         if net and title in net:
             s = net[title]
             fig.add_trace(
                 go.Scatter(
-                    x=s.index, y=s.values, name=net_name, legendgroup="net_total", showlegend=(j == 1),
+                    x=s.index, y=s.values, name=net_name, legendgroup="net_total", showlegend=(j == 1), legendrank=len(rank),
                     visible="legendonly" if "net_total" in hidden else True,
                     mode="lines", line=dict(color=NET, width=2.4),
                     hovertemplate=f"{i18n.t('results.net', lang)}: %{{y:,.1f}} {unit}<extra></extra>",
