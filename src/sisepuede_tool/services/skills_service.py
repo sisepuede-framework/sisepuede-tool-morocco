@@ -13,13 +13,18 @@ Tableau's crosstab download saves them (tab-separated UTF-16):
   Jobs Per Musd (total jobs, direct and indirect, from the input-output model)
 - jobs_over_time_detailed.csv: column_label, Pathway (LTS), Year,
   economic_sector, total_jobs (its other columns are not shown)
-- occupations_by_transformation.csv: Transformation Label, Occupation Label,
-  Measure Names, Measure Values (shares, 0-1)
-- skills_by_transformation.csv: Transformation Label, Domain, Element Name,
-  Measure Names, Measure Values
+- occupations_values_by_transformation.csv: Transformation Label, Occupation
+  Label, Measure Names (Value: the modelled jobs; SUM([Employed 2014])/1000:
+  the employed in 2014, thousands, the same in every transformation),
+  Measure Values; the occupations chart computes the shares as the workbook's
+  table calculation does (percent of total: occupation_shares())
+- skills_values_by_transformation.csv: Transformation Label, Domain, Element
+  Name, Measure Names (Skill Weighted Jobs: today's workforce, 2014; Jobs
+  Requiring: the modelled demand), Measure Values; the chart shows each
+  element's percent of its domain's total (the workbook's table calculation)
 
-The shares of a transformation do not always add up to 1: the export holds
-the occupations (or skills) it lists, not every one.
+Both exports hold values (jobs, employed), not shares: the charts compute the
+shares as the workbook does, each value over the total of the rows shown.
 
 Each export names the transformations its own way ("Heat pumps", "SCOE:
 Switch to electricity for heat ..."). jobs/transformations.yaml says which
@@ -48,8 +53,8 @@ CROSSWALK_FILE = jobs_service.JOBS_DIR / "transformations.yaml"
 FILES = {
     "io": "jobs_per_musd_by_transformation.csv",
     "over_time": "jobs_over_time_detailed.csv",
-    "occupations": "occupations_by_transformation.csv",
-    "skills": "skills_by_transformation.csv",
+    "occupations": "occupations_values_by_transformation.csv",
+    "skills": "skills_values_by_transformation.csv",
 }
 
 KEY = "key"  # added by load(): the transformer code, "|technology" for the electricity split
@@ -78,12 +83,22 @@ VALUE = "Measure Values"
 LABEL_COLUMNS = {"io": IO_TRANSFORMATION, "over_time": OT_TRANSFORMATION, "occupations": TRANSFORMATION, "skills": TRANSFORMATION}
 
 # the two measures, in the order the bars are drawn (current first), as the
-# exports name them; the modelled demand is for 2035, although its name says
+# exports name them; the modelled demand is for 2035, although its name may say
 # 2050 (the page says 2035: i18n skills.measures)
 CURRENT = "Share of current force [2014]"
 DEMAND = "Share of modeled demand [2050]"
 MEASURES = (CURRENT, DEMAND)
-DEMAND_YEAR = 2035  # the year of the modelled demand
+
+# the exports' names of the measures, whatever year they carry -> CURRENT, DEMAND
+# (one export says "Share of modeled demand [2035]", another "[2050]"); the
+# occupations' values: the employed in 2014 (thousands) and the modelled jobs;
+# the skills' values: today's workforce (Skill Weighted Jobs, proportional to
+# the share of the current force) and the modelled demand (Jobs Requiring)
+_MEASURE_NAMES = {
+    r"^Share of current force \[\d{4}\]$": CURRENT, r"^Share of modeled demand \[\d{4}\]$": DEMAND,
+    r"^SUM\(\[Employed \d{4}\]\)/1000$": CURRENT, r"^Value$": DEMAND,
+    r"^Skill Weighted Jobs$": CURRENT, r"^Jobs Requiring$": DEMAND,
+}
 
 
 @functools.lru_cache(maxsize=1)
@@ -121,13 +136,16 @@ def read_export(path: Union[str, pathlib.Path]) -> pd.DataFrame:
 @functools.lru_cache(maxsize=1)
 def load(data_dir: Union[str, pathlib.Path] = DATA_DIR) -> Dict[str, pd.DataFrame]:
     """The tables in `data_dir` (keys of FILES; missing files left out), each
-    with a KEY column (key() of its transformation label)."""
+    with a KEY column (key() of its transformation label), and the measures
+    named CURRENT and DEMAND whatever year the export puts in their names."""
     data_dir = pathlib.Path(data_dir)
     out = {}
     for k, f in FILES.items():
         if (data_dir / f).exists():
             df = read_export(data_dir / f)
             df[KEY] = df[LABEL_COLUMNS[k]].map(key)
+            if MEASURE in df.columns:
+                df[MEASURE] = df[MEASURE].replace(_MEASURE_NAMES, regex=True)
             out[k] = df
     return out
 
@@ -246,14 +264,13 @@ def domains(data: Dict[str, pd.DataFrame]) -> List[str]:
 
 
 def shares(df: pd.DataFrame, item: str, transformation: Optional[str] = None, domain: Optional[str] = None,
-           measures=MEASURES, of_total: bool = False, mean: bool = False) -> pd.DataFrame:
+           measures=MEASURES, of_total: bool = False) -> pd.DataFrame:
     """The shares of `item` (OCCUPATION or ELEMENT), wide: a row per item, a
     column per measure in `measures` (MEASURES order), largest first by the
     last one (the demand when both are shown).
 
     `transformation` (a key()) None: every transformation, their values added
-    up (`mean`: averaged over the transformations, an item a transformation
-    does not list counted 0). `of_total`: each measure as a share of its total over the rows kept
+    up. `of_total`: each measure as a share of its total over the rows kept
     (the skills: the workbook shows each element as a percent of its domain's
     total, the transformations picked)."""
     d = df if transformation is None else df[df[KEY] == transformation]
@@ -263,8 +280,6 @@ def shares(df: pd.DataFrame, item: str, transformation: Optional[str] = None, do
     wide = d.pivot_table(index=item, columns=MEASURE, values=VALUE, aggfunc="sum").reindex(columns=measures).fillna(0.0)
     if wide.empty or not measures:
         return wide
-    if mean and transformation is None:
-        wide = wide / d[KEY].nunique()
     if of_total:
         totals = wide.sum()
         wide = wide.div(totals.where(totals != 0))
@@ -294,56 +309,20 @@ def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathw
     return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", OT_SECTOR: "series", OT_VALUE: "value"})
 
 
-def jobs_demanded(over_time: pd.DataFrame, pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.Series:
-    """The jobs each transformation demands in `year` (a Series by key(); jobs
-    over time, `pathway`, all economic sectors added up)."""
-    ot = over_time if pathway is None else over_time[over_time[OT_PATHWAY] == pathway]
-    return ot[ot[OT_YEAR] == year].groupby(KEY)[OT_VALUE].sum()
+def occupation_shares(occupations: pd.DataFrame, transformation: Optional[str] = None) -> pd.DataFrame:
+    """The occupations' shares as the workbook's table calculation gives them
+    (percent of total): each occupation's employed in 2014 (CURRENT) and
+    modelled jobs (DEMAND, the Value) over the total of the occupations, of
+    one transformation (a key()) or of all of them, their values added up
+    first (None). Wide like shares(); 0 where a measure's total is 0."""
+    return shares(occupations, OCCUPATION, transformation, of_total=True).fillna(0.0)
 
 
-def jobs_by_occupation(occupations: pd.DataFrame, over_time: pd.DataFrame, transformation: Optional[str] = None,
-                       pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.DataFrame:
-    """The occupations in jobs, wide like shares(): a row per OCCUPATION, a
-    column per measure (MEASURES): for each transformation, the occupation's
-    share times the jobs the transformation demands in `year` (jobs over
-    time, `pathway`, all economic sectors), i.e. the jobs it would get with
-    today's mix (CURRENT) and with the demanded one (DEMAND); one
-    transformation (a key()), or all of them added up (None). A
-    transformation without jobs that year counts 0; one whose jobs are
-    negative (a phase-out) gives negative jobs. Largest gap (DEMAND minus
-    CURRENT) first."""
-    d = occupations if transformation is None else occupations[occupations[KEY] == transformation]
-    wide = d.pivot_table(index=[KEY, OCCUPATION], columns=MEASURE, values=VALUE, aggfunc="sum").reindex(columns=MEASURES).fillna(0.0)
-    if wide.empty:
-        return pd.DataFrame(columns=list(MEASURES), dtype=float).rename_axis(OCCUPATION)
-    jobs = jobs_demanded(over_time, pathway, year)
-    weights = wide.index.get_level_values(KEY).map(jobs).fillna(0.0).to_numpy(float)
-    out = wide.mul(weights, axis=0).groupby(level=OCCUPATION).sum()
-    gap = (out[DEMAND] - out[CURRENT]).sort_values(ascending=False, kind="stable")
-    return out.loc[gap.index]
-
-
-def difference_jobs(occupations: pd.DataFrame, over_time: pd.DataFrame, transformation: Optional[str] = None,
-                    pathway: Optional[str] = None, year: int = DEMAND_YEAR) -> pd.Series:
-    """The occupations' gap in jobs (a Series by OCCUPATION, largest first):
-    jobs_by_occupation(), the demanded mix minus today's, i.e. for each
-    transformation the share gap times the jobs it demands in `year`; a
-    phase-out (negative jobs) turns its gap round."""
-    wide = jobs_by_occupation(occupations, over_time, transformation, pathway, year)
-    return (wide[DEMAND] - wide[CURRENT]).sort_values(ascending=False, kind="stable")
-
-
-def weighted_shares(occupations: pd.DataFrame, over_time: pd.DataFrame, pathway: Optional[str] = None,
-                    year: int = DEMAND_YEAR) -> pd.DataFrame:
-    """The shares of all the transformations together, each weighted by the
-    jobs it demands in `year`: jobs_by_occupation() over the jobs of the
-    transformations of `occupations` (net: a phase-out's negative jobs count
-    against the rest), so that a share times that total is the occupation's
-    jobs, and the shares and the jobs rank the occupations alike. Wide like
-    shares(), in jobs_by_occupation()'s order; empty when the total is not
-    above zero."""
-    jobs = jobs_by_occupation(occupations, over_time, None, pathway, year)
-    total = jobs_demanded(over_time, pathway, year).reindex(occupations[KEY].unique()).fillna(0.0).sum()
-    if jobs.empty or not total > 0:
-        return pd.DataFrame(columns=list(MEASURES), dtype=float).rename_axis(OCCUPATION)
-    return jobs / total
+def occupation_jobs(occupations: pd.DataFrame, transformation: Optional[str] = None) -> pd.DataFrame:
+    """The occupations in jobs, wide like occupation_shares() (same rows):
+    DEMAND the modelled jobs (the Value, added up over the transformations
+    for all of them), CURRENT their total shared out as today's workforce is
+    (the CURRENT share times that total). A phase-out's jobs are negative."""
+    pct = occupation_shares(occupations, transformation)
+    value = shares(occupations, OCCUPATION, transformation)[DEMAND].reindex(pct.index)
+    return pd.DataFrame({CURRENT: pct[CURRENT] * value.sum(), DEMAND: value}, index=pct.index).rename_axis(pct.index.name)

@@ -17,16 +17,43 @@ needs_data = pytest.mark.skipif(set(DATA) != set(sk.FILES), reason="the country 
 @needs_data
 def test_skills_reproduce_the_workbook():
     # the jobs workbook, all transformations, "Skills - essential" (percent of
-    # total), from the export of 2026-11-29 (the one before, from the workbook
-    # view: Critical Thinking 12.40 / 17.10)
+    # total), from the export of 2026-12-01 (the values, as the shares export
+    # of the same day gives them; the one of 2026-11-29: Critical Thinking 12.40 / 19.13)
     wide = sk.shares(DATA["skills"], sk.ELEMENT, None, "Skills - essential", of_total=True)
     got = (wide * 100).round(2)
-    expected = {"Critical Thinking": (12.40, 19.13), "Monitoring": (12.06, 17.30), "Writing": (9.87, 16.66),
-                "Science": (2.60, 8.88), "Speaking": (12.71, 3.89), "Mathematics": (7.51, 3.79)}
+    expected = {"Critical Thinking": (12.42, 20.60), "Writing": (9.91, 18.17), "Monitoring": (12.04, 17.18),
+                "Science": (2.21, 9.47), "Speaking": (12.86, 2.53), "Mathematics": (7.58, 4.12)}
     for element, (current, demand) in expected.items():
         assert got.loc[element, sk.CURRENT] == current and got.loc[element, sk.DEMAND] == demand, element
-    assert list(wide.index[:3]) == ["Critical Thinking", "Monitoring", "Writing"]  # largest 2050 share first
+    assert list(wide.index[:3]) == ["Critical Thinking", "Writing", "Monitoring"]  # largest demand share first
     assert wide.sum().round(9).tolist() == [1.0, 1.0]
+
+
+def test_measure_names_whatever_year(tmp_path):
+    # one export names the demand "[2035]", another "[2050]": both are DEMAND
+    rows = "Transformation Label\tDomain\tElement Name\tMeasure Names\tMeasure Values\n"
+    rows += "Reforestation\tKnowledge\tBiology\tShare of current force [2014]\t0.1\n"
+    rows += "Reforestation\tKnowledge\tBiology\tShare of modeled demand [2035]\t0.2\n"
+    (tmp_path / sk.FILES["skills"]).write_text(rows, encoding="utf-16")
+    occ = "Transformation Label,Occupation Label,Measure Names,Measure Values\n"
+    occ += "Reforestation,Foresters,Share of current force [2014],0.3\nReforestation,Foresters,Share of modeled demand [2050],0.4\n"
+    (tmp_path / sk.FILES["occupations"]).write_text(occ, encoding="utf-8")
+    data = sk.load.__wrapped__(tmp_path)
+    assert set(data["skills"][sk.MEASURE]) == set(data["occupations"][sk.MEASURE]) == set(sk.MEASURES)
+    wide = sk.shares(data["skills"], sk.ELEMENT, domain="Knowledge")
+    assert wide.loc["Biology"].tolist() == [0.1, 0.2]
+    # the occupations' values: Value (modelled jobs) and SUM([Employed 2014])/1000
+    occ = "Transformation Label,Occupation Label,Measure Names,Measure Values\n"
+    occ += "Reforestation,Foresters,Value,270.3\nReforestation,Foresters,SUM([Employed 2014])/1000,7.0\n"
+    (tmp_path / sk.FILES["occupations"]).write_text(occ, encoding="utf-8")
+    data = sk.load.__wrapped__(tmp_path)
+    assert data["occupations"].set_index(sk.MEASURE)[sk.VALUE].to_dict() == {sk.DEMAND: 270.3, sk.CURRENT: 7.0}
+    # the skills' values: Skill Weighted Jobs (today's workforce) and Jobs Requiring (the demand)
+    rows = "Transformation Label\tDomain\tElement Name\tMeasure Names\tMeasure Values\n"
+    rows += "Reforestation\tKnowledge\tBiology\tSkill Weighted Jobs\t10\nReforestation\tKnowledge\tBiology\tJobs Requiring\t20\n"
+    (tmp_path / sk.FILES["skills"]).write_text(rows, encoding="utf-16")
+    data = sk.load.__wrapped__(tmp_path)
+    assert data["skills"].set_index(sk.MEASURE)[sk.VALUE].to_dict() == {sk.CURRENT: 10.0, sk.DEMAND: 20.0}
 
 
 @needs_data
@@ -84,9 +111,9 @@ def test_names_as_the_pathways_page():
 def test_jobs_over_time_reproduce_the_workbook():
     d = sk.jobs_over_time(DATA["over_time"])
     total = d.groupby(["pathway", "year"])["value"].sum()
-    # jobs_over_time_detailed.csv (2026-11-29): LTS only, the most jobs in 2035
+    # jobs_over_time_detailed.csv (2026-12-01): LTS only, the most jobs in 2035
     assert set(d["pathway"]) == {"LTS"} and total.idxmax() == ("LTS", 2035)
-    assert round(total[("LTS", 2035)]) == 107997 and round(total[("LTS", 2050)]) == 78823
+    assert round(total[("LTS", 2035)]) == 74736 and round(total[("LTS", 2050)]) == 47307
     one = sk.jobs_over_time(DATA["over_time"], "TFR:TRNS:SHIFT_FUEL_RAIL")
     raw = DATA["over_time"][DATA["over_time"][sk.OT_TRANSFORMATION] == "Rail electrification"]
     assert one["value"].sum() == pytest.approx(raw[sk.OT_VALUE].sum())
@@ -165,20 +192,6 @@ def test_app_page_builds_for_the_country():
 
 
 @needs_data
-def test_all_occupations_are_the_average_of_the_transformations():
-    occ = DATA["occupations"]
-    n = occ[sk.KEY].nunique()
-    wide = sk.shares(occ, sk.OCCUPATION, mean=True)
-    summed = occ.pivot_table(index=sk.OCCUPATION, columns=sk.MEASURE, values=sk.VALUE, aggfunc="sum")
-    for item in wide.index[:5]:
-        for m in sk.MEASURES:
-            assert wide.loc[item, m] == pytest.approx(summed.loc[item, m] / n)
-    # one transformation: as the export gives it (mean only applies to all)
-    k = occ[sk.KEY].iloc[0]
-    assert sk.shares(occ, sk.OCCUPATION, k, mean=True).equals(sk.shares(occ, sk.OCCUPATION, k))
-
-
-@needs_data
 def test_jobs_over_time_of_one_pathway():
     d = sk.jobs_over_time(DATA["over_time"], pathway="LTS")
     assert set(d["pathway"]) == {"LTS"}
@@ -214,35 +227,6 @@ def test_heatmap_columns_by_sector():
     assert sk.sector("TFR:PFLO:INC_IND_CCS") == "IPPU"  # a cross-sector transformer where it acts
 
 
-@needs_data
-def test_difference_in_jobs_is_the_share_gap_times_the_2035_jobs():
-    occ, ot = DATA["occupations"], DATA["over_time"]
-    jobs = ot[(ot[sk.KEY] == REFORESTATION) & (ot[sk.OT_PATHWAY] == "LTS") & (ot[sk.OT_YEAR] == sk.DEMAND_YEAR)][sk.OT_VALUE].sum()
-    wide = sk.shares(occ, sk.OCCUPATION, REFORESTATION)
-    got = sk.difference_jobs(occ, ot, REFORESTATION, "LTS")
-    expected = ((wide[sk.DEMAND] - wide[sk.CURRENT]) * jobs).sort_values(ascending=False)
-    pd.testing.assert_series_equal(got, expected, check_names=False)
-    # all transformations: each one's gap in jobs, added up
-    total = sum(sk.difference_jobs(occ, ot, k, "LTS").reindex(got.index.union(sk.difference_jobs(occ, ot).index), fill_value=0.0)
-                for k in sk.transformations(DATA, "occupations"))
-    pd.testing.assert_series_equal(sk.difference_jobs(occ, ot, None, "LTS").sort_index(), total.sort_index(), check_names=False)
-    fig = rc.share_difference_bars(got, {}, "jobs", "2035 − 2014", jobs=True)
-    assert fig.data[0].text[0].startswith("+") and " pp" not in fig.data[0].text[0]
-
-
-@needs_data
-def test_occupations_in_jobs_are_the_shares_times_the_2035_jobs():
-    occ, ot = DATA["occupations"], DATA["over_time"]
-    jobs = ot[(ot[sk.KEY] == REFORESTATION) & (ot[sk.OT_PATHWAY] == "LTS") & (ot[sk.OT_YEAR] == sk.DEMAND_YEAR)][sk.OT_VALUE].sum()
-    got = sk.jobs_by_occupation(occ, ot, REFORESTATION, "LTS")
-    wide = sk.shares(occ, sk.OCCUPATION, REFORESTATION)
-    pd.testing.assert_frame_equal(got.sort_index(), (wide * jobs).sort_index(), check_names=False)
-    every = sk.jobs_by_occupation(occ, ot, None, "LTS")
-    gap = sk.difference_jobs(occ, ot, None, "LTS")
-    assert list(every.index) == list(gap.index)  # in the order of the gap
-    pd.testing.assert_series_equal(every[sk.DEMAND] - every[sk.CURRENT], gap, check_names=False)
-
-
 def test_share_charts_in_jobs_with_the_other_unit_on_hover():
     wide = pd.DataFrame({sk.CURRENT: [1200.0, -300.0], sk.DEMAND: [2500.0, -100.0]}, index=["a", "b"])
     extra = pd.DataFrame({sk.CURRENT: ["10.00%", "5.00%"], sk.DEMAND: ["20.00%", ""]}, index=["a", "b"])
@@ -255,15 +239,30 @@ def test_share_charts_in_jobs_with_the_other_unit_on_hover():
 
 
 @needs_data
-def test_all_occupations_weighted_by_jobs_match_the_jobs_view():
-    # a share of all the transformations times their 2035 jobs is the bar in
-    # jobs, and both units rank the occupations alike (the check a reader does)
-    occ, ot = DATA["occupations"], DATA["over_time"]
-    pathway = "LTS"
-    weighted = sk.weighted_shares(occ, ot, pathway)
-    jobs = sk.jobs_by_occupation(occ, ot, None, pathway)
-    total = sk.jobs_demanded(ot, pathway).reindex(occ[sk.KEY].unique()).fillna(0.0).sum()
-    pd.testing.assert_frame_equal(weighted * total, jobs)
-    gap = (weighted[sk.DEMAND] - weighted[sk.CURRENT]).sort_values(ascending=False, kind="stable")
-    assert list(gap.index) == list(sk.difference_jobs(occ, ot, None, pathway).index)
-    assert (weighted >= 0).all().all()
+def test_occupations_as_the_workbook_table_calculation():
+    # percent of total of the export's values; the workbook's view of
+    # Reforestation, filtered to the two forestry occupations (2026-12-01)
+    occ = DATA["occupations"]
+    forestry = occ[occ[sk.OCCUPATION].isin(["Forestry workers and laborers", "Foresters, hunters and related operators"])]
+    got = (sk.occupation_shares(forestry, REFORESTATION) * 100).round(2)
+    assert got.loc["Forestry workers and laborers"].tolist() == [80.25, 53.57]
+    assert got.loc["Foresters, hunters and related operators"].tolist() == [19.75, 46.43]
+    # all transformations: their values added up, then percent of total
+    every = sk.occupation_shares(occ)
+    assert every.sum().round(9).tolist() == [1.0, 1.0] and (every >= 0).all().all()
+    summed = occ.pivot_table(index=sk.OCCUPATION, columns=sk.MEASURE, values=sk.VALUE, aggfunc="sum")
+    pd.testing.assert_series_equal(every[sk.DEMAND], (summed[sk.DEMAND] / summed[sk.DEMAND].sum()).reindex(every.index))
+    assert round(every.loc["Metal production and processing craft workers", sk.DEMAND] * 100, 1) == 20.2
+
+
+@needs_data
+def test_occupations_in_jobs_are_the_value():
+    occ = DATA["occupations"]
+    for k in (REFORESTATION, None):
+        pct, jobs = sk.occupation_shares(occ, k), sk.occupation_jobs(occ, k)
+        value = sk.shares(occ, sk.OCCUPATION, k)[sk.DEMAND]
+        assert list(jobs.index) == list(pct.index)
+        pd.testing.assert_series_equal(jobs[sk.DEMAND], value.reindex(jobs.index), check_names=False)
+        # today's mix: the same total of jobs, shared out as the 2014 workforce
+        assert jobs[sk.CURRENT].sum() == pytest.approx(value.sum())
+        pd.testing.assert_series_equal(jobs[sk.CURRENT], pct[sk.CURRENT] * value.sum(), check_names=False)

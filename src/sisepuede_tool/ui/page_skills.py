@@ -14,12 +14,11 @@ and lists them by subsector. Charts, as the workbook:
   generation technology), values optional, with each transformation's total;
 - jobs by year and economic sector, the LEDS pathway (LTS in the export),
   for one transformation or all of them, the years picked on its slider;
-- occupations of one transformation, the shares as the export gives them, or
-  of all of them, each weighted by the jobs it demands in 2035 (LEDS; their
-  plain average without the jobs over time table); or the difference between them (2035 demand
-  minus 2014 workforce, percentage points); in % or in jobs (each
-  transformation's shares times the jobs it demands in 2035, LEDS, all of
-  them added up: the 2035 jobs with today's mix and with the demanded one, or
+- occupations of one transformation, or of all of them added up, as the
+  workbook's table calculation gives them (percent of total of the employed
+  in 2014 and of the modelled jobs, the export's Value); or the difference
+  between them (2035 demand minus 2014 workforce, percentage points); in % or
+  in jobs (the Value, and its total shared out as today's workforce is, or
   the gap between them), the hover giving the other unit too; in the order
   of the gap in the unit shown;
 - skills of one domain (knowledge, essential or transferable skills), for one
@@ -260,27 +259,17 @@ def page_skills_server(input, output, session, state: AppState):
         if (empty := _missing("occupations")) is not None:
             return empty
         picked = _picked("occ_transformation")
-        wide = sk.shares(data["occupations"], sk.OCCUPATION, picked, mean=True)
+        # as the workbook's table calculation: percent of total of one
+        # transformation, or of all of them added up; in jobs, the Value
+        wide = sk.occupation_shares(data["occupations"], picked)
         if wide.empty:
             return rc.empty_figure(_t("empty"), height=260)
+        jobs = sk.occupation_jobs(data["occupations"], picked)
         in_jobs = input.occ_unit() == JOBS
-        if in_jobs and (empty := _missing("over_time")) is not None:
-            return empty
-        # in jobs: each transformation's shares times the jobs it demands in
-        # 2035 (LEDS), added up over the transformations; None without the
-        # jobs over time table (then the hover gives % only)
-        jobs = sk.jobs_by_occupation(data["occupations"], data["over_time"], picked, PATHWAY) if "over_time" in data else None
-        if picked is None and jobs is not None:
-            # all of them: each transformation's shares weighted by its 2035
-            # jobs, so that a share times the total jobs is the jobs bar and
-            # both units rank the occupations alike
-            weighted = sk.weighted_shares(data["occupations"], data["over_time"], PATHWAY)
-            if not weighted.empty:
-                wide = weighted
         # either unit in the order of its gap, modelled demand (2035) minus
         # current workforce (2014), largest gain first
         gap = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
-        jobs_gap = None if jobs is None else (jobs[sk.DEMAND] - jobs[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+        jobs_gap = (jobs[sk.DEMAND] - jobs[sk.CURRENT]).sort_values(ascending=False, kind="stable")
         word = _t("jobs_word")
         colors = tuple(MEASURE_COLORS[m] for m in sk.MEASURES)
         if input.occ_view() == "difference":
@@ -288,7 +277,7 @@ def page_skills_server(input, output, session, state: AppState):
                 extra = _as_text(gap.reindex(jobs_gap.index) * 100, lambda x: f"{x:+.2f} pp")
                 return rc.share_difference_bars(jobs_gap, _labels("occupation_names", jobs_gap.index), _t("difference_axis"),
                                                 _t("difference_hover"), colors=colors, jobs=True, hover_extra=extra, jobs_unit=word)
-            extra = None if jobs_gap is None else _as_text(jobs_gap.reindex(gap.index), lambda x: f"{x:+,.0f} {word}")
+            extra = _as_text(jobs_gap.reindex(gap.index), lambda x: f"{x:+,.0f} {word}")
             return rc.share_difference_bars(gap, _labels("occupation_names", gap.index), _t("difference_axis_pp"),
                                             _t("difference_hover"), colors=colors, hover_extra=extra)
         if in_jobs:
@@ -297,7 +286,7 @@ def page_skills_server(input, output, session, state: AppState):
             return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels("measures_jobs"), MEASURE_COLORS,
                                  jobs=True, hover_extra=extra, jobs_unit=word)
         shown = wide.loc[gap.index]
-        extra = None if jobs is None else _as_text(jobs.reindex(shown.index), lambda x: f"{x:,.0f} {word}")
+        extra = _as_text(jobs.reindex(shown.index), lambda x: f"{x:,.0f} {word}")
         return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels(), MEASURE_COLORS, hover_extra=extra)
 
     @render_plotly
