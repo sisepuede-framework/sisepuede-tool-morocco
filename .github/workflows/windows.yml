@@ -1,0 +1,112 @@
+# The tool on Windows, on a GitHub-hosted Windows machine: the conda env as in
+# the README, the tests, the country's pathways run with NemoMod
+# (scripts/country_snapshot.py) and the app opened in a browser, every page
+# visited (scripts/smoke_app.py).
+#
+# Every check runs even if one before it fails; the job fails at the end if any
+# did. Logs, the snapshot and the page screenshots are kept as the run's
+# artifact "windows-results" (Actions tab > the run > Artifacts).
+#
+# Run it by hand from the Actions tab ("Windows" > Run workflow); it also runs
+# on every push to main. A run takes ~1-2 h (env ~15 min, Julia install ~5 min,
+# the pathways with NemoMod most of the rest).
+#
+# To compare the Windows results with a Mac's, download the artifact and:
+#   python scripts/country_snapshot.py --out snapshots/mac --nemomod
+#   python scripts/compare_snapshots.py snapshots/mac <artifact>/snapshot
+
+name: Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 330
+    defaults:
+      run:
+        # Git Bash with the conda env active; Python itself is the Windows one
+        # (Windows paths, Windows default text encoding), as for a user
+        shell: bash -el {0}
+    env:
+      SSP_LOGS_DIR: ${{ github.workspace }}/artifacts/logs
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conda env (environment.yml)
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: ssp_biomass_env
+          conda-remove-defaults: "true"
+          auto-activate-base: false
+
+      - name: What's installed
+        run: |
+          mkdir -p artifacts
+          python -c "import sys, locale, platform; print(platform.platform(), sys.version); print('default text encoding:', locale.getpreferredencoding(False))"
+          conda list > artifacts/conda_list.txt
+          pip show sisepuede costs_benefits_ssp shiny | tee artifacts/pip_show.txt
+
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python -m pytest -q --junitxml=artifacts/pytest.xml 2>&1 | tee artifacts/pytest.txt; exit ${PIPESTATUS[0]}
+
+      - name: Pathways with NemoMod (country snapshot)
+        id: snapshot
+        continue-on-error: true
+        timeout-minutes: 200
+        run: |
+          python scripts/country_snapshot.py --out artifacts/snapshot --nemomod 2>&1 | tee artifacts/snapshot.txt
+          status=${PIPESTATUS[0]}
+          [ "$status" = 0 ] || exit "$status"
+          echo "--- errors.txt"; cat artifacts/snapshot/errors.txt
+          echo "--- runs.csv"; cat artifacts/snapshot/runs.csv
+          [ "$(tr -d '[:space:]' < artifacts/snapshot/errors.txt)" = "none" ]
+
+      # after the snapshot: the app's run worker connects Julia when it starts,
+      # and the first time that is the Julia install, which shouldn't be cut off
+      - name: App in a browser, every page
+        id: app
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          pip install -q playwright
+          python -m playwright install chromium
+          python scripts/smoke_app.py --out artifacts/app
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-results
+          path: |
+            artifacts/
+            logs/
+          if-no-files-found: warn
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Windows check"
+            echo "| check | result |"
+            echo "|---|---|"
+            echo "| tests | ${{ steps.tests.outcome }} |"
+            echo "| pathways with NemoMod | ${{ steps.snapshot.outcome }} |"
+            echo "| app, every page | ${{ steps.app.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for o in "${{ steps.tests.outcome }}" "${{ steps.snapshot.outcome }}" "${{ steps.app.outcome }}"; do
+            [ "$o" = success ] || exit 1
+          done
