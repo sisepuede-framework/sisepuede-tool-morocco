@@ -1005,6 +1005,11 @@ body.advanced-on .code-tip { display: inline-flex !important; }
 .res-controls .shiny-input-container { margin: 0; width: auto; }
 /* Occupations and skills: each filter's label above it, the filters side by side */
 .skills-controls { align-items: flex-end; gap: 10px 18px; margin: 4px 0 6px; }
+/* the occupations filter: all 59 picked at first, so the box scrolls */
+.occ-pick { display: flex; align-items: flex-end; gap: 6px; }
+.occ-pick .form-group { margin-bottom: 0; }
+.occ-pick .selectize-input { max-height: 96px; overflow-y: auto; }
+.occ-pick-buttons { display: flex; gap: 4px; }
 .skills-controls .control-label { display: block; margin-bottom: 4px; font-size: calc(12.5px * var(--font-scale)); color: var(--text-secondary); }
 .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .kpi-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }

@@ -35,19 +35,20 @@ def test_measure_names_whatever_year(tmp_path):
     rows += "Reforestation\tKnowledge\tBiology\tShare of current force [2014]\t0.1\n"
     rows += "Reforestation\tKnowledge\tBiology\tShare of modeled demand [2035]\t0.2\n"
     (tmp_path / sk.FILES["skills"]).write_text(rows, encoding="utf-16")
-    occ = "Transformation Label,Occupation Label,Measure Names,Measure Values\n"
-    occ += "Reforestation,Foresters,Share of current force [2014],0.3\nReforestation,Foresters,Share of modeled demand [2050],0.4\n"
-    (tmp_path / sk.FILES["occupations"]).write_text(occ, encoding="utf-8")
     data = sk.load.__wrapped__(tmp_path)
-    assert set(data["skills"][sk.MEASURE]) == set(data["occupations"][sk.MEASURE]) == set(sk.MEASURES)
+    assert set(data["skills"][sk.MEASURE]) == set(sk.MEASURES)
     wide = sk.shares(data["skills"], sk.ELEMENT, domain="Knowledge")
     assert wide.loc["Biology"].tolist() == [0.1, 0.2]
-    # the occupations' values: Value (modelled jobs) and SUM([Employed 2014])/1000
+    # the occupations export: its shares, jobs and differences, whatever years
+    # they name; the measures the chart doesn't show left out
     occ = "Transformation Label,Occupation Label,Measure Names,Measure Values\n"
-    occ += "Reforestation,Foresters,Value,270.3\nReforestation,Foresters,SUM([Employed 2014])/1000,7.0\n"
+    for name, v in (("Share of 2014 workforce (%)", 0.02), ("Share of jobs, modeled (%)", 39.9), ("Share difference (pp)", 39.88),
+                    ("Jobs 2035, 2014 mix", 0.6), ("Jobs 2035, modeled mix", -1236.9), ("Difference (modeled - 2014 mix)", -1237.5),
+                    ("Employed 2014", 1730), ("Change vs 2014 (%)", -70.7)):
+        occ += f'Reforestation,Foresters,"{name}",{v}\n'
     (tmp_path / sk.FILES["occupations"]).write_text(occ, encoding="utf-8")
-    data = sk.load.__wrapped__(tmp_path)
-    assert data["occupations"].set_index(sk.MEASURE)[sk.VALUE].to_dict() == {sk.DEMAND: 270.3, sk.CURRENT: 7.0}
+    got = sk.load.__wrapped__(tmp_path)["occupations"].set_index(sk.MEASURE)[sk.VALUE].to_dict()
+    assert got == {sk.CURRENT: 0.02, sk.DEMAND: 39.9, sk.GAP: 39.88, sk.CURRENT_JOBS: 0.6, sk.DEMAND_JOBS: -1236.9, sk.GAP_JOBS: -1237.5}
     # the skills' values: Skill Weighted Jobs (today's workforce) and Jobs Requiring (the demand)
     rows = "Transformation Label\tDomain\tElement Name\tMeasure Names\tMeasure Values\n"
     rows += "Reforestation\tKnowledge\tBiology\tSkill Weighted Jobs\t10\nReforestation\tKnowledge\tBiology\tJobs Requiring\t20\n"
@@ -84,7 +85,7 @@ def test_share_bars():
 def test_every_label_is_a_transformer_of_the_catalog():
     catalog = sk._catalog()["transformers"]
     for table, column in sk.LABEL_COLUMNS.items():
-        for label in set(DATA[table][column]):
+        for label in set(DATA[table][column]) - {sk.ALL}:
             entry = sk.crosswalk().get(label)
             assert entry and entry["code"] in catalog, (table, label)
     # one transformer, one key, whatever each export calls it
@@ -239,30 +240,38 @@ def test_share_charts_in_jobs_with_the_other_unit_on_hover():
 
 
 @needs_data
-def test_occupations_as_the_workbook_table_calculation():
-    # percent of total of the export's values; the workbook's view of
-    # Reforestation, filtered to the two forestry occupations (2026-12-01)
+def test_occupations_as_the_export_gives_them():
+    # the export's numbers as they are (2026-12-02): all transformations from
+    # its own "All transformations" rows, not added up here
     occ = DATA["occupations"]
-    forestry = occ[occ[sk.OCCUPATION].isin(["Forestry workers and laborers", "Foresters, hunters and related operators"])]
-    got = (sk.occupation_shares(forestry, REFORESTATION) * 100).round(2)
-    assert got.loc["Forestry workers and laborers"].tolist() == [80.25, 53.57]
-    assert got.loc["Foresters, hunters and related operators"].tolist() == [19.75, 46.43]
-    # all transformations: their values added up, then percent of total
-    every = sk.occupation_shares(occ)
-    assert every.sum().round(9).tolist() == [1.0, 1.0] and (every >= 0).all().all()
-    summed = occ.pivot_table(index=sk.OCCUPATION, columns=sk.MEASURE, values=sk.VALUE, aggfunc="sum")
-    pd.testing.assert_series_equal(every[sk.DEMAND], (summed[sk.DEMAND] / summed[sk.DEMAND].sum()).reindex(every.index))
-    assert round(every.loc["Metal production and processing craft workers", sk.DEMAND] * 100, 1) == 20.2
+    assert sk.ALL not in sk.transformations(DATA, "occupations")
+    pct = (sk.occupation_shares(occ) * 100).round(2)
+    assert pct.loc["Building and civil engineering craft workers"].tolist() == [8.12, 11.52]
+    assert pct.loc["Forestry workers and laborers"].tolist() == [0.08, -1.84]  # loses jobs
+    assert pct.index[0] == "Building and civil engineering craft workers"  # largest modelled share first
+    jobs = sk.occupation_jobs(occ).round(1)
+    assert list(jobs.index) == list(pct.index)
+    assert jobs.loc["Agricultural workers and laborers"].tolist() == [9120.9, 1846.1]
+    assert round(jobs[sk.DEMAND].sum(), 1) == 74735.2  # the export's All rows (the transformations add up to 74,736)
+    assert round(sk.occupation_gap(occ, jobs=True)["Agricultural workers and laborers"], 1) == -7274.8
+    assert round(sk.occupation_gap(occ)["Agricultural workers and laborers"] * 100, 2) == -9.73
+    # one transformation: its own rows
+    pct = (sk.occupation_shares(occ, REFORESTATION) * 100).round(2)
+    assert pct.loc["Forestry workers and laborers"].tolist() == [0.08, 46.05]
+    assert round(sk.occupation_jobs(occ, REFORESTATION)[sk.DEMAND].sum()) == -3099
 
 
-@needs_data
-def test_occupations_in_jobs_are_the_value():
-    occ = DATA["occupations"]
-    for k in (REFORESTATION, None):
-        pct, jobs = sk.occupation_shares(occ, k), sk.occupation_jobs(occ, k)
-        value = sk.shares(occ, sk.OCCUPATION, k)[sk.DEMAND]
-        assert list(jobs.index) == list(pct.index)
-        pd.testing.assert_series_equal(jobs[sk.DEMAND], value.reindex(jobs.index), check_names=False)
-        # today's mix: the same total of jobs, shared out as the 2014 workforce
-        assert jobs[sk.CURRENT].sum() == pytest.approx(value.sum())
-        pd.testing.assert_series_equal(jobs[sk.CURRENT], pct[sk.CURRENT] * value.sum(), check_names=False)
+def test_top_and_bottom():
+    gap = pd.Series([5.0, 3.0, 1.0, -1.0, -4.0], index=list("abcde"))
+    assert list(sk.top_and_bottom(gap, 2).index) == ["a", "b", "d", "e"]  # the largest gains, then the largest losses
+    assert list(sk.top_and_bottom(gap, 3).index) == list("abcde")  # 2n covers them all
+    assert list(sk.top_and_bottom(gap, 0).index) == list("abcde")
+
+
+def test_occupation_names():
+    data = sk.load()
+    if "occupations" not in data:
+        pytest.skip("no occupations export")
+    names = sk.occupation_names(data["occupations"])
+    assert len(names) == len(set(names)) == 59  # the export's occupations, once each
+    assert "Agricultural workers and laborers" in names

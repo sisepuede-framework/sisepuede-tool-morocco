@@ -14,20 +14,17 @@ and lists them by subsector. Charts, as the workbook:
   generation technology), values optional, with each transformation's total;
 - jobs by year and economic sector, the LEDS pathway (LTS in the export),
   for one transformation or all of them, the years picked on its slider;
-- occupations of one transformation, or of all of them added up, as the
-  workbook's table calculation gives them (percent of total of the employed
-  in 2014 and of the modelled jobs, the export's Value); or the difference
-  between them (2035 demand minus 2014 workforce, percentage points); in % or
-  in jobs (the Value, and its total shared out as today's workforce is, or
-  the gap between them), the hover giving the other unit too; in the order
-  of the gap in the unit shown;
+- occupations of one transformation, or of all of them (the export's "All
+  transformations"), in jobs, as the export gives them: the 2035 jobs with
+  the modelled occupational mix and with today's (2014), or the difference
+  between them; in the order of the difference (the export's shares and
+  percentage points are not shown for now);
 - skills of one domain (knowledge, essential or transferable skills), for one
   transformation or all of them added up, each as a percent of the domain's
   total (the workbook's percent of total), either measure or both.
 """
 
-import pandas as pd
-from shiny import module, reactive, render, ui
+from shiny import module, reactive, ui
 from shinywidgets import output_widget, render_plotly
 
 from sisepuede_tool import config
@@ -41,7 +38,7 @@ from sisepuede_tool.ui.state import AppState
 
 ALL = ""  # a transformation picker's "all transformations"
 BOTH = "both"
-PCT, JOBS = "pct", "jobs"  # the occupations chart's units
+TOP_BOTTOM = (5, 10, 15, 20)  # the occupations chart's "top and bottom" and the skills chart's "top" choices
 MEASURE_KEYS = {sk.CURRENT: "current", sk.DEMAND: "demand"}
 MEASURE_COLORS = dict(zip(sk.MEASURES, rc.SHARE_COLORS))  # each measure keeps its colour when shown alone
 PATHWAY = "LTS"  # the pathway of the jobs over time export (its only one)
@@ -71,6 +68,28 @@ def _picker(data, picker: str) -> ui.Tag:
     return ui.input_select(picker, i18n.t("skills.transformation"), _choices(data, picker), width="600px")
 
 
+def _occupation_choices(data, lang=None) -> dict:
+    """The occupations, by their name in the language, A to Z."""
+    names = {n: _name("occupation_names", n, lang) for n in sk.occupation_names(data["occupations"])}
+    return dict(sorted(names.items(), key=lambda kv: kv[1].casefold()))
+
+
+def _occupation_filter(data) -> ui.Tag:
+    """The occupations chart's own: all of them at first, each removed with its
+    x; "All" puts them all back, "None" empties it to pick a few."""
+    choices = _occupation_choices(data) if "occupations" in data else {}
+    return ui.div(
+        ui.input_selectize("occ_pick", i18n.t("skills.occupation_filter"), choices, selected=list(choices), multiple=True,
+                           width="460px", options={"placeholder": i18n.t("skills.occupation_filter_pick"), "plugins": ["remove_button"]}),
+        ui.div(
+            ui.input_action_button("occ_pick_all", i18n.t("skills.occupation_filter_all"), class_="btn-inline btn-ghost"),
+            ui.input_action_button("occ_pick_none", i18n.t("skills.occupation_filter_none"), class_="btn-inline btn-ghost"),
+            class_="occ-pick-buttons",
+        ),
+        class_="occ-pick",
+    )
+
+
 def _years_slider(data):
     """The jobs over time chart's years, all of them at first (none without that table)."""
     if "over_time" not in data:
@@ -78,6 +97,12 @@ def _years_slider(data):
     years = sk.years(data["over_time"])
     return ui.input_slider("ot_years", i18n.t("results.years"), years[0], years[-1], (years[0], years[-1]),
                            step=1, sep="", ticks=False, width="260px")
+
+
+def _top_bottom(input_id: str, label_key: str = "top_bottom") -> ui.Tag:
+    """All the chart's rows, or its first n (and last n: 'Top and bottom')."""
+    choices = {"0": i18n.t("skills.top_bottom_all"), **{str(n): str(n) for n in TOP_BOTTOM}}
+    return ui.input_select(input_id, i18n.t(f"skills.{label_key}"), choices, selected="0", width="160px")
 
 
 def _controls(*items) -> ui.Tag:
@@ -117,7 +142,7 @@ def page_skills_ui():
             class_="box",
         ),
         ui.div(
-            _head("occupation_chart", "occupations", "occupations_tip", ui.output_text("occ_unit_text", inline=True)),
+            _head("occupation_chart", "occupations", "occupations_tip", "unit_occupations_jobs"),
             _controls(
                 _picker(data, "occ_transformation"),
                 ui.div(
@@ -126,12 +151,8 @@ def page_skills_ui():
                                            selected="shares", inline=True),
                     class_="seg",
                 ),
-                ui.div(
-                    ui.input_radio_buttons("occ_unit", i18n.t("skills.units"),
-                                           {PCT: i18n.t("skills.unit_pct"), JOBS: i18n.t("skills.unit_jobs_toggle")},
-                                           selected=PCT, inline=True),
-                    class_="seg",
-                ),
+                _top_bottom("occ_top"),
+                _occupation_filter(data),
             ),
             output_widget("occupation_chart"),
             class_="box",
@@ -153,6 +174,7 @@ def page_skills_ui():
                                            selected=BOTH, inline=True),
                     class_="seg",
                 ),
+                _top_bottom("skill_top", "top_only"),
             ),
             output_widget("skill_chart"),
             class_="box",
@@ -180,6 +202,21 @@ def page_skills_server(input, output, session, state: AppState):
             with reactive.isolate():
                 current = input[picker]()
             ui.update_select(picker, choices=_choices(data, picker, lang), selected=current)
+        if "occupations" in data:
+            with reactive.isolate():
+                current = list(input.occ_pick() or ())
+            ui.update_selectize("occ_pick", choices=_occupation_choices(data, lang), selected=current,
+                                options={"placeholder": i18n.t("skills.occupation_filter_pick", lang), "plugins": ["remove_button"]})
+
+    @reactive.effect
+    @reactive.event(input.occ_pick_all)
+    def _pick_all_occupations():
+        ui.update_selectize("occ_pick", selected=sk.occupation_names(data["occupations"]))
+
+    @reactive.effect
+    @reactive.event(input.occ_pick_none)
+    def _pick_no_occupation():
+        ui.update_selectize("occ_pick", selected=[])
 
     def _picked(picker: str):
         return input[picker]() or None
@@ -233,22 +270,6 @@ def page_skills_server(input, output, session, state: AppState):
     def _measure_labels(group="measures"):
         return {m: _t(f"{group}.{k}") for m, k in MEASURE_KEYS.items()}
 
-    @reactive.effect
-    @reactive.event(input.occ_view, ignore_init=True)
-    def _occ_default_unit():
-        # the shares in % and the difference in jobs at first; either can be changed
-        ui.update_radio_buttons("occ_unit", selected=JOBS if input.occ_view() == "difference" else PCT)
-
-    @render.text
-    def occ_unit_text():
-        if input.occ_unit() == JOBS:
-            return _t("unit_occupations_jobs")
-        return _t("unit_pp") if input.occ_view() == "difference" else _t("unit_occupations")
-
-    def _as_text(values, fmt):
-        """Values (a Series or DataFrame) as hover text, '' where missing."""
-        return values.map(lambda x: "" if pd.isna(x) else fmt(x).replace("-", "−"))
-
     def _labels(group, names):
         lang = state.lang()
         return {n: _name(group, n, lang) for n in names}
@@ -259,35 +280,29 @@ def page_skills_server(input, output, session, state: AppState):
         if (empty := _missing("occupations")) is not None:
             return empty
         picked = _picked("occ_transformation")
-        # as the workbook's table calculation: percent of total of one
-        # transformation, or of all of them added up; in jobs, the Value
-        wide = sk.occupation_shares(data["occupations"], picked)
-        if wide.empty:
+        # the export's jobs as they are: one transformation's, or its "All
+        # transformations" rows; in the order of the difference, modelled mix
+        # minus today's, largest gain first (only the jobs for now: the shares
+        # and percentage points read as more than they are for a transformation
+        # with few jobs, and as shares of the losses for one that cuts jobs)
+        occ = data["occupations"]
+        jobs = sk.occupation_jobs(occ, picked)
+        if jobs.empty:
             return rc.empty_figure(_t("empty"), height=260)
-        jobs = sk.occupation_jobs(data["occupations"], picked)
-        in_jobs = input.occ_unit() == JOBS
-        # either unit in the order of its gap, modelled demand (2035) minus
-        # current workforce (2014), largest gain first
-        gap = (wide[sk.DEMAND] - wide[sk.CURRENT]).sort_values(ascending=False, kind="stable")
-        jobs_gap = (jobs[sk.DEMAND] - jobs[sk.CURRENT]).sort_values(ascending=False, kind="stable")
+        gap = sk.occupation_gap(occ, picked, jobs=True).reindex(jobs.index).sort_values(ascending=False, kind="stable")
+        # the occupations picked (all at first), then, when a number is picked,
+        # their n largest gains and n largest losses
+        gap = gap[gap.index.isin(list(input.occ_pick() or ()))]
+        gap = sk.top_and_bottom(gap, int(input.occ_top() or 0))
+        if gap.empty:
+            return rc.empty_figure(_t("empty"), height=260)
         word = _t("jobs_word")
-        colors = tuple(MEASURE_COLORS[m] for m in sk.MEASURES)
+        names = _labels("occupation_names", gap.index)
         if input.occ_view() == "difference":
-            if in_jobs:
-                extra = _as_text(gap.reindex(jobs_gap.index) * 100, lambda x: f"{x:+.2f} pp")
-                return rc.share_difference_bars(jobs_gap, _labels("occupation_names", jobs_gap.index), _t("difference_axis"),
-                                                _t("difference_hover"), colors=colors, jobs=True, hover_extra=extra, jobs_unit=word)
-            extra = _as_text(jobs_gap.reindex(gap.index), lambda x: f"{x:+,.0f} {word}")
-            return rc.share_difference_bars(gap, _labels("occupation_names", gap.index), _t("difference_axis_pp"),
-                                            _t("difference_hover"), colors=colors, hover_extra=extra)
-        if in_jobs:
-            shown = jobs.loc[jobs_gap.index]
-            extra = _as_text(wide.reindex(shown.index), lambda x: f"{x:.2%}")
-            return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels("measures_jobs"), MEASURE_COLORS,
-                                 jobs=True, hover_extra=extra, jobs_unit=word)
-        shown = wide.loc[gap.index]
-        extra = _as_text(jobs.reindex(shown.index), lambda x: f"{x:,.0f} {word}")
-        return rc.share_bars(shown, _labels("occupation_names", shown.index), _measure_labels(), MEASURE_COLORS, hover_extra=extra)
+            colors = tuple(MEASURE_COLORS[m] for m in sk.MEASURES)
+            return rc.share_difference_bars(gap, names, _t("difference_axis"), _t("difference_hover"), colors=colors, jobs=True,
+                                            jobs_unit=word)
+        return rc.share_bars(jobs.loc[gap.index], names, _measure_labels("measures_jobs"), MEASURE_COLORS, jobs=True, jobs_unit=word)
 
     @render_plotly
     @rc.bidi_for(state.lang)
@@ -299,4 +314,8 @@ def page_skills_server(input, output, session, state: AppState):
         wide = sk.shares(data["skills"], sk.ELEMENT, _picked("skill_transformation"), input.domain(), measures, of_total=True)
         if wide.empty:
             return rc.empty_figure(_t("empty"), height=260)
+        # the n most demanded (the chart's order: the last measure shown,
+        # largest first), still as shares of the whole domain
+        n = int(input.skill_top() or 0)
+        wide = wide.iloc[:n] if n else wide
         return rc.share_bars(wide, _labels("elements", wide.index), _measure_labels(), MEASURE_COLORS)
