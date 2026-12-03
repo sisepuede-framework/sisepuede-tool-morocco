@@ -219,7 +219,7 @@ def t(key: str, lang: str | None = None, default: str | None = None, **fmt) -> s
 
 def baseline_name(key: str = "results.bau", lang: str | None = None) -> str:
     """Name of strategy 0: the country's `baseline_name` (country.yaml, the same in
-    every language; Morocco: "BASE", as ssp_morocco calls it), else text `key`
+    every language; Morocco: "BAU", ssp_morocco's BASE), else text `key`
     ("Business as usual")."""
     from sisepuede_tool import countries
 

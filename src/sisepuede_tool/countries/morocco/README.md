@@ -21,7 +21,7 @@ after the current one).
 | Transformer cards | `transformer_catalog.yaml` | computed on the baseline (`SSP_COUNTRY=morocco python scripts/build_transformer_metadata.py`) |
 | Flag, colours, texts that name the country | `flag.svg`, `country.yaml` (`theme`), `i18n/` | |
 
-Strategy 0 is called BASE, as in ssp_morocco (`baseline_name`): the baseline
+Strategy 0 is shown as BAU (`baseline_name`; BASE in ssp_morocco and in the Tableau download): the baseline
 as it is, and the reference for costs & benefits. SNBC Baseline (BAU), LEDS and LEDS
 with Extra Ambition are pathways compared with it. The texts say "relative to business as usual".
 

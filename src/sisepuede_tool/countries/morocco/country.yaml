@@ -49,12 +49,13 @@ libraries:
 nemomod_base: time_period_u0
 
 # name of strategy 0 (the tool's baseline run, the reference for costs & benefits),
-# as ssp_morocco calls it; else "Business as usual" in each language
-baseline_name: BASE
+# (ssp_morocco's BASE; its code stays BASE in the Tableau download); else
+# "Business as usual" in each language
+baseline_name: BAU
 
 # pathways added when the example baseline loads: strategies of a set's
 # strategy_definitions.csv (by strategy_code), with their id, name ("strategy"
-# column) and transformations. BASE (strategy 0) is the tool's own baseline.
+# column) and transformations. BAU (strategy 0) is the tool's own baseline.
 pathways:
   - library: ssp_v2
     strategy: PFLO:BAU        # SNBC Baseline (BAU)

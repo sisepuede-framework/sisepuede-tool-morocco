@@ -219,7 +219,7 @@ countries/morocco/
 (`hidden_pages`), languages (`languages`, `default_language`), the model's
 years (`last_year: 2070`), NemoMod's fixed historical years
 (`nemomod_base: time_period_u0`), the name of strategy 0 (`baseline_name:
-BASE`), the transformation set (`libraries`) and the ready-made pathways
+BAU`), the transformation set (`libraries`) and the ready-made pathways
 (`pathways`, by strategy code in `strategy_definitions.csv`). Runs go through
 sisepuede's own `Strategies` collection, built from the same table the tool
 exports as `strategy_definitions.csv`.
