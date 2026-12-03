@@ -19,9 +19,11 @@ for each target year and emission group in the country's article6/ files. Shows:
   by region, income group and type, with this page's price dashed; the
   latest prices in a table, each with a "Use" button that puts it in "All
   years" (still applied by the user); Morocco's status; the source;
-- the emissions of every visible pathway (BAU and NDC too), with the gap
-  between the NDC pathway and each pathway that earns credits shaded over the
-  target years (green below the NDC, red above): where the credits come from;
+- the emissions of two visible pathways picked above the chart (BAU too),
+  with the gap between them shaded over the target years (green where the
+  pathway is below the one it is compared with, red above); at first the
+  country's `article6.compare` pair, else the NDC pathway and the first one
+  that earns credits;
   the years after the NDC2.0 targets (2035) shaded grey, here and in the
   credit chart;
 - credit value per target year, stacked by emission group (subsector colours),
@@ -70,6 +72,9 @@ from sisepuede_tool.ui.components.info_tip import info_tip
 from sisepuede_tool.ui.state import AppState
 
 
+# the year of the pathways chart's dotted line and labels (each line's
+# emissions, the change from BAU): the charts' milestone year (country.yaml `mark_year`)
+MARK_YEAR = rc.MARK_YEAR
 SHOW_GROUPS_CHART = True  # credits by emission group (False hides it, with its notes under the KPIs instead)
 
 
@@ -179,11 +184,12 @@ def _credits_boxes() -> list:
         ui.div(
             ui.div(
                 ui.span(i18n.t("article_6.pathways_chart"), class_="section-label"),
-                info_tip(i18n.t("article_6.pathways_chart_tip", year=a6.NDC_LAST_YEAR)),
+                info_tip(i18n.t("article_6.pathways_chart_tip", year=a6.NDC_LAST_YEAR, mark=MARK_YEAR)),
                 ui.span("MtCO₂e", class_="small muted"),
                 export_button("pathways_chart", i18n.t("article_6.pathways_chart")),
                 class_="box-head",
             ),
+            ui.output_ui("compare_ui"),
             output_widget("pathways_chart"),
             class_="box",
         ),
@@ -556,11 +562,31 @@ def page_article_6_server(input, output, session, state: AppState):
             )
         return ui.div(*tiles, class_="kpi-row")
 
-    @render_plotly
+    @reactive.calc
+    def pair_estimates():
+        """[(pathway id, "pathway vs reference", estimate)]: the credits (emission
+        reductions) of the pathway picked above the pathways chart against the
+        one it is compared with, by group: the reference run's emissions by
+        group are the targets. Empty when there is no pair to compare."""
+        if not a6.HAS_TARGETS:
+            return []
+        _, rows = _chart_rows()
+        pathway, reference = _picked_compare(rows)
+        runs = {sid: (name, rr) for sid, name, rr in rows}
+        if pathway not in runs or reference not in runs:
+            return []
+        ma = state.model_attributes.get()
+        used = ref_used()
+        targets = a6.targets_from_run(runs[reference][1].df_output, ma, used)
+        est = a6.credit_estimate(runs[pathway][1].df_output, ma, {**used, "targets": targets})
+        title = _t("pair_title", pathway=runs[pathway][0], reference=runs[reference][0])
+        return [(pathway, title, est)]
 
+    @render_plotly
     @rc.bidi_for(state.lang)
     def groups_chart():
-        _, rows = estimates()
+        # the pair picked above the pathways chart (LEDS vs Unconditional at first)
+        rows = pair_estimates()
         if not rows:
             return rc.empty_figure(_t("empty_none"), height=360)
         frames = {
@@ -735,29 +761,106 @@ def page_article_6_server(input, output, session, state: AppState):
     def aggregate_chart():
         return _ranked_figure("aggregate")
 
+    def _chart_rows():
+        bid, rows = results_bar.runs_for_page(state)
+        return bid, [(sid, name, rr) for sid, name, rr in rows if rr is not None and rr.ok and rr.df_output is not None]
+
+    def _compare_pair(rows) -> tuple:
+        """(pathway id, reference id) compared at first: the country's
+        `article6.compare` pair where shown; else the NDC pathway (country.yaml
+        `article6.reference_pathway`, or the first visible one that earns no
+        credits, BAU aside) and the first one that earns credits."""
+        sids = [sid for sid, _, _ in rows]
+        wanted = a6.compare_default()
+        ref_sid = a6.reference_strategy_id()
+        ndc = ref_sid if ref_sid in sids else next((s for s in sids if s != 0 and not _earns_credits(s)), None)
+        reference = wanted["reference"] if wanted["reference"] in sids else ndc
+        pathway = wanted["pathway"] if wanted["pathway"] in sids else next((s for s in sids if _earns_credits(s) and s != reference), None)
+        if reference is None:
+            reference = next((s for s in sids if s != pathway), None)
+        if pathway is None:
+            pathway = next((s for s in sids if s != reference), None)
+        return pathway, reference
+
+    def _picked_compare(rows) -> tuple:
+        """The two pathways picked above the chart (ids), the defaults until picked."""
+        sids = {sid for sid, _, _ in rows}
+        default = _compare_pair(rows)
+        out = []
+        for name, d in zip(("compare_pathway", "compare_reference"), default):
+            try:
+                v = input[name]()
+            except Exception:  # not drawn yet
+                v = None
+            out.append(int(v) if v not in (None, "") and int(v) in sids else d)
+        return tuple(out)
+
+    @render.ui
+    def compare_ui():
+        _, rows = _chart_rows()
+        if len(rows) < 2:
+            return None
+        choices = {str(sid): name for sid, name, _ in rows}
+        with reactive.isolate():
+            pathway, reference = _picked_compare(rows)
+        return ui.div(
+            ui.input_select("compare_pathway", _t("compare_pathway"), choices, selected=str(pathway), width="260px"),
+            ui.input_select("compare_reference", _t("compare_reference"), choices, selected=str(reference), width="260px"),
+            class_="btn-row a6-compare",
+        )
+
+    def _marks(series: dict, bau_name):
+        """(year, {name: text}) for the pathways chart: each line's emissions in
+        the mark year (2035, else the last headline year), and the others'
+        change from BAU: "−21.5% (103 Mt)" (no name: the legend has them)."""
+        year = MARK_YEAR if MARK_YEAR in years else (headline[-1] if headline else None)
+        if year is None:
+            return None
+        lang = state.lang()
+        bau = series.get(bau_name)
+        base = float(bau.get(year)) if bau is not None and year in bau.index else None
+        texts = {}
+        for name, s in series.items():
+            if year not in s.index:
+                continue
+            v = float(s.loc[year])
+            mt = i18n.isolate(f"{v:,.0f} Mt", lang)
+            if name == bau_name or not base:
+                texts[name] = mt
+            else:
+                pct = (v / base - 1) * 100
+                texts[name] = f"{i18n.isolate(f'{chr(0x2212) if pct < 0 else '+'}{abs(pct):.1f}%', lang)} ({mt})"
+        return year, texts
+
     @render_plotly
     @rc.bidi_for(state.lang)
     def pathways_chart():
-        """Every visible pathway (BAU and NDC too), with the gap between the NDC
-        pathway (the first visible one that earns no credits, BAU aside) and each
-        pathway that earns credits shaded over the target years, green below the
-        NDC and red above."""
-        bid, rows = results_bar.runs_for_page(state)
-        rows = [(sid, name, rr) for sid, name, rr in rows if rr is not None and rr.ok and rr.df_output is not None]
+        """The two pathways picked above the chart, with the gap between them
+        shaded over the target years: green where the pathway emits less than the
+        one it is compared with, red where it emits more."""
+        bid, rows = _chart_rows()
         if not rows:
             return rc.empty_figure(_t("empty_none"), height=360)
+        pathway, reference = _picked_compare(rows)
+        # the two picked, and BAU (strategy 0) for their change from it: always
+        # drawn, even with its chip off in the results bar, once it has run
+        bau = pathway_service.BAU_STRATEGY_ID
+        rows = [r for r in rows if r[0] in (pathway, reference, bau)]
+        if bau not in {r[0] for r in rows}:
+            rr = state.run_results.get().get((bau, bid))
+            if rr is not None and rr.ok and rr.df_output is not None:
+                rows.append((bau, results_bar.pathway_name(state, bau), rr))
+        rows.sort(key=lambda r: (r[0] != bau, r[0] != reference))  # BAU's line first, then the reference's
         ma = state.model_attributes.get()
         series = {name: a6.emissions_by_year(rr.df_output, ma, ref) for _, name, rr in rows}
         sid_colors = results_bar.colors_for(state, bid)
         colors = {name: sid_colors.get(sid, rc.OTHER_COLOR) for sid, name, _ in rows}
-        # the targets' pathway (country.yaml article6.reference_pathway) when shown,
-        # else the first visible one that earns no credits (BAU aside)
-        ref_sid = a6.reference_strategy_id()
-        ndc = next((name for sid, name, _ in rows if sid == ref_sid), None) if ref_sid is not None else None
-        ndc = ndc or next((name for sid, name, _ in rows if sid != 0 and not _earns_credits(sid)), None)
-        gaps = [(ndc, name) for sid, name, _ in rows if ndc and _earns_credits(sid)]
+        names = {sid: name for sid, name, _ in rows}
+        gaps = [(names[reference], names[pathway])] if pathway in names and reference in names and pathway != reference else []
+        ref_name = names.get(reference, "")
         return rc.gap_lines(
-            series, colors, "MtCO₂e", gaps=gaps, gap_years=(years[0], years[-1]), gap_label=_t("beyond_ndc"), above_label=_t("above_ndc"),
+            series, colors, "MtCO₂e", gaps=gaps, gap_years=(years[0], years[-1]), marks=_marks(series, names.get(bau)),
+            gap_label=_t("below_reference", name=ref_name), above_label=_t("above_reference", name=ref_name),
             outside=(a6.NDC_LAST_YEAR, _t("after_ndc_targets", year=a6.NDC_LAST_YEAR)), years=state.results_years.get(),
         )
 
@@ -810,7 +913,7 @@ def page_article_6_server(input, output, session, state: AppState):
         in the whole-economy chart its transformations ("group|kernel") picked
         in its filter (all when none)."""
         if kind == "group":
-            _, rows = estimates()
+            rows = pair_estimates()
             return {g for _, _, est in rows for g in est.loc[est["value_musd"].abs() > 1e-9, a6.FIELD_GROUP]}
         df = ranked_files["ranked" if kind == "sector" else kind]
         df = df[df["value_musd"].abs() > 1e-9]

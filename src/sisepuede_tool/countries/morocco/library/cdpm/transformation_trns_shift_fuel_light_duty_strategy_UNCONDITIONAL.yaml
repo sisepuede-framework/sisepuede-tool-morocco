@@ -1,0 +1,20 @@
+# Unconditional pathway (CDPM): TX:TRNS:SHIFT_FUEL_LIGHT_DUTY_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 17, 'n_tp_ramp': 23, 'alpha_logistic': 0.0}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: Unconditional (33% of LEDS)
+identifiers:
+  transformation_code: TX:TRNS:SHIFT_FUEL_LIGHT_DUTY_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - TRNS: Electrify light duty road transport'
+parameters:
+  categories:
+  - road_light
+  - powered_bikes
+  dict_fuel_allocation:
+    fuel_electricity: 1.0
+  magnitude: 1.0
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.014348,
+    0.028696, 0.043043, 0.057391, 0.071739, 0.086087, 0.100435, 0.114783, 0.12913, 0.143478, 0.157826, 0.172174, 0.186522,
+    0.20087, 0.215217, 0.229565, 0.243913, 0.258261, 0.272609, 0.286957, 0.301304, 0.315652, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:TRNS:SHIFT_FUEL_LIGHT_DUTY

@@ -1,0 +1,14 @@
+# Unconditional pathway (CDPM): TX:LNDU:DEC_DEFORESTATION_STRATEGY_LEDS at 30%.
+# magnitude 30% of the way from business as usual (0.989624) to LEDS (0.99999).
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (30% of LEDS): Halt deforestation of primary and secondary forests'
+identifiers:
+  transformation_code: TX:LNDU:DEC_DEFORESTATION_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (30% of LEDS) - LNDU: Stop deforestation'
+parameters:
+  magnitude: 0.9927338
+  vec_implementation_ramp:
+    n_tp_ramp: 5
+    tp_0_ramp: 10
+transformer: TFR:LNDU:DEC_DEFORESTATION

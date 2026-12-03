@@ -1,0 +1,15 @@
+# Unconditional pathway (CDPM): TX:SCOE:DEC_DEMAND_HEAT_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'alpha_logistic': 0.0, 'n_tp_ramp': 20, 'tp_0_ramp': 10}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: Unconditional (33% of LEDS)
+identifiers:
+  transformation_code: TX:SCOE:DEC_DEMAND_HEAT_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - SCOE: Reduce end-use demand for heat energy by improving building shell'
+parameters:
+  magnitude: 0.05
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0165, 0.033, 0.0495, 0.066, 0.0825, 0.099,
+    0.1155, 0.132, 0.1485, 0.165, 0.1815, 0.198, 0.2145, 0.231, 0.2475, 0.264, 0.2805, 0.297, 0.3135, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33]
+transformer: TFR:SCOE:DEC_DEMAND_HEAT

@@ -1,0 +1,17 @@
+# Unconditional pathway (CDPM): TX:PFLO:INC_HEALTHIER_DIETS_STRATEGY_LEDS at 30%.
+# magnitude_red_meat 30% of the way from business as usual (1.0) to LEDS (0.3).
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (30% of LEDS): Includes a reduction in the demand for red meat and allows for changes to different
+  crop demands.'
+identifiers:
+  transformation_code: TX:PFLO:INC_HEALTHIER_DIETS_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (30% of LEDS) - PFLO: Change diets'
+parameters:
+  magnitude_red_meat: 0.79
+  vec_implementation_ramp:
+    tp_0_ramp: 8
+    n_tp_ramp: 25
+    alpha_logistic: 0.3
+    window_logistic: [-8, 8]
+transformer: TFR:PFLO:INC_HEALTHIER_DIETS

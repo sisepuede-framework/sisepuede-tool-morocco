@@ -1,0 +1,15 @@
+# Unconditional pathway (CDPM): TX:TRDE:DEC_DEMAND_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 10, 'n_tp_ramp': 25}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: Unconditional (33% of LEDS)
+identifiers:
+  transformation_code: TX:TRDE:DEC_DEMAND_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - TRDE: Reduce demand for transport'
+parameters:
+  magnitude: 0.375
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0132, 0.0264, 0.0396, 0.0528, 0.066,
+    0.0792, 0.0924, 0.1056, 0.1188, 0.132, 0.1452, 0.1584, 0.1716, 0.1848, 0.198, 0.2112, 0.2244, 0.2376, 0.2508, 0.264, 0.2772,
+    0.2904, 0.3036, 0.3168, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:TRDE:DEC_DEMAND

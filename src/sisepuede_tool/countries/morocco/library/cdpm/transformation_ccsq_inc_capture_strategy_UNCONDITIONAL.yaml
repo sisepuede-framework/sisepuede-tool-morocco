@@ -1,0 +1,15 @@
+# Unconditional pathway (CDPM): TX:CCSQ:INC_CAPTURE_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 6, 'n_tp_ramp': 25, 'alpha_logistic': 0.6, 'window_logistic': [-2, 10]}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (33% of LEDS): Increase Direct Air Capture deployment to 50 MT CO2e by final time period.'
+identifiers:
+  transformation_code: TX:CCSQ:INC_CAPTURE_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - CCSQ: Increase direct air capture'
+parameters:
+  magnitude: 15.0
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.018827, 0.042471, 0.070771, 0.102232, 0.134192, 0.163782,
+    0.189055, 0.20944, 0.225414, 0.237923, 0.247938, 0.256255, 0.263457, 0.269944, 0.275977, 0.281725, 0.287296, 0.292757,
+    0.298149, 0.303498, 0.308821, 0.314127, 0.319424, 0.324714, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:CCSQ:INC_CAPTURE

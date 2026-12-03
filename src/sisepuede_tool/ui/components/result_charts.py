@@ -21,6 +21,10 @@ from sisepuede_tool import countries
 from sisepuede_tool.services import i18n
 from sisepuede_tool.services.emissions_service import SUBSECTORS
 
+# the milestone year the charts mark with a dotted line (country.yaml
+# `mark_year`; Morocco 2035, the NDC 3.0 year), else 2030
+MARK_YEAR = int(countries.active().get("mark_year") or 2030)
+
 FONT = "IBM Plex Sans, IBM Plex Sans Arabic, system-ui, sans-serif"
 MONO = "IBM Plex Mono, IBM Plex Sans Arabic, ui-monospace, monospace"
 TEXT = "#1C2B33"
@@ -370,7 +374,7 @@ def stacked_panels(
     share: bool = False,
     net: Optional[Dict[str, pd.Series]] = None,
     height: int = 340,
-    mark_year: Optional[int] = 2030,
+    mark_year: Optional[int] = MARK_YEAR,
     legend_right: bool = True,
     lang: Optional[str] = None,
     years: Years = None,
@@ -486,8 +490,8 @@ def lines_by_pathway(
         )
     fig.update_yaxes(title_text=unit, title_font=dict(size=fs(11.5), color=LABEL))
     fig.update_xaxes(tickvals=year_ticks(years))
-    if years is None or years[0] < 2030 < years[1]:
-        fig.add_vline(x=2030, line=dict(color=ZERO, width=1, dash="dot"))
+    if years is None or years[0] < MARK_YEAR < years[1]:
+        fig.add_vline(x=MARK_YEAR, line=dict(color=ZERO, width=1, dash="dot"))
     return _base_layout(fig, height, legend_right=True)
 
 
@@ -1189,12 +1193,15 @@ def gap_lines(
     outside: Optional[Tuple[int, str]] = None,
     height: int = 360,
     years: Years = None,
+    marks: Optional[Tuple[int, Dict[str, str]]] = None,
 ) -> go.Figure:
     """One line per pathway (`series`: {name: Series by year}, BAU first), with
     the gap between two of them shaded (`gaps`: [(reference, pathway)]): green
     where the pathway emits less than the reference (`gap_label`), red where it
     emits more (`above_label`), over `gap_years` (first, last) only when given.
-    `outside` (year, label): the years from `year` on shaded grey, with the label."""
+    `outside` (year, label): the years from `year` on shaded grey, with the label.
+    `marks` (year, {name: text}): a dot on those lines in that year (a dotted
+    line marks the year), with the text beside it in the line's colour."""
     series = {k: s[in_years(s.index, years)] for k, s in series.items()}
     fig = go.Figure()
     legend_done = set()
@@ -1229,6 +1236,28 @@ def gap_lines(
     fig.update_yaxes(title_text=unit, title_font=dict(size=fs(11.5), color=LABEL))
     fig.update_xaxes(tickvals=year_ticks(years))
     fig = _base_layout(fig, height, legend_right=True)
+    # after the base layout, which gives every annotation its own font
+    if marks is not None:
+        year, texts = marks
+        shown = {n: s for n, s in series.items() if n in texts and year in s.index}
+        if shown:
+            fig.add_vline(x=year, line=dict(color=LABEL, width=1, dash="dot"))
+        # one line of text each, moved apart when two lines are close that year
+        # (18 px apart at least, on a plot some 260 px high)
+        values = pd.concat(list(series.values()))
+        span = float(values.max() - min(values.min(), 0.0)) or 1.0
+        px_per_unit = (height - 100) / span
+        placed, shift = None, {}
+        for name, s in sorted(shown.items(), key=lambda kv: -float(kv[1].loc[year])):
+            y = float(s.loc[year]) * px_per_unit
+            y_at = y if placed is None else min(y, placed - 18)
+            shift[name], placed = y_at - y, y_at
+        for name, s in shown.items():
+            color = colors.get(name, OTHER_COLOR)
+            fig.add_trace(go.Scatter(x=[year], y=[s.loc[year]], mode="markers", marker=dict(size=8, color=color, line=dict(width=1.5, color="white")),
+                                     showlegend=False, hoverinfo="skip"))
+            fig.add_annotation(x=year, y=s.loc[year], text=texts[name], showarrow=False, xanchor="left", xshift=8, yshift=shift[name],
+                               align="left", font=dict(size=fs(11.5), color=color, family=MONO), bgcolor="rgba(255,253,248,0.9)")
     last = max((int(s.index.max()) for s in series.values() if len(s)), default=None)
     if outside is not None and outside[0] is not None and last is not None and outside[0] < last:
         _shade_outside(fig, outside[0], last, outside[1])

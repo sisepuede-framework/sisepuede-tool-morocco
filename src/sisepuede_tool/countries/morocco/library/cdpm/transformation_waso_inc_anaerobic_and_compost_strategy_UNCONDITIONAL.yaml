@@ -1,0 +1,17 @@
+# Unconditional pathway (CDPM): TX:WASO:INC_ANAEROBIC_AND_COMPOST_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 5, 'n_tp_ramp': 22, 'alpha_logistic': 0.6, 'window_logistic': [-3, 8]}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (33% of LEDS): Increase the fraction of yard, food, and sludge waste that is treated by anaerobic
+  digesters or compost'
+identifiers:
+  transformation_code: TX:WASO:INC_ANAEROBIC_AND_COMPOST_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - WASO: Increase composting and biogas'
+parameters:
+  magnitude_biogas: 0.36
+  magnitude_compost: 0.27
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.011912, 0.026925, 0.046071, 0.07006, 0.098641, 0.130104, 0.161567,
+    0.190148, 0.214138, 0.233284, 0.248296, 0.260208, 0.269975, 0.27833, 0.285785, 0.292678, 0.299223, 0.305556, 0.311758,
+    0.31788, 0.323955, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:WASO:INC_ANAEROBIC_AND_COMPOST

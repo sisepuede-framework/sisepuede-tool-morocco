@@ -1,0 +1,15 @@
+# Unconditional pathway (CDPM): TX:SCOE:INC_EFFICIENCY_APPLIANCE_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 14, 'n_tp_ramp': 15, 'alpha_logistic': 0.9, 'window_logistic': [-6.75, 6.5]}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: Unconditional (33% of LEDS)
+identifiers:
+  transformation_code: TX:SCOE:INC_EFFICIENCY_APPLIANCE_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - SCOE: Increase appliance efficiency'
+parameters:
+  magnitude: 0.5
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.002693, 0.006078,
+    0.011107, 0.01993, 0.036977, 0.069433, 0.122856, 0.18953, 0.248315, 0.286473, 0.307069, 0.317642, 0.32345, 0.327168, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:SCOE:INC_EFFICIENCY_APPLIANCE

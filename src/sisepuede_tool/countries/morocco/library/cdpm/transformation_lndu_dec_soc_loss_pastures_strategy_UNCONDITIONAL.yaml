@@ -1,0 +1,16 @@
+# Unconditional pathway (CDPM): TX:LNDU:DEC_SOC_LOSS_PASTURES_STRATEGY_LEDS at 30%.
+# magnitude 30% of the way from business as usual (0.0) to LEDS (0.95).
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: "Unconditional (30% of LEDS):  | Decrease soil organic carbon loss in grasslands through sustainable grazing\
+  \ practices\r\n | \r\n | **Grasslands**: Increase :math:`F_{MG}` for ``grasslands`` to 1.157 (see V4, Chapter 6, Table 6.2\
+  \ [2019R] for grasslands management factors :math:`F_{MG}` under different management regimes--mean of *Improved Grassland*)"
+identifiers:
+  transformation_code: TX:LNDU:DEC_SOC_LOSS_PASTURES_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (30% of LEDS) - LNDU: Expand sustainable grazing practices'
+parameters:
+  magnitude: 0.285
+  vec_implementation_ramp:
+    tp_0_ramp: 10
+    n_tp_ramp: 25
+transformer: TFR:LNDU:DEC_SOC_LOSS_PASTURES

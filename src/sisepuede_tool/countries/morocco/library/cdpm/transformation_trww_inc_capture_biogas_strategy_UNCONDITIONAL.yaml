@@ -1,0 +1,14 @@
+# Unconditional pathway (CDPM): TX:TRWW:INC_CAPTURE_BIOGAS_STRATEGY_LEDS at 33%.
+# LEDS parameters; implementation ramp 33% of LEDS's ({'tp_0_ramp': 10, 'n_tp_ramp': 10, 'alpha_logistic': 0.0}), one value per year from 2015.
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: Unconditional (33% of LEDS)
+identifiers:
+  transformation_code: TX:TRWW:INC_CAPTURE_BIOGAS_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (33% of LEDS) - TRWW: Increase biogas capture'
+parameters:
+  magnitude: 0.85
+  vec_implementation_ramp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.033, 0.066, 0.099, 0.132, 0.165, 0.198,
+    0.231, 0.264, 0.297, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33,
+    0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33]
+transformer: TFR:TRWW:INC_CAPTURE_BIOGAS

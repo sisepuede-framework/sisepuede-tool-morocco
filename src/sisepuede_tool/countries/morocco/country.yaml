@@ -42,6 +42,13 @@ libraries:
     dir: library/ssp_v2
     label: SSP v2
     strategy_definitions: strategy_definitions.csv   # in dir: the strategies below
+  # CDPM's own pathways, not from ssp_morocco (the refresh of ssp_v2 would delete
+  # them there): the Unconditional pathway, LEDS at 33% (land and farming 30%).
+  # Its strategy also uses ssp_v2's SNBC electricity and LEDS bound on land classes.
+  cdpm:
+    dir: library/cdpm
+    label: CDPM
+    strategy_definitions: strategy_definitions.csv
 
 # NemoMod's fixed historical years for a pathway without its own base year:
 # up to sisepuede's time_period_u0 (the year after the current one), as
@@ -53,6 +60,10 @@ nemomod_base: time_period_u0
 # "Business as usual" in each language
 baseline_name: BAU
 
+# the milestone year the charts mark with a dotted line (the NDC 3.0 year; the
+# A6 pathways chart labels each line there); else 2030
+mark_year: 2035
+
 # pathways added when the example baseline loads: strategies of a set's
 # strategy_definitions.csv (by strategy_code), with their id, name ("strategy"
 # column) and transformations. BAU (strategy 0) is the tool's own baseline.
@@ -63,6 +74,8 @@ pathways:
     strategy: PFLO:LEDS       # LEDS (NDC/LEDS)
   - library: ssp_v2
     strategy: PFLO:LEDS_AMB   # LEDS with Extra Ambition (6005, demonstrates A6)
+  - library: cdpm
+    strategy: PFLO:UNCONDITIONAL   # Unconditional (7001): about -21% vs BAU in 2035
 # (strategy_definitions.csv also has All Actions, 6002 PFLO:ALL, and the TORNADO /
 # WHIRLPOOL strategies 6006-6173: not run for Morocco, only the ones above are read)
 
@@ -110,4 +123,8 @@ article6:
   # the targets' pathway, and the pathways whose transformations earn no credits
   # (only a pathway with transformations beyond them does: LEDS with Extra Ambition)
   reference_pathway: PFLO:LEDS
-  no_credit_pathways: [PFLO:BAU, PFLO:LEDS]
+  # (Unconditional is less ambitious than LEDS: none of its transformations earns credits)
+  no_credit_pathways: [PFLO:BAU, PFLO:LEDS, PFLO:UNCONDITIONAL]
+  # the pathways chart's two lines at first (strategy codes, BASE for BAU); the
+  # page's selectors change them: LEDS, the Conditional pathway, vs Unconditional
+  compare: {pathway: PFLO:LEDS, reference: PFLO:UNCONDITIONAL}

@@ -243,6 +243,25 @@ def emissions_by_year(df_output: pd.DataFrame, model_attributes, ref: Optional[D
     return out
 
 
+def targets_from_run(df_output: pd.DataFrame, model_attributes, ref: Optional[Dict[str, pd.DataFrame]] = None) -> pd.DataFrame:
+    """A run's emissions as targets: [year, emission_grouping, target_mt_co2e]
+    for the years and groups of the country's targets, as ssp_asix sums them
+    (get_emissions_from_target_years()). credit_estimate() of another run with
+    these is that run's credits (emission reductions) against this one."""
+    ref = ref or load_reference()
+    m = asix()
+    tp = _time_periods(model_attributes)
+    field = m.get_field_emission_target(TARGETS_SOURCE, model_attributes)
+    grid = ref["targets"].loc[ref["targets"][FIELD_TARGET].notna(), ["year", FIELD_GROUP]].drop_duplicates()
+    grid = grid.rename(columns={"year": tp.field_year}).assign(**{field: 0.0})
+    em = m.get_emissions_from_target_years(df_output, ref["groupings"], grid, field, TARGETS_SOURCE, model_attributes, tp)
+    # the zero targets it was asked with go first: ssp_asix's column may have our name
+    em = em.drop(columns=[field], errors="ignore")
+    out = em.rename(columns={tp.field_year: "year", "emission_total_co2e": FIELD_TARGET})[["year", FIELD_GROUP, FIELD_TARGET]]
+    out["year"] = out["year"].astype(int)
+    return out.reset_index(drop=True)
+
+
 def price_by_year(prices: pd.DataFrame, years) -> Dict[int, float]:
     """{year: carbon price (USD/tCO2e)} for `years` (NaN when the table has no price)."""
     p = prices.set_index("year")[FIELD_PRICE]
@@ -282,26 +301,49 @@ def no_credit_codes(library_items) -> list:
     strategies = _A6.get("no_credit_pathways")
     if not strategies:
         return [i.code for i in library_items if i.source == library_service.SOURCE_NDC]
-    source = _library_source()
-    return [c for s in strategies for c in library_service.library_strategy(source, s)["codes"]]
+    return [c for s in strategies for c in _library_strategy(s)["codes"]]
 
 
 def reference_strategy_id() -> Optional[int]:
     """Strategy id of the pathway the NDC targets come from (country.yaml
     `article6.reference_pathway`), or None (Egypt: the first visible pathway
     that earns no credits)."""
+    code = _A6.get("reference_pathway")
+    return int(_library_strategy(code)["strategy_id"]) if code else None
+
+
+def compare_default() -> Dict[str, Optional[int]]:
+    """The two pathways the pathways chart compares at first (country.yaml
+    `article6.compare`: {pathway, reference}, strategy codes of the library set,
+    BASE for business as usual), as {"pathway": id, "reference": id}; None
+    where the country sets none (the page then picks its own)."""
+    out = {}
+    for role in ("pathway", "reference"):
+        code = (_A6.get("compare") or {}).get(role)
+        if not code:
+            out[role] = None
+        elif code == "BASE":
+            out[role] = 0
+        else:
+            try:
+                out[role] = int(_library_strategy(code)["strategy_id"])
+            except (KeyError, ValueError):
+                out[role] = None  # a code the library doesn't have (yet)
+    return out
+
+
+def _library_strategy(code: str) -> dict:
+    """The strategy `code` of the country's ready-made pathways' library sets
+    (the first that has it: Morocco's ssp_v2, then its own cdpm); KeyError if none."""
     from sisepuede_tool.services import library_service
 
-    code = _A6.get("reference_pathway")
-    return int(library_service.library_strategy(_library_source(), code)["strategy_id"]) if code else None
-
-
-def _library_source() -> str:
-    """The library set of the country's ready-made pathways (the first one with strategies)."""
-    for p in config.COUNTRY.pathways:
-        if p.get("strategy"):
-            return p["library"]
-    raise KeyError("article6 reference pathways need a library set with strategy_definitions")
+    sources = list(dict.fromkeys(p["library"] for p in config.COUNTRY.pathways if p.get("strategy")))
+    for source in sources:
+        try:
+            return library_service.library_strategy(source, code)
+        except KeyError:
+            continue
+    raise KeyError(f"{code!r} is in none of the library sets {sources}")
 
 
 def earns_credits(codes: Iterable[str], ndc_codes: Iterable[str]) -> bool:

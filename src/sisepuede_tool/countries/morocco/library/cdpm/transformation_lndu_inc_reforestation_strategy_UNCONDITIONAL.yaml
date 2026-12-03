@@ -1,0 +1,19 @@
+# Unconditional pathway (CDPM): TX:LNDU:INC_REFORESTATION_STRATEGY_LEDS at 30%.
+# magnitude 30% of the way from business as usual (0.0) to LEDS (3.0).
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (30% of LEDS): Increases probability of input land use classes being converted to secondary forests.
+  This transformation can be defined for specific land use classes--e.g., converting only shrublands and croplands to'
+identifiers:
+  transformation_code: TX:LNDU:INC_REFORESTATION_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (30% of LEDS) - LNDU: Increase Reforestation'
+parameters:
+  cats_inflow_restriction:
+  - croplands
+  - other
+  - shrublands
+  magnitude: 0.8999999999999999
+  vec_implementation_ramp:
+    n_tp_ramp: 25
+    tp_0_ramp: 10
+transformer: TFR:LNDU:INC_REFORESTATION

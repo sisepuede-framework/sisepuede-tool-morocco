@@ -1,0 +1,14 @@
+# Unconditional pathway (CDPM): TX:SOIL:DEC_N_APPLIED_STRATEGY_LEDS at 30%.
+# magnitude 30% of the way from business as usual (0.0) to LEDS (0.25).
+# Written by the search for a pathway at about -21% vs BAU in 2035 (2026-12-02, with services/sisepuede_fixes.py).
+citations: null
+description: 'Unconditional (30% of LEDS): Decrease total nitrogen applied  through more precise fertilizer use (default 5%)'
+identifiers:
+  transformation_code: TX:SOIL:DEC_N_APPLIED_STRATEGY_UNCONDITIONAL
+  transformation_name: 'Unconditional (30% of LEDS) - SOIL: Improve fertilizer application'
+parameters:
+  magnitude: 0.075
+  vec_implementation_ramp:
+    tp_0_ramp: 10
+    n_tp_ramp: 25
+transformer: TFR:SOIL:DEC_N_APPLIED

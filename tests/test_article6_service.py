@@ -188,15 +188,14 @@ def test_country_reference_pathways():
         pytest.skip("the country uses its NDC set (Egypt)")
     items = library_service.load_all_libraries()
     no_credit = a6.no_credit_codes(items)
-    source = a6._library_source()
     for code in settings["no_credit_pathways"]:
-        assert not a6.earns_credits(library_service.library_strategy(source, code)["codes"], no_credit), code
+        assert not a6.earns_credits(a6._library_strategy(code)["codes"], no_credit), code
     beyond = [p["strategy"] for p in countries.active().pathways
               if p.get("strategy") and p["strategy"] not in settings["no_credit_pathways"]]
     assert beyond, "no ready-made pathway earns credits"
     for code in beyond:
-        assert a6.earns_credits(library_service.library_strategy(source, code)["codes"], no_credit), code
-    ref = library_service.library_strategy(source, settings["reference_pathway"])
+        assert a6.earns_credits(a6._library_strategy(code)["codes"], no_credit), code
+    ref = a6._library_strategy(settings["reference_pathway"])
     assert a6.reference_strategy_id() == int(ref["strategy_id"])
 
 
@@ -226,3 +225,34 @@ def test_conflicting_rows_are_left_out(tmp_path):
     assert df["value_musd"].tolist() == [5.0]
     assert a6.left_out(df) == ["TFR:B"]
     assert a6.ranked_group_macs(p) == {"Transportation": 10.0}
+
+
+def test_compare_default_is_in_the_library():
+    """The pathways chart's first pair (country.yaml `article6.compare`) names
+    pathways the library has (Morocco: LEDS vs Unconditional)."""
+    from sisepuede_tool import countries
+
+    pair = countries.active().article6.get("compare")
+    if not pair:
+        pytest.skip("the country sets no pair")
+    ids = a6.compare_default()
+    for role in ("pathway", "reference"):
+        assert ids[role] is not None, role
+        if pair[role] != "BASE":
+            assert ids[role] == int(a6._library_strategy(pair[role])["strategy_id"])
+
+
+def test_credits_against_another_run(model_attributes):
+    """A run's emissions by group as the targets (targets_from_run): another
+    run's credits are its reductions against it, zero against itself."""
+    ref = _ref()
+    targets = a6.targets_from_run(_output(), model_attributes, ref).set_index(["year", "emission_grouping"])[a6.FIELD_TARGET]
+    assert targets.to_dict() == {(2030, "Energy"): 90.0, (2030, "Waste"): 12.0, (2035, "Energy"): 80.0, (2035, "Waste"): 8.0}
+    lower = _output().assign(emission_co2e_subsector_total_entc=lambda d: d["emission_co2e_subsector_total_entc"] - 5.0)
+    against = {**ref, "targets": targets.reset_index()}
+    est = a6.credit_estimate(lower, model_attributes, against).set_index(["year", "emission_grouping"])
+    assert est.loc[(2035, "Energy"), "credits_mt"] == pytest.approx(5.0)  # 5 Mt below the other run
+    assert est.loc[(2035, "Energy"), "value_musd"] == pytest.approx(100.0)  # at 20 USD/t
+    assert est.loc[(2035, "Waste"), "credits_mt"] == pytest.approx(0.0)
+    same = a6.credit_estimate(_output(), model_attributes, against)
+    assert (same["credits_mt"].abs() < 1e-9).all()
