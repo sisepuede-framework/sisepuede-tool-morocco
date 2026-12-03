@@ -1,0 +1,5 @@
+# Chart texts that name the country's own organizations (ar).
+# The other chart texts are in resources/i18n/ar/charts.yaml.
+
+"charts":
+  "export_source_default": "المصدر: CDPM"
