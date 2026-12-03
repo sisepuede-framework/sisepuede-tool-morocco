@@ -26,6 +26,7 @@ from sisepuede.core.attribute_table import AttributeTable
 from sisepuede.core.model_attributes import ModelAttributes
 
 from sisepuede_tool import config, countries
+from sisepuede_tool.services import sisepuede_fixes  # noqa: F401  (fixes to sisepuede, applied on import)
 
 
 def build_model_attributes() -> ModelAttributes:
