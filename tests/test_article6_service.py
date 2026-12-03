@@ -233,6 +233,8 @@ def test_compare_default_is_in_the_library():
     from sisepuede_tool import countries
 
     pair = countries.active().article6.get("compare")
+    # the credits by group compare the pair only where the country names one
+    assert a6.HAS_COMPARE == bool(pair)
     if not pair:
         pytest.skip("the country sets no pair")
     ids = a6.compare_default()

@@ -55,6 +55,10 @@ RANKED_PATH = A6_REF_DIR / _A6["ranked"]
 # credits from the tool's runs, only the ranked files' charts
 TARGETS_PATH = A6_REF_DIR / _A6["targets"] if _A6.get("targets") else None
 HAS_TARGETS = TARGETS_PATH is not None and TARGETS_PATH.exists()
+# a country that names the pair to compare (`article6.compare`, Morocco): the
+# credits by emission group are the picked pathway's against the other's run;
+# else (Egypt) each pathway's that earns credits against the targets file
+HAS_COMPARE = bool(_A6.get("compare"))
 FIELD_KERNEL = "transformer_kernel_code"
 FIELD_MAC = "mac_aggregate_usd_per_tonne"
 FIELD_VALUE = "total_value_carbon_credits_mm_usd"

@@ -582,11 +582,18 @@ def page_article_6_server(input, output, session, state: AppState):
         title = _t("pair_title", pathway=runs[pathway][0], reference=runs[reference][0])
         return [(pathway, title, est)]
 
+    @reactive.calc
+    def group_estimates():
+        """[(pathway id, title, estimate)] of the credits by emission group chart:
+        the pair picked above the pathways chart where the country names one
+        (Morocco: LEDS vs Unconditional at first), else each visible pathway that
+        earns credits against the targets."""
+        return pair_estimates() if a6.HAS_COMPARE else estimates()[1]
+
     @render_plotly
     @rc.bidi_for(state.lang)
     def groups_chart():
-        # the pair picked above the pathways chart (LEDS vs Unconditional at first)
-        rows = pair_estimates()
+        rows = group_estimates()
         if not rows:
             return rc.empty_figure(_t("empty_none"), height=360)
         frames = {
@@ -913,7 +920,7 @@ def page_article_6_server(input, output, session, state: AppState):
         in the whole-economy chart its transformations ("group|kernel") picked
         in its filter (all when none)."""
         if kind == "group":
-            rows = pair_estimates()
+            rows = group_estimates()
             return {g for _, _, est in rows for g in est.loc[est["value_musd"].abs() > 1e-9, a6.FIELD_GROUP]}
         df = ranked_files["ranked" if kind == "sector" else kind]
         df = df[df["value_musd"].abs() > 1e-9]
