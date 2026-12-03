@@ -99,6 +99,41 @@ def _years_slider(data):
                            step=1, sep="", ticks=False, width="260px")
 
 
+def _bars_by() -> ui.Tag:
+    """What the jobs over time chart stacks: economic sectors or technologies."""
+    choices = {sk.OT_SECTOR: i18n.t("skills.by_sector"), sk.OT_TECHNOLOGY: i18n.t("skills.by_technology")}
+    return ui.input_select("ot_by", i18n.t("skills.bars_by"), choices, selected=sk.OT_SECTOR, width="200px")
+
+
+# the jobs over time export's power plants -> the app's colour of that
+# technology (rc.SEMANTIC_COLORS, as on the Emissions and Energy pages)
+POWER_COLORS = {
+    "Solar PV": "Solar", "Wind power": "Wind", "Hydropower": "Hydropower", "Natural gas power": "Natural gas",
+    "Natural gas power with CCS": "Natural gas + CCS", "Coal power": "Coal", "Coal power with CCS": "Coal + CCS",
+    "Oil power": "Oil", "Nuclear power": "Nuclear", "Biomass power": "Biomass", "Biogas power": "Biogas",
+    "Geothermal power": "Geothermal", "Waste incineration power": "Waste incineration",
+}
+
+
+def _technology_colors(techs: dict) -> dict:
+    """{technology: colour} (`techs`: {technology: key(), None for a group of
+    several}, in order): a power plant its technology's colour (POWER_COLORS);
+    a group of several grey; the others their subsector's colour (as on the
+    Emissions page), from darker to lighter within a subsector."""
+    out = {n: rc.SEMANTIC_COLORS[POWER_COLORS[n]] for n in techs if POWER_COLORS.get(n) in rc.SEMANTIC_COLORS}
+    out.update({n: rc.OTHER_COLOR for n, k in techs.items() if k is None})
+    groups = {}
+    for name, k in techs.items():
+        if name not in out:
+            groups.setdefault(sk.group(k), []).append(name)
+    for g, names in groups.items():
+        base = rc.SUBSECTOR_COLORS.get(g, rc.OTHER_COLOR)
+        n = len(names)
+        for i, name in enumerate(names):
+            out[name] = rc.shade(base, -0.3 + 0.85 * i / (n - 1)) if n > 1 else base
+    return dict(sorted(out.items(), key=lambda kv: list(techs).index(kv[0])))  # in `techs` order
+
+
 def _top_bottom(input_id: str, label_key: str = "top_bottom") -> ui.Tag:
     """All the chart's rows, or its first n (and last n: 'Top and bottom')."""
     choices = {"0": i18n.t("skills.top_bottom_all"), **{str(n): str(n) for n in TOP_BOTTOM}}
@@ -137,7 +172,7 @@ def page_skills_ui():
         ),
         ui.div(
             _head("over_time_chart", "over_time", "over_time_tip", "unit_jobs"),
-            _controls(_picker(data, "ot_transformation"), _years_slider(data)),
+            _controls(_picker(data, "ot_transformation"), _bars_by(), _years_slider(data)),
             output_widget("over_time_chart"),
             class_="box",
         ),
@@ -188,6 +223,8 @@ def page_skills_server(input, output, session, state: AppState):
     data = sk.load()
     if not data:
         return  # no jobs workbook exports: the page shows only its notice
+    # the jobs over time chart's technologies ({technology_group: key()}, by subsector)
+    TECHNOLOGIES = sk.technologies(data["over_time"]) if "over_time" in data else {}
     folder = sk.DATA_DIR.relative_to(config.SISEPUEDE_TOOL_PACKAGE_DIR).as_posix()
 
     def _t(key, **fmt):
@@ -253,13 +290,20 @@ def page_skills_server(input, output, session, state: AppState):
             return empty
         lang = state.lang()
         first, last = (int(y) for y in input.ot_years())
-        d = sk.jobs_over_time(data["over_time"], _picked("ot_transformation"), PATHWAY, first, last)
+        by = input.ot_by() if input.ot_by() in (sk.OT_SECTOR, sk.OT_TECHNOLOGY) else sk.OT_SECTOR
+        d = sk.jobs_over_time(data["over_time"], _picked("ot_transformation"), PATHWAY, first, last, by=by)
         if d.empty:
             return rc.empty_figure(_t("empty"), height=260)
         grid = {"": {PATHWAY_LABEL: d}}
-        order = [s for s in SECTOR_COLORS if s in set(d["series"])] + sorted(set(d["series"]) - set(SECTOR_COLORS))
-        fig = rc.jobs_bars(grid, SECTOR_COLORS, order, _t("unit_jobs"), labels={s: sector_name(s, lang) for s in order}, height=560,
-                           lang=lang)
+        present = set(d["series"])
+        if by == sk.OT_TECHNOLOGY:  # by subsector (its colour), as the transformation picker
+            colors = _technology_colors(TECHNOLOGIES)
+            labels = {s: _name("technology_names", s, lang) for s in present}
+        else:
+            colors = SECTOR_COLORS
+            labels = {s: sector_name(s, lang) for s in present}
+        order = [s for s in colors if s in present] + sorted(present - set(colors))
+        fig = rc.jobs_bars(grid, colors, order, _t("unit_jobs"), labels=labels, height=560, lang=lang)
         # the text a size up from the Jobs page's (this page fills wide windows)
         fig.update_xaxes(tickfont=dict(size=rc.fs(12.5)))
         fig.update_yaxes(tickfont=dict(size=rc.fs(12.5)), title_font=dict(size=rc.fs(12.5)))

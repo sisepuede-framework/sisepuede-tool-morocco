@@ -275,3 +275,23 @@ def test_occupation_names():
     names = sk.occupation_names(data["occupations"])
     assert len(names) == len(set(names)) == 59  # the export's occupations, once each
     assert "Agricultural workers and laborers" in names
+
+
+def test_jobs_over_time_by_technology():
+    data = sk.load()
+    if "over_time" not in data:
+        pytest.skip("no jobs over time export")
+    d = data["over_time"]
+    techs = sk.technologies(d)
+    assert len(techs) == d[sk.OT_TECHNOLOGY].nunique()
+    # the groups of several technologies (the rest, in grey) come last
+    several = [n for n, k in techs.items() if k is None]
+    assert several and list(techs)[-len(several):] == several
+    by_tech = sk.jobs_over_time(d, by=sk.OT_TECHNOLOGY)
+    by_sector = sk.jobs_over_time(d)
+    assert set(by_tech["series"]) <= set(techs)
+    # the same jobs, only stacked differently
+    assert by_tech.groupby("year").value.sum().round(6).equals(by_sector.groupby("year").value.sum().round(6))
+    for lang in ("fr", "es", "ar"):  # every technology has its name
+        for name in techs:
+            assert i18n.t(f"skills.technology_names.{sk.slug(name)}", lang, default=None), (lang, name)

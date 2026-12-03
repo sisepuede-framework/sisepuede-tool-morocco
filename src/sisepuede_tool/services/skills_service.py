@@ -12,7 +12,10 @@ Tableau's crosstab download saves them (tab-separated UTF-16):
   Label (the transformation; electricity split by generation technology),
   Jobs Per Musd (total jobs, direct and indirect, from the input-output model)
 - jobs_over_time_detailed.csv: column_label, Pathway (LTS), Year,
-  economic_sector, total_jobs (its other columns are not shown)
+  economic_sector, short_name (the technology: one per column_label, e.g.
+  "Wind power"), technology_group (the chart's technologies: the largest
+  as they are, the others "All other technologies (net)"), total_jobs (its
+  other columns are not shown)
 - occupations_change_2035_by_transformation_long.csv: Transformation Label,
   Occupation Label, Measure Names, Measure Values: for each transformation,
   and for all of them ("All transformations"), the net jobs it makes in 2035
@@ -73,6 +76,8 @@ OT_TRANSFORMATION = "column_label"
 OT_PATHWAY = "Pathway"
 OT_YEAR = "Year"
 OT_SECTOR = "economic_sector"
+OT_TECHNOLOGY = "technology_group"  # else (an export without it) short_name
+OT_SHORT_NAME = "short_name"
 OT_VALUE = "total_jobs"
 
 # occupations and skills tables
@@ -313,11 +318,12 @@ def years(df: pd.DataFrame) -> List[int]:
 
 
 def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathway: Optional[str] = None,
-                   first: Optional[int] = None, last: Optional[int] = None) -> pd.DataFrame:
+                   first: Optional[int] = None, last: Optional[int] = None, by: str = OT_SECTOR) -> pd.DataFrame:
     """Jobs by pathway, year and economic sector ([pathway, year, series,
-    value]) of one transformation (a key()), or all added up (None); of one
-    pathway (`pathway`, as the data names it) or all; the years `first` to
-    `last` (both included; None: from the first, to the last)."""
+    value]; `by` OT_TECHNOLOGY: by technology instead) of one transformation
+    (a key()), or all added up (None); of one pathway (`pathway`, as the data
+    names it) or all; the years `first` to `last` (both included; None: from
+    the first, to the last)."""
     d = df if transformation is None else df[df[KEY] == transformation]
     if pathway is not None:
         d = d[d[OT_PATHWAY] == pathway]
@@ -325,9 +331,23 @@ def jobs_over_time(df: pd.DataFrame, transformation: Optional[str] = None, pathw
         d = d[d[OT_YEAR] >= first]
     if last is not None:
         d = d[d[OT_YEAR] <= last]
-    out = d.groupby([OT_PATHWAY, OT_YEAR, OT_SECTOR], as_index=False)[OT_VALUE].sum()
-    return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", OT_SECTOR: "series", OT_VALUE: "value"})
+    by = _column(d, by)
+    out = d.groupby([OT_PATHWAY, OT_YEAR, by], as_index=False)[OT_VALUE].sum()
+    return out.rename(columns={OT_PATHWAY: "pathway", OT_YEAR: "year", by: "series", OT_VALUE: "value"})
 
+
+def _column(df: pd.DataFrame, by: str) -> str:
+    return OT_SHORT_NAME if by == OT_TECHNOLOGY and OT_TECHNOLOGY not in df.columns else by
+
+
+def technologies(df: pd.DataFrame) -> Dict[str, Optional[str]]:
+    """{technology (technology_group): its transformation's key(), None for a
+    group of several (e.g. "All other technologies (net)")}, in the app's
+    order (by subsector, as ordered()), the groups of several last."""
+    col = _column(df, OT_TECHNOLOGY)
+    keys = {name: (s.iloc[0] if s.nunique() == 1 else None) for name, s in df.dropna(subset=[col]).groupby(col)[KEY]}
+    rank = {k: i for i, k in enumerate(ordered({k for k in keys.values() if k is not None}))}
+    return dict(sorted(keys.items(), key=lambda kv: (rank.get(kv[1], len(rank)), kv[0])))
 
 
 def _occupations(occupations: pd.DataFrame, transformation: Optional[str], measures) -> pd.DataFrame:
