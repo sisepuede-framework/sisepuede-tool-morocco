@@ -45,9 +45,6 @@ for each target year and emission group in the country's article6/ files. Shows:
   year's credits split among the
   transformers by their whole-economy share, the lowest MAC at the base, as
   in the two charts above.
-
-The Excel download has every group, year and pathway, with the emissions, the
-target, the difference, the price and the value.
 """
 
 import json
@@ -61,7 +58,7 @@ from shinywidgets import output_widget, render_plotly
 from sisepuede_tool.services import article6_service as a6
 from sisepuede_tool.services import carbon_price_benchmarks as cpb
 from sisepuede_tool import config
-from sisepuede_tool.services import download_service, i18n, pathway_service, projects_service
+from sisepuede_tool.services import i18n, pathway_service, projects_service
 from sisepuede_tool.services import transformer_metadata_service as tms
 from sisepuede_tool.ui.components import result_charts as rc
 from sisepuede_tool.ui.components.result_charts import fs
@@ -213,7 +210,7 @@ def _credits_boxes() -> list:
 @module.ui
 def page_article_6_ui():
     return ui.div(
-        results_bar.bar_ui("download_xlsx"),
+        results_bar.bar_ui(),
         # no NDC targets yet (Morocco): no credits from the runs, only the ranked files' charts
         *(_credits_boxes() if a6.HAS_TARGETS else [ui.div(i18n.t("article_6.no_targets"), class_="info-box")]),
         ui.div(
@@ -1051,14 +1048,6 @@ def page_article_6_server(input, output, session, state: AppState):
     def download_tableau():
         yield results_bar.tableau_zip(state)
 
-    @render.download(filename=lambda: "article_6_credits.xlsx")
-    def download_xlsx():
-        bid, rows = estimates()
-        baselines = state.baselines.get()
-        label = baselines[bid].label if bid in baselines else (bid or "")
-        edited = edited_prices()
-        # the workbook is in English, whatever the UI language
-        used = a6.price_by_year(ref_used()["prices"], years)
-        prices = " · ".join(f"{y}: ${used[y]:.2f}/t" for y in years)
-        note = f"Carbon prices changed by the user: {prices} (USD/tCO2e)." if edited else None
-        yield download_service.article6_workbook([(name, est) for _, name, est in rows], label, ref_used(), price_note=note)
+    @render.download(filename=lambda: results_bar.ssp_output_filename(state))
+    def download_ssp():
+        yield results_bar.ssp_output_zip(state)

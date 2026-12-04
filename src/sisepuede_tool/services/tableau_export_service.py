@@ -496,40 +496,77 @@ _R_MAKE_NAMES_RENAME = {
 
 class _StrategiesView:
     """Just enough of a sisepuede `Strategies` for LeversImplementationTable,
-    over the tool's pathways (the tool never builds a `Strategies`)."""
+    over the tool's pathways (the tool never builds a `Strategies`). `only`
+    restricts a pathway to some of its transformations ({strategy id: codes})."""
 
     is_strategies = True
 
-    def __init__(self, strategies_map, transformations_obj, model_attributes):
+    def __init__(self, strategies_map, transformations_obj, model_attributes, only=None):
         from sisepuede.transformers import strategies as sst
 
         self._uuid = sst._MODULE_UUID
         self._map = strategies_map
+        self._only = only or {}
         self.transformations = transformations_obj
         self.model_attributes = model_attributes
 
     def get_strategy(self, spec, stop_on_error: bool = False, **kwargs):
         # the tool's Strategy objects carry no transformation_specification
         entry = self._map[spec]
+        codes = self._only.get(spec, entry.transformation_codes)
         return types.SimpleNamespace(
             code=tableau_code(spec, entry.strategy.name),
-            transformation_specification="|".join(entry.transformation_codes),
+            transformation_specification="|".join(codes),
             get_transformation_list=entry.strategy.get_transformation_list,
         )
 
 
-def levers_table(strategy_ids: Iterable[int], strategies_map, transformations_obj, model_attributes) -> pd.DataFrame:
-    """tableau_levers_table_complete.csv for the pathways (BAU left out). One
-    `strategy_<code>` column per pathway; transformers without an entry in the
-    descriptions / stakeholder tables are dropped (inner merges, as in the
-    notebooks)."""
+def levers_implementation(strategy_ids: Iterable[int], strategies_map, transformations_obj, model_attributes) -> Optional[pd.DataFrame]:
+    """sisepuede's LeversImplementationTable for the pathways (BAU left out), one
+    `strategy_<code>` column each; None if none can be built. A transformation
+    sisepuede can't tabulate is left out of its pathway's column and logged:
+    a magnitude by category (Mexico's TX:ENFU:ADJ_EXPORTS: it multiplies the ramp
+    by the magnitude) or a transformer it has no case for (TFR:AGRC:TARGET_RESIDUE_MANAGEMENT)."""
     import sisepuede.visualization.tables as svt
 
     sids = [s for s in strategy_ids if s != BASE_STRATEGY_ID and s in strategies_map]
-    if not sids:
+
+    def builds(only) -> bool:
+        view = _StrategiesView(strategies_map, transformations_obj, model_attributes, only)
+        try:
+            svt.LeversImplementationTable(view).build_table_for_strategy(next(iter(only)))
+            return True
+        except Exception:
+            return False
+
+    only = {}
+    for sid in sids:
+        codes = list(strategies_map[sid].transformation_codes)
+        if builds({sid: codes}):
+            continue
+        bad = [c for c in codes if not builds({sid: [c]})]  # each alone: a failure part-way leaves the table uneven
+        keep = [c for c in codes if c not in bad]
+        if keep and builds({sid: keep}):
+            only[sid] = keep
+            logger.warning("levers table: pathway %s without %s (sisepuede can't tabulate them)", sid, ", ".join(bad))
+        else:
+            only[sid] = None
+            logger.warning("levers table: pathway %s left out (sisepuede can't tabulate it)", sid)
+    ok = [s for s in sids if only.get(s, True) is not None]
+    if not ok:
+        return None
+    view = _StrategiesView(strategies_map, transformations_obj, model_attributes, {s: c for s, c in only.items() if c})
+    return svt.LeversImplementationTable(view).build_table_for_strategies(ok)
+
+
+def levers_table(strategy_ids: Iterable[int], strategies_map, transformations_obj, model_attributes) -> pd.DataFrame:
+    """tableau_levers_table_complete.csv for the pathways (BAU left out). One
+    `strategy_<code>` column per pathway (levers_implementation); transformers
+    without an entry in the descriptions / stakeholder tables are dropped (inner
+    merges, as in the notebooks)."""
+    table = levers_implementation(strategy_ids, strategies_map, transformations_obj, model_attributes)
+    if table is None:
         return pd.DataFrame()
-    view = _StrategiesView(strategies_map, transformations_obj, model_attributes)
-    table = svt.LeversImplementationTable(view).build_table_for_strategies(sids)
     table["transformation_code"] = table["transformer_code"].str.replace("TFR:", "", regex=False)
 
     desp = pd.read_csv(DESCRIPTIONS_PATH)

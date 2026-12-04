@@ -3,7 +3,7 @@
 # results.series: chart series names (fuels, technologies, categories); key = slug of the English name.
 
 "results":
-  "download": "Télécharger les données (.xlsx)"
+  "download": "Sorties de SISEPUEDE (.zip)"
   "download_tableau": "Données Tableau (.zip)"
   "no_results": "Aucun résultat pour l'instant."
   "go_to_run": "Aller à Exécuter →"

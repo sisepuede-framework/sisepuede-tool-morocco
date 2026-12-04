@@ -1,7 +1,7 @@
 """Emissions & drivers page (results).
 
 Top to bottom:
-- shared results bar (baseline, pathway chips, run stamp, Excel download);
+- shared results bar (baseline, pathway chips, run stamp, downloads);
 - headline KPIs per pathway (net in 2030 and the last year shown, % vs BAU, avoided
   emissions over the years shown: they follow the results bar's year slider);
 - "Net GHG emissions": small multiples per pathway stacked by subsector, or
@@ -16,8 +16,8 @@ Top to bottom:
   subsector's cards come first; the rest of its area is dimmed. In advanced
   mode users can add a card for any model variable.
 
-No data tables: everything on the page (and the full emissions detail) is in
-the Excel download (services/download_service.py).
+No data tables: the runs themselves are in the results bar's SISEPUEDE outputs
+download (services/ssp_output_service.py).
 """
 
 import json
@@ -28,7 +28,7 @@ from shiny import module, reactive, render, ui
 from shiny.module import resolve_id
 from shinywidgets import output_widget, render_plotly
 
-from sisepuede_tool.services import download_service, emissions_service, i18n, output_service, results_groups_service
+from sisepuede_tool.services import emissions_service, i18n, output_service, results_groups_service
 from sisepuede_tool.services import cb_summary_service as cbs
 from sisepuede_tool.ui.components import result_charts as rc
 from sisepuede_tool.ui.components.chart_export import export_button
@@ -84,7 +84,7 @@ def _gases(lang: Optional[str] = None) -> Dict[str, str]:
 def page_emissions_ui():
     groups = results_groups_service.load_groups()
     return ui.div(
-        results_bar.bar_ui("download_xlsx"),
+        results_bar.bar_ui(),
         ui.output_ui("kpis"),
         ui.div(
             ui.div(
@@ -624,12 +624,6 @@ def page_emissions_server(input, output, session, state: AppState):
     def download_tableau():
         yield results_bar.tableau_zip(state)
 
-    @render.download(filename=lambda: "emissions_and_drivers.xlsx")
-    def download_xlsx():
-        bid, rows = runs()
-        baselines = state.baselines.get()
-        label = baselines[bid].label if bid in baselines else (bid or "")
-        all_cards = groups.get("context", []) + [c for a in groups["areas"] for c in a["cards"]]
-        cat = catalog()
-        all_cards += [results_groups_service.custom_card(v, cat) for v in state.results_custom_vars.get()]
-        yield download_service.emissions_workbook([(name, rr) for _, name, rr in rows], label, all_cards, cat)
+    @render.download(filename=lambda: results_bar.ssp_output_filename(state))
+    def download_ssp():
+        yield results_bar.ssp_output_zip(state)

@@ -98,6 +98,12 @@ happens. That's expected: it only happens once and nothing has hung.
 4. **Results**: look at *Emissions & drivers* and *Costs & benefits*. Both
    are compared against business as usual (BASE). *Article 6* shows the
    credits of the pathways that go beyond LEDS (see [Article 6](#article-6)).
+   *SISEPUEDE outputs (.zip)*, on every results page, downloads the runs of
+   the chosen baseline as sisepuede saves them (the `ssp_run_output` folder of
+   the country notebooks): `sisepuede_results_sisepuede_run_<time>/` with
+   `ATTRIBUTE_PRIMARY.csv`, `ATTRIBUTE_STRATEGY.csv`,
+   `..._WIDE_INPUTS_OUTPUTS.csv` (model outputs and inputs) and
+   `tableau_levers_table.csv`. *Tableau data (.zip)* has the Tableau tables.
 
 The first baseline you add sets the region for the whole session. Every
 baseline after that has to be for the same region.
@@ -128,9 +134,6 @@ of that year (USD/tCO2e). The targets are the LEDS pathway's emissions by group.
 - **Electricity model.** Electricity (Energy Technology) and fugitive emissions
   are only computed when *Run electricity dispatch (NemoMod)* is ticked on the
   *Run* page. Without them those two groups have no emissions, and the page says so.
-- The *Download data (.xlsx)* button exports every group, year and pathway
-  (emissions, target, difference, credits, price, value), plus the targets,
-  prices and groupings used.
 - **Price benchmarks.** With *Advanced options* on, the price box also shows
   World Bank carbon prices (carbon taxes and ETSs, 2010–2026) to compare with:
   MENA and African peers, major ETSs, and medians by region, income group and

@@ -17,7 +17,6 @@ from sisepuede_tool.services import (
     catalog_service,
     cb_summary_service,
     cost_benefit_service,
-    download_service,
     emissions_service,
     input_service,
     library_service,
@@ -211,27 +210,7 @@ def test_cb_long_has_categories_and_names(cb_long, egypt_runs):
 # downloads
 
 
-def _sheets(blob: bytes):
-    return pd.read_excel(io.BytesIO(blob), sheet_name=None)
 
-
-def test_emissions_workbook(egypt_runs, field_catalog):
-    runs = [("Business as usual", egypt_runs["results"][0]), ("NDC", egypt_runs["results"][egypt_runs["ndc_id"]])]
-    sheets = _sheets(download_service.emissions_workbook(runs, "egypt", _all_cards(), field_catalog))
-    assert list(sheets) == ["emissions_by_subsector", "emissions_detail", "drivers", "dictionary"]
-    sub = sheets["emissions_by_subsector"]
-    assert set(sub["pathway"]) == {"Business as usual", "NDC"}
-    assert {"year", "pathway", "baseline", "sector", "subsector", "unit", "value"} <= set(sub.columns)
-    assert not sheets["drivers"].empty and not sheets["dictionary"].empty
-
-
-def test_cb_workbook(cb_long, egypt_runs):
-    gdp = {egypt_runs["ndc_id"]: cb_summary_service.gdp_by_year(egypt_runs["results"][egypt_runs["ndc_id"]].df_input)}
-    sheets = _sheets(download_service.cb_workbook(cb_long, {egypt_runs["ndc_id"]: "NDC"}, "egypt", gdp))
-    assert list(sheets) == ["cb_by_variable", "cb_by_category", "totals_by_rate", "items_by_rate", "notes"]
-    npv = sheets["totals_by_rate"]
-    assert set(npv["discount_rate_pct"]) == {0, 3, 5, 7}
-    assert sheets["cb_by_category"]["pct_gdp"].notna().any()
 
 
 def test_item_names_are_unique_and_readable(cb_long):
@@ -526,3 +505,64 @@ def test_stacked_panels_sign_by_year_and_legend_from_any_panel():
     assert [(t.stackgroup, list(t.y)) for t in forest] == [("pos", [0, 1, 3]), ("neg", [-2, 0, 0])]
     assert list(forest[0].customdata) == [-2, 1, 3] and forest[1].hoverinfo == "skip"
     assert [t.legendgroup for t in fig.data if t.showlegend] == ["Energy", "Forest", "net_total", "Carbon capture"]
+
+
+# SISEPUEDE outputs download (services/ssp_output_service.py)
+
+
+def test_ssp_output_folder(egypt_runs, model_attributes):
+    """The runs in sisepuede's run-output format: primary ids of the product
+    design x strategy x future, outputs then inputs by primary_id and time period."""
+    import datetime
+    import zipfile
+
+    from sisepuede_tool.services import ssp_output_service as sos
+
+    rr = {(sid, "egypt"): r for sid, r in egypt_runs["results"].items()}
+    sids = sorted(egypt_runs["results"])
+    at = datetime.datetime(2026, 6, 2, 13, 16, 28, 849519)
+    tables = sos.tables(rr, "egypt", sids, egypt_runs["pathways"], egypt_runs["tx"], model_attributes, "egypt", at=at)
+    folder = "sisepuede_results_sisepuede_run_2026-06-02T13;16;28.849519"
+    assert sos.folder_name(at) == folder
+    assert list(tables) == ["ATTRIBUTE_PRIMARY.csv", "ATTRIBUTE_STRATEGY.csv", f"{folder}_WIDE_INPUTS_OUTPUTS.csv",
+                            "tableau_levers_table.csv"]
+
+    strat = tables["ATTRIBUTE_STRATEGY.csv"]
+    assert list(strat.columns) == sos.COLUMNS_STRATEGY
+    assert set(sids) <= set(strat["strategy_id"])
+    assert strat.set_index("strategy_id")["baseline_strategy_id"].to_dict()[0] == 1
+    assert strat["baseline_strategy_id"].sum() == 1
+
+    primary = tables["ATTRIBUTE_PRIMARY.csv"]
+    assert list(primary.columns) == sos.COLUMNS_PRIMARY
+    assert sorted(primary["strategy_id"]) == sids
+    assert (primary[["design_id", "future_id"]] == 0).all().all()
+    # sisepuede: the strategy's position in ATTRIBUTE_STRATEGY times the 1001 futures
+    order = sorted(strat["strategy_id"])
+    for _, row in primary.iterrows():
+        assert row["primary_id"] == order.index(row["strategy_id"]) * sos._n_futures()
+
+    wide = tables[f"{folder}_WIDE_INPUTS_OUTPUTS.csv"]
+    assert list(wide.columns[:3]) == sos.INDEX and "year" not in wide.columns
+    n_periods = len(egypt_runs["results"][0].df_output)
+    assert len(wide) == len(sids) * n_periods
+    assert set(wide["primary_id"]) == set(primary["primary_id"])
+    ndc = wide[wide["primary_id"] == primary.set_index("strategy_id").loc[egypt_runs["ndc_id"], "primary_id"]]
+    out = egypt_runs["results"][egypt_runs["ndc_id"]].df_output
+    field = "emission_co2e_subsector_total_trns"
+    assert ndc[field].tolist() == out[field].tolist()  # outputs as the model gave them
+    inp = egypt_runs["results"][egypt_runs["ndc_id"]].df_input
+    field_in = next(c for c in inp.columns if c.startswith("frac_") and c not in out.columns)
+    assert ndc[field_in].tolist() == inp[field_in].tolist()  # the pathway's inputs
+    assert wide.columns.get_loc(field) < wide.columns.get_loc(field_in)  # outputs first
+
+    levers = tables["tableau_levers_table.csv"]
+    assert "transformer_code" in levers.columns and any(c.startswith("strategy_") for c in levers.columns)
+
+    with zipfile.ZipFile(io.BytesIO(sos.to_zip(tables, at))) as z:
+        assert sorted(z.namelist()) == sorted(f"{folder}/{name}" for name in tables)
+    # without a run time: one "now" names both the WIDE file and the folder
+    now = sos.tables(rr, "egypt", sids, egypt_runs["pathways"], egypt_runs["tx"], model_attributes, "egypt")
+    with zipfile.ZipFile(io.BytesIO(sos.to_zip(now))) as z:
+        folders = {n.split("/")[0] for n in z.namelist()}
+        assert len(folders) == 1 and f"{folders.pop()}{sos.WIDE_SUFFIX}" in now

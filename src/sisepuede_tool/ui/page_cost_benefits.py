@@ -9,7 +9,7 @@ in the results bar (one or several, side by side):
   type (default), category or sector, and in advanced mode by item 1 or item 2
   (the last two parts of the variable name), with the net; billions USD or % of GDP;
 - filters by CB type, and in advanced mode by item 1 and item 2, for the whole
-  page (the Excel download keeps everything);
+  page;
 - in advanced mode, the charts times −1 (costs above zero), to look at or save
   them that way; the totals panel keeps the signs;
 - totals not discounted (a discount rate is an advanced option): net,
@@ -19,8 +19,8 @@ in the results bar (one or several, side by side):
 Totals cover the years shown on the charts (the results bar's slider), from
 2025 at the earliest: 2025-2050 for Egypt and 2025-2070 for Morocco by default.
 
-No data tables: the Excel download has every cost/benefit variable by year,
-the category totals, and totals at 0 / 3 / 5 / 7% (services/download_service.py).
+No data tables: every cost/benefit variable by year is in the Tableau
+download's cb_data.csv.
 """
 
 from typing import Dict, Optional, Tuple
@@ -32,7 +32,7 @@ from shinywidgets import output_widget, render_plotly
 
 from sisepuede_tool import config
 from sisepuede_tool.services import cb_summary_service as cbs
-from sisepuede_tool.services import download_service, i18n
+from sisepuede_tool.services import i18n
 from sisepuede_tool.ui.components import result_charts as rc
 from sisepuede_tool.ui.components.chart_export import export_button
 from sisepuede_tool.ui.components import results_bar
@@ -45,7 +45,7 @@ _BAU = results_bar.BAU
 @module.ui
 def page_cost_benefits_ui():
     return ui.div(
-        results_bar.bar_ui("download_xlsx"),
+        results_bar.bar_ui(),
         ui.div(
             ui.div(
                 ui.div(
@@ -546,19 +546,9 @@ def page_cost_benefits_server(input, output, session, state: AppState):
     def download_tableau():
         yield results_bar.tableau_zip(state)
 
-    @render.download(filename=lambda: "costs_and_benefits.xlsx")
-    def download_xlsx():
-        d = long()
-        bid = results_bar.current_baseline(state)
-        baselines = state.baselines.get()
-        label = baselines[bid].label if bid in baselines else (bid or "")
-        if d is None:
-            yield download_service.cb_workbook(pd.DataFrame(columns=cbs.LONG_COLUMNS), {}, label)
-            return
-        sids = [int(s) for s in d["strategy_id"].unique()]
-        names = {sid: results_bar.pathway_name(state, sid) for sid in sids}
-        gdp = {sid: _gdp(sid) for sid in sids}
-        yield download_service.cb_workbook(d, names, label, gdp, years=window())
+    @render.download(filename=lambda: results_bar.ssp_output_filename(state))
+    def download_ssp():
+        yield results_bar.ssp_output_zip(state)
 
 
 def _abv_of(long: pd.DataFrame, sector_label: str) -> Optional[str]:

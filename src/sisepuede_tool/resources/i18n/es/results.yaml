@@ -1,7 +1,7 @@
 # Shared text of the results pages (es). Draft: review before release.
 
 "results":
-  "download": "Descargar datos (.xlsx)"
+  "download": "Resultados de SISEPUEDE (.zip)"
   "download_tableau": "Datos para Tableau (.zip)"
   "no_results": "Aún no hay resultados."
   "go_to_run": "Ir a Ejecutar →"

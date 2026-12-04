@@ -1,6 +1,7 @@
 """Shared bar on top of the results pages: baseline picker, pathway chips, run
-stamp, and the page's download buttons: its Excel and the Tableau zip
-(services/tableau_export_service.py, the same for every results page).
+stamp, and the download buttons, the same on every results page: the runs as
+sisepuede writes them (services/ssp_output_service.py) and the Tableau zip
+(services/tableau_export_service.py).
 
 The selection lives in `state.results_baseline_id` / `state.results_pathways`
 so it carries from one results page to the other. Each page module calls
@@ -16,7 +17,7 @@ from shiny import reactive, render, ui
 from shiny.session import get_current_session
 
 from sisepuede_tool import countries
-from sisepuede_tool.services import cost_benefit_service, i18n, pathway_service
+from sisepuede_tool.services import cost_benefit_service, i18n, pathway_service, ssp_output_service
 from sisepuede_tool.services import tableau_export_service as tes
 from sisepuede_tool.ui.components import result_charts
 
@@ -24,12 +25,15 @@ logger = logging.getLogger(__name__)
 
 BAU = pathway_service.BAU_STRATEGY_ID
 TABLEAU_DOWNLOAD_ID = "download_tableau"
+SSP_DOWNLOAD_ID = "download_ssp"
 
 
-def bar_ui(download_id: str, download_label: Optional[str] = None):
+def bar_ui():
+    """The bar; each page defines the two downloads (ids above) with
+    ssp_output_zip() and tableau_zip()."""
     return ui.div(
         ui.output_ui("results_bar", class_="res-bar-left"),
-        ui.download_button(download_id, download_label or i18n.t("results.download"), class_="btn-inline btn-ghost"),
+        ui.download_button(SSP_DOWNLOAD_ID, i18n.t("results.download"), class_="btn-inline btn-ghost"),
         ui.download_button(TABLEAU_DOWNLOAD_ID, i18n.t("results.download_tableau"), class_="btn-inline btn-ghost"),
         class_="res-bar",
     )
@@ -259,3 +263,31 @@ def tableau_zip(state) -> bytes:
         except Exception:
             logger.exception("tableau download: %s failed", name)
     return tes.tableau_zip(tables)
+
+
+def _last_run_at(state, baseline_id: Optional[str]):
+    """When the last batch of `baseline_id` ran (the run id of the download), else None (now)."""
+    hist = [h for h in state.run_history.get() if h.get("baseline_id") == baseline_id]
+    at = hist[0].get("at") if hist else None
+    return at if hasattr(at, "isoformat") else None
+
+
+def ssp_output_filename(state) -> str:
+    return ssp_output_service.folder_name(_last_run_at(state, current_baseline(state))) + ".zip"
+
+
+def ssp_output_zip(state) -> bytes:
+    """The chosen baseline's runs (every pathway that ran on it) in sisepuede's
+    run-output folder (ATTRIBUTE_PRIMARY, ATTRIBUTE_STRATEGY, WIDE_INPUTS_OUTPUTS,
+    tableau_levers_table), zipped. Nothing ran: an empty zip."""
+    bid = current_baseline(state)
+    if bid is None:
+        return ssp_output_service.to_zip({})
+    at = _last_run_at(state, bid)
+    baseline = state.baselines.get().get(bid)
+    region = getattr(baseline, "region", None) or ""
+    tables = ssp_output_service.tables(
+        state.run_results.get(), bid, runs_by_baseline(state).get(bid, []), state.strategies_map.get(),
+        state.transformations_obj.get(), state.model_attributes.get(), region, at=at,
+    )
+    return ssp_output_service.to_zip(tables, at)
