@@ -146,8 +146,10 @@ def wide_inputs_outputs(run_results, baseline_id: str, primary: pd.DataFrame, re
         rr = run_results[(int(row["strategy_id"]), baseline_id)]
         out = _frame(rr.df_output, int(row["primary_id"]), region)
         inp = _frame(rr.df_input, int(row["primary_id"]), region)
-        inp = inp[INDEX + [c for c in inp.columns if c not in out.columns]]
-        frames.append(out.merge(inp, on=INDEX, how="left"))
+        # by primary_id and time period only: the outputs' region names the rows
+        # (an input without a region column would get another spelling)
+        inp = inp[["primary_id", "time_period"] + [c for c in inp.columns if c not in out.columns]]
+        frames.append(out.merge(inp, on=["primary_id", "time_period"], how="left"))
     return pd.concat(frames, ignore_index=True)
 
 
