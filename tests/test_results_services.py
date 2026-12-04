@@ -659,3 +659,10 @@ def test_by_item_rows(cb_long, egypt_runs):
     assert cb_summary_service.by_item(cb_long, sid, "no_such_sector").empty
     fig = rc.cb_item_rows({"A": w, "B": w}, "Billion USD", flipped=True)
     assert len(fig.data) == 2 * 2 * len(w.columns)  # bars + line, per row and pathway
+    # every sector: (sector, item_1, item_2), the same total
+    ws = cb_summary_service.by_item(cb_long, sid, years=(2025, 2050), with_sector=True)
+    assert ws.columns.nlevels == 3 and {c[0] for c in ws.columns} == set(d["sector"])
+    every = d[d["year"].between(2025, 2050)].groupby("year")["value_busd"].sum()
+    assert (ws.sum(axis=1) - every).abs().max() < 1e-9
+    fig = rc.cb_item_rows({"A": ws}, "Billion USD", item_headers=("Sector", "Item 1", "Item 2"))
+    assert len(fig.data) == 2 * len(ws.columns) and fig.layout.margin.l > 400

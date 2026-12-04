@@ -209,19 +209,22 @@ def by_group(long: pd.DataFrame, strategy_id: int, group: str = "category",
     return wide[[c for c in order if c in wide.columns]]
 
 
-def by_item(long: pd.DataFrame, strategy_id: int, sector: str, cb_type: Optional[str] = None,
-            years: Optional[Tuple[int, int]] = None) -> pd.DataFrame:
-    """Wide by year: one column per (item_1, item_2) of a CB sector (e.g. entc),
-    optionally one CB type, billions USD (costs negative), over `years`; the
-    columns sorted by item 1, then item 2 (the "Cost ENTC" sheet of the Tableau
-    workbooks)."""
-    d = long[(long["strategy_id"] == strategy_id) & (long["sector"] == sector)]
+def by_item(long: pd.DataFrame, strategy_id: int, sector: Optional[str] = None, cb_type: Optional[str] = None,
+            years: Optional[Tuple[int, int]] = None, with_sector: bool = False) -> pd.DataFrame:
+    """Wide by year: one column per (item_1, item_2) of a pathway, billions USD
+    (costs negative), over `years`, optionally only one CB sector (e.g. entc) and
+    CB type; with_sector: per (sector, item_1, item_2). Columns sorted (the
+    "Cost ENTC" sheet of the Tableau workbooks)."""
+    d = long[long["strategy_id"] == strategy_id]
+    if sector:
+        d = d[d["sector"] == sector]
     if cb_type:
         d = d[d["cb_type"] == cb_type]
     d = in_window(d, years)
     if d.empty:
         return pd.DataFrame()
-    wide = d.pivot_table(index="year", columns=["item_1", "item_2"], values="value_busd", aggfunc="sum", fill_value=0.0)
+    keys = ["sector", "item_1", "item_2"] if with_sector else ["item_1", "item_2"]
+    wide = d.pivot_table(index="year", columns=keys, values="value_busd", aggfunc="sum", fill_value=0.0)
     return wide[sorted(wide.columns)]
 
 

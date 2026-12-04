@@ -591,7 +591,7 @@ SAVING = "#3F7F8C"  # a saving in cb_item_rows (COST: a cost)
 
 def cb_item_rows(
     frames: Dict[str, pd.DataFrame], unit: str, item_labels: Optional[Dict[str, str]] = None,
-    lang: Optional[str] = None, years: Years = None, row_px: int = 64, item_headers: Tuple[str, str] = ("Item 1", "Item 2"),
+    lang: Optional[str] = None, years: Years = None, row_px: int = 64, item_headers: Tuple[str, ...] = ("Item 1", "Item 2"),
     flipped: bool = False,
 ) -> go.Figure:
     """Costs and benefits by item, as the Tableau workbooks' "Cost ENTC" sheet:
@@ -599,14 +599,19 @@ def cb_item_rows(
     year x (item_1, item_2)} of cb_summary_service.by_item), one scale for every
     row; bars by year with the line over them. Values as given: costs below
     zero, or above with `flipped` (the page's ×−1); bars coloured as a cost
-    (COST) or a saving (SAVING) either way."""
+    (COST) or a saving (SAVING) either way. Columns may also be (sector, item_1,
+    item_2): one label column per level, a level named only where it changes."""
     pws = list(frames)
     items = list(dict.fromkeys(c for w in frames.values() for c in w.columns))
     n, m = len(items), len(pws)
     labels = item_labels or {}
+    k_lv = len(items[0]) if items else len(item_headers)
+    widths = [190] * (k_lv - 2) + [120, 120]  # px per label column; a sector name is longer
+    left = sum(widths) + 22
+    shifts = [-left + sum(widths[:q]) for q in range(k_lv)]
     fig = make_subplots(rows=n, cols=m, shared_xaxes=True, shared_yaxes="all", vertical_spacing=min(0.012, 0.3 / max(n, 1)),
                         horizontal_spacing=0.03, subplot_titles=pws + [""] * (m * (n - 1)) if m > 1 else None)
-    last_1 = None
+    last = None
     for i, item in enumerate(items, start=1):
         name = " / ".join(labels.get(x, x) for x in item)
         for j, pw in enumerate(pws, start=1):
@@ -618,22 +623,21 @@ def cb_item_rows(
                                  hovertemplate=f"{name} %{{x}}: %{{y:+,.3~g}} {unit}<extra>{pw}</extra>"), row=i, col=j)
             fig.add_trace(go.Scatter(x=y.index, y=y.values, mode="lines", line=dict(color=NET, width=1.6), showlegend=False,
                                      hoverinfo="skip"), row=i, col=j)
-        # row labels left of the first column: item 1 on its first row only, item 2 on every row
+        # row labels left of the first column: a level where it changes, the last one on every row
         yref = "y domain" if i == 1 and m >= 1 else f"y{(i - 1) * m + 1} domain"
-        if item[0] != last_1:
-            fig.add_annotation(xref="paper", x=0, xshift=-262, xanchor="left", yref=yref, y=0.5, showarrow=False,
-                               text=labels.get(item[0], item[0]), font=dict(family=FONT, size=fs(12), color=TEXT))
-            last_1 = item[0]
-        fig.add_annotation(xref="paper", x=0, xshift=-142, xanchor="left", yref=yref, y=0.5, showarrow=False,
-                           text=labels.get(item[1], item[1]), font=dict(family=FONT, size=fs(12), color=TEXT))
-    for k, head in enumerate(item_headers):
-        fig.add_annotation(xref="paper", x=0, xshift=(-262, -142)[k], xanchor="left", yref="paper", y=1, yanchor="bottom", yshift=4,
+        for q in range(k_lv):
+            if q == k_lv - 1 or last is None or item[: q + 1] != last[: q + 1]:
+                fig.add_annotation(xref="paper", x=0, xshift=shifts[q], xanchor="left", yref=yref, y=0.5, showarrow=False,
+                                   text=labels.get(item[q], item[q]), font=dict(family=FONT, size=fs(12), color=TEXT))
+        last = item
+    for q, head in enumerate(item_headers[-k_lv:]):
+        fig.add_annotation(xref="paper", x=0, xshift=shifts[q], xanchor="left", yref="paper", y=1, yanchor="bottom", yshift=4,
                            showarrow=False, text=f"<b>{head}</b>", font=dict(family=FONT, size=fs(12), color=LABEL))
     fig.add_annotation(xref="paper", x=0, xanchor="left", yref="paper", y=1, yanchor="bottom", yshift=4 if m == 1 else 22,
                        showarrow=False, text=unit, font=dict(family=FONT, size=fs(11.5), color=LABEL))
     fig.update_layout(barmode="relative", bargap=0.25)
     fig = _base_layout(fig, 60 + n * row_px, legend=False)
-    fig.update_layout(margin=dict(l=272, r=8, t=52 if m > 1 else 30, b=8), hovermode="closest")
+    fig.update_layout(margin=dict(l=left + 10, r=8, t=52 if m > 1 else 30, b=8), hovermode="closest")
     fig.update_xaxes(tickvals=year_ticks(years, range(2025, 2051, 5)), tickangle=0)
     fig.update_yaxes(nticks=3, zeroline=True, zerolinecolor=ZERO, gridcolor=GRID)
     return fig
