@@ -12,6 +12,9 @@ default), computes costs & benefits against BAU, and saves:
     output_<pathway>.csv.gz        the full model output
     cb_long.csv                    costs & benefits, long (C&B page)
     tableau/*.csv                  the Tableau zip tables
+    ssp_run_output/sisepuede_results_sisepuede_run_<time>/
+                                   the SISEPUEDE outputs download (ATTRIBUTE_PRIMARY,
+                                   ATTRIBUTE_STRATEGY, WIDE_INPUTS_OUTPUTS, levers)
     article6_<pathway>.csv         Article 6 credit estimate
     mac.csv, a6_ranked.csv         static MAC / Article 6 files
     jobs_<table>.csv               Jobs page tables
@@ -59,6 +62,7 @@ from sisepuede_tool.services import (  # noqa: E402
     persistence_service,
     projects_service,
     run_service,
+    ssp_output_service,
     strategy_service,
     tableau_export_service as tes,
     transformation_service,
@@ -120,7 +124,8 @@ def main() -> None:
     links = {k: (None if v in unusable else v) for k, v in links.items()}
     save(pd.DataFrame(sorted(links.items()), columns=["project", "transformation"]), "project_links.csv")
     save(pd.DataFrame([{"code": i.code, "source": i.source, "ok": i.ok, "error": getattr(i, "error", None)}
-                       for i in library_items]).sort_values("code"), "library.csv")
+                       for i in library_items], columns=["code", "source", "ok", "error"]).sort_values("code"),
+         "library.csv")  # (a country with no library: empty)
 
     pathways = {0: StrategyEntry(strategy=strategy_service.build_baseline_strategy(tobj),
                                  transformation_codes=[tobj.code_baseline])}
@@ -165,6 +170,8 @@ def main() -> None:
 
     def _cb():
         wrapper = cost_benefit_service.build_cb_wrapper(model_attributes, config.CB_CONFIG_XLSX_PATH)
+        if ok_ids == [pathway_service.BAU_STRATEGY_ID]:  # only the reference ran: nothing to compare, as the Run page
+            return
         code_base = pathways[pathway_service.BAU_STRATEGY_ID].strategy.code
         df_cb, df_attr, cb_data = cost_benefit_service.calculate_cost_benefit_detail(wrapper, df_wide, pathways, code_base)
         cb["data"] = cb_data
@@ -175,9 +182,15 @@ def main() -> None:
     # Tableau zip tables
     part("tableau_emissions", lambda: save(tes.emissions_table(df_wide, attr_strat), "tableau/emissions.csv"))
     part("tableau_drivers", lambda: save(tes.drivers_table(df_wide, attr_strat), "tableau/drivers.csv"))
-    part("tableau_cb_data", lambda: save(tes.recode_cb(cb["data"], attr_strat), "tableau/cb_data.csv"))
+    if "data" in cb:
+        part("tableau_cb_data", lambda: save(tes.recode_cb(cb["data"], attr_strat), "tableau/cb_data.csv"))
     part("tableau_levers", lambda: save(tes.levers_table(ok_ids, pathways, tobj, model_attributes),
                                         "tableau/tableau_levers_table_complete.csv"))
+
+    # the SISEPUEDE outputs download
+    part("ssp_output", lambda: ssp_output_service.write_folder(
+        ssp_output_service.tables(runs, bid, ok_ids, pathways, tobj, model_attributes, result.region),
+        out / "ssp_run_output"))
 
     # Article 6 credit estimate for each pathway that ran
     def _a6():
