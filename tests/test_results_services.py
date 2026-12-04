@@ -315,7 +315,7 @@ def test_tableau_columns(tableau_tables, egypt_runs):
     assert list(tableau_tables["cb"].columns) == [
         "strategy_code", "future_id", "region", "time_period", "difference_variable", "variable_value_baseline",
         "variable_value_pathway", "difference_value", "variable", "value", "name", "sector", "cb_type", "item_1",
-        "item_2", "Year", "strategy_id", "primary_id", "strategy", "ids", "gdp_mmm_usd",
+        "item_2", "Year", "strategy_id", "primary_id", "strategy", "ids", "gdp_mmm_usd", "flow_type",
     ]
     levers = tableau_tables["levers"]
     assert list(levers.columns[:7]) == [

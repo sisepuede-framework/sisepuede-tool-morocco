@@ -30,11 +30,12 @@ def build_cb_wrapper(
 
 
 # costs_benefits_ssp's wrapper drops the electricity (entc) technical costs that
-# come out positive, as a wrong sign (its "TEMP PATCH"). A country whose factors
-# split electricity capex by power-plant technology (Indonesia, ssp_indonesia
-# 2026-12-04) keeps them: positive is avoided investment (fewer coal plants),
-# a saving (country.yaml cb_keep_entc_savings; cost_benefits_pipeline.py there)
-KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", False))
+# come out positive, as a wrong sign (its "TEMP PATCH"). The tool keeps them in
+# every country, as ssp_indonesia's cost_benefits_pipeline.py (2026-12-04): a
+# positive electricity technical cost is avoided investment (fewer plants than
+# business as usual), a saving. country.yaml cb_keep_entc_savings: false brings
+# back the wrapper's drop
+KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", True))
 
 
 def reshape(

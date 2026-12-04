@@ -44,8 +44,9 @@ STAKEHOLDER_CODES_PATH = RESOURCES_DIR / "stakeholder_codes.csv"
 
 ISO_CODE3 = countries.active().iso  # Code / iso_code3 columns (was always EGY)
 # keep positive electricity technical costs as savings, with flow_type in
-# cb_data (country.yaml cb_keep_entc_savings; cost_benefit_service.reshape)
-KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", False))
+# cb_data, every country unless country.yaml cb_keep_entc_savings: false
+# (cost_benefit_service.reshape)
+KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", True))
 # emissions table layout (country.yaml tableau_emissions): "sisepuede" (the
 # Egypt workbook's taxonomy, default) or "ipcc" (ssp_indonesia 2026-12-04:
 # IPCC sectors, each subsector reconciled to the model's total)
