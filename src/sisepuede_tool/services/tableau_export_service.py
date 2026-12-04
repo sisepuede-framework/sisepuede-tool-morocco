@@ -42,7 +42,7 @@ TAXONOMY_PATH = RESOURCES_DIR / "driver_variables_taxonomy_20251013.csv"
 DESCRIPTIONS_PATH = RESOURCES_DIR / "ssp_descriptions.csv"
 STAKEHOLDER_CODES_PATH = RESOURCES_DIR / "stakeholder_codes.csv"
 
-ISO_CODE3 = "EGY"
+ISO_CODE3 = countries.active().iso  # Code / iso_code3 columns (was always EGY)
 BASE_STRATEGY_ID = 0
 YEAR_0 = 2015
 
