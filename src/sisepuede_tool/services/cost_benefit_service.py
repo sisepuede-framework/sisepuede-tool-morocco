@@ -13,11 +13,13 @@ import pathlib
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
+import sisepuede.utilities._toolbox as sf
 from costs_benefits_ssp.cb_ssp_wrapper_for_df_comparison import CBSSPWrapperForDFComparison
 from sisepuede.core.model_attributes import ModelAttributes
 
 from sisepuede_tool.models.run_result import RunResult
 from sisepuede_tool.models.strategy_entry import StrategyEntry
+from sisepuede_tool import countries
 from sisepuede_tool.services import persistence_service
 
 
@@ -25,6 +27,47 @@ def build_cb_wrapper(
     model_attributes: ModelAttributes, cb_config_path: pathlib.Path
 ) -> CBSSPWrapperForDFComparison:
     return CBSSPWrapperForDFComparison(model_attributes, cb_config_path)
+
+
+# costs_benefits_ssp's wrapper drops the electricity (entc) technical costs that
+# come out positive, as a wrong sign (its "TEMP PATCH"). A country whose factors
+# split electricity capex by power-plant technology (Indonesia, ssp_indonesia
+# 2026-12-04) keeps them: positive is avoided investment (fewer coal plants),
+# a saving (country.yaml cb_keep_entc_savings; cost_benefits_pipeline.py there)
+KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", False))
+
+
+def reshape(
+    cb_wrapper: CBSSPWrapperForDFComparison,
+    results_shifted: pd.DataFrame,
+    strategy_id_map: Dict[str, int],
+    primary_id_map: Dict[str, int],
+    keep_entc_savings: Optional[bool] = None,
+) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """(df_cb, df_attr_variable) as the wrapper's _reshape; with
+    keep_entc_savings (default: the country's) its steps without the wrong-sign
+    drop, so a positive electricity technical cost counts as a saving."""
+    keep = KEEP_ENTC_SAVINGS if keep_entc_savings is None else keep_entc_savings
+    if not keep:
+        return cb_wrapper._reshape(results_shifted, strategy_id_map, primary_id_map)
+
+    w = cb_wrapper
+    df = results_shifted.copy()
+    attr = w._get_attr_variables(df)
+    df = pd.concat([df, attr.drop(columns=[w.field_variable])], axis=1)
+    df[w.field_value] = df[w.field_value] / 1e9  # USD -> billion USD
+    df = df[~df[w.field_item_2].astype(str).str.contains("shifted", na=False)]
+    df = df[~df[w.field_variable].astype(str).str.contains("shifted2", na=False)]
+    df[w.key_strategy] = df[w.field_strategy_code].map(strategy_id_map)
+    df[w.key_primary] = df[w.field_strategy_code].map(primary_id_map)
+    df[w.field_variable] = [x.replace(":", "_") for x in df[w.field_variable].astype(str).values]
+
+    fields = w._get_attr_variables(None, fields_only=True)
+    df_attr = df[fields].copy().drop_duplicates().sort_values(by=[w.field_variable]).reset_index(drop=True)
+    ind = [w.key_strategy, w.key_time_period, w.field_variable]
+    df = df[ind + [w.field_value]].groupby(ind).sum().reset_index()
+    df = sf.pivot_df_clean(df, [w.field_variable], [w.field_value]).sort_values(by=[w.key_strategy, w.key_time_period]).reset_index(drop=True)
+    return df, df_attr
 
 
 def _merge_input_output(
@@ -115,7 +158,7 @@ def calculate_cost_benefit_detail(
     )
     df_all = cb_obj.cb_shift_costs(cb_obj.cb_process_interactions(df_all))
 
-    df_cb, df_attr_variable = cb_wrapper._reshape(df_all.copy(), strategy_id_map, primary_id_map)
+    df_cb, df_attr_variable = reshape(cb_wrapper, df_all.copy(), strategy_id_map, primary_id_map)
     cb_data = tableau_export_service.cb_table(df_all, df_wide, strategy_id_map, primary_id_map)
     return df_cb, df_attr_variable, cb_data
 

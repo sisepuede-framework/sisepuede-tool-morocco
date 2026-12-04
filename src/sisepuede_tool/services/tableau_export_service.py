@@ -43,6 +43,9 @@ DESCRIPTIONS_PATH = RESOURCES_DIR / "ssp_descriptions.csv"
 STAKEHOLDER_CODES_PATH = RESOURCES_DIR / "stakeholder_codes.csv"
 
 ISO_CODE3 = countries.active().iso  # Code / iso_code3 columns (was always EGY)
+# keep positive electricity technical costs as savings, with flow_type in
+# cb_data (country.yaml cb_keep_entc_savings; cost_benefit_service.reshape)
+KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", False))
 BASE_STRATEGY_ID = 0
 YEAR_0 = 2015
 
@@ -457,9 +460,12 @@ def cb_table(
     df_wide: pd.DataFrame,
     strategy_id_map: Dict[str, int],
     primary_id_map: Dict[str, int],
+    keep_entc_savings: Optional[bool] = None,
 ) -> pd.DataFrame:
     """cb_data.csv from costs_benefits_ssp's results after cb_shift_costs (the
-    same rows the tool's wrapper sums into its wide table)."""
+    same rows the tool's wrapper sums into its wide table). keep_entc_savings
+    (default: the country's cb_keep_entc_savings): positive electricity technical
+    costs kept, plus a flow_type column (Cost / Saving)."""
     cb = results_shifted.copy()
     parts = cb["variable"].astype(str).str.split(":", n=4, expand=True)
     parts = parts.reindex(columns=range(5))
@@ -478,6 +484,12 @@ def cb_table(
         cb = cb.merge(gdp, on=["primary_id", "time_period"], how="left")
     else:
         cb["gdp_mmm_usd"] = np.nan
+    keep = KEEP_ENTC_SAVINGS if keep_entc_savings is None else keep_entc_savings
+    if keep:
+        # as ssp_indonesia (2026-12-04): every row kept, and the flow type from
+        # the sign (costs are negative; the workbook plots value * -1)
+        cb["flow_type"] = np.where(cb["value"] < 0, "Cost", "Saving")
+        return cb.reset_index(drop=True)
     # ENTC technical costs with the wrong sign (the wrapper's TEMP PATCH)
     bad_sign = (cb["sector"] == "entc") & (cb["cb_type"] == "technical_cost") & (cb["value"] > 0)
     return cb[~bad_sign].reset_index(drop=True)

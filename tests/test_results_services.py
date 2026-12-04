@@ -22,6 +22,7 @@ from sisepuede_tool.services import (
     library_service,
     output_service,
     pathway_service,
+    persistence_service,
     results_groups_service,
     run_service,
     strategy_service,
@@ -566,3 +567,56 @@ def test_ssp_output_folder(egypt_runs, model_attributes):
     with zipfile.ZipFile(io.BytesIO(sos.to_zip(now))) as z:
         folders = {n.split("/")[0] for n in z.namelist()}
         assert len(folders) == 1 and f"{folders.pop()}{sos.WIDE_SUFFIX}" in now
+
+
+# ssp_indonesia 2026-12-04: positive electricity technical costs kept as savings
+# (cb_keep_entc_savings) and the IPCC emissions table (tableau_emissions: ipcc)
+
+
+@pytest.fixture(scope="module")
+def cb_shifted(egypt_runs, model_attributes):
+    """costs_benefits_ssp's rows after cb_shift_costs, plus one positive
+    electricity capex row (avoided investment) for each pathway and year."""
+    sids = sorted(egypt_runs["results"])
+    rr = {(sid, "egypt"): r for sid, r in egypt_runs["results"].items()}
+    wide = cost_benefit_service.build_wide_results(rr, "egypt", sids, model_attributes)
+    cbw = cost_benefit_service.build_cb_wrapper(model_attributes, config.CB_CONFIG_XLSX_PATH)
+    attr_strat = persistence_service.strategies_to_dataframe(egypt_runs["pathways"]).drop(columns=["base_year"])
+    attr_prim = cbw._update_cb_components(wide, attr_strat, code_strat_base="BASE")
+    sid_map, pid_map = cbw._build_strategy_maps(attr_prim, attr_strat)
+    o = cbw.cb_obj
+    df = pd.concat([o.compute_system_cost_for_all_strategies(verbose=False), o.compute_technical_cost_for_all_strategies(verbose=False)], ignore_index=True)
+    df = o.cb_shift_costs(o.cb_process_interactions(df))
+    extra = df.drop_duplicates(["strategy_code", "time_period"]).copy()
+    extra["variable"] = "cb:entc:technical_cost:capex:coal"
+    extra["value"] = 2e9
+    return {"df": pd.concat([df, extra], ignore_index=True), "plain": df, "sid": sid_map, "pid": pid_map, "cbw": cbw, "wide": wide}
+
+
+def test_reshape_keeps_electricity_savings_only_when_asked(cb_shifted):
+    c = cb_shifted
+    # without them, the tool's reshape is the wrapper's
+    ours, ours_attr = cost_benefit_service.reshape(c["cbw"], c["plain"], c["sid"], c["pid"], keep_entc_savings=True)
+    theirs, theirs_attr = c["cbw"]._reshape(c["plain"].copy(), c["sid"], c["pid"])
+    pd.testing.assert_frame_equal(ours, theirs, check_like=True)
+    pd.testing.assert_frame_equal(ours_attr, theirs_attr)
+    # the positive capex row: dropped as a wrong sign, or kept as a saving
+    dropped, _ = cost_benefit_service.reshape(c["cbw"], c["df"], c["sid"], c["pid"], keep_entc_savings=False)
+    kept, attr = cost_benefit_service.reshape(c["cbw"], c["df"], c["sid"], c["pid"], keep_entc_savings=True)
+    assert "cb_entc_technical_cost_capex_coal" not in dropped.columns
+    assert (kept["cb_entc_technical_cost_capex_coal"] == 2.0).all()
+    assert "cb_entc_technical_cost_capex_coal" in set(attr["variable"])
+
+
+def test_cb_table_flow_type_when_keeping_savings(cb_shifted):
+    from sisepuede_tool.services import tableau_export_service as tes
+
+    c = cb_shifted
+    kept = tes.cb_table(c["df"], c["wide"], c["sid"], c["pid"], keep_entc_savings=True)
+    dropped = tes.cb_table(c["df"], c["wide"], c["sid"], c["pid"], keep_entc_savings=False)
+    capex = kept["variable"] == "cb:entc:technical_cost:capex:coal"
+    assert capex.any() and (kept.loc[capex, "flow_type"] == "Saving").all()
+    assert set(kept["flow_type"]) <= {"Cost", "Saving"}
+    assert (kept.loc[kept["value"] < 0, "flow_type"] == "Cost").all()
+    assert list(kept.columns[-1:]) == ["flow_type"] and "flow_type" not in dropped.columns
+    assert not (dropped["variable"] == "cb:entc:technical_cost:capex:coal").any()
