@@ -46,6 +46,10 @@ ISO_CODE3 = countries.active().iso  # Code / iso_code3 columns (was always EGY)
 # keep positive electricity technical costs as savings, with flow_type in
 # cb_data (country.yaml cb_keep_entc_savings; cost_benefit_service.reshape)
 KEEP_ENTC_SAVINGS = bool(countries.active().get("cb_keep_entc_savings", False))
+# emissions table layout (country.yaml tableau_emissions): "sisepuede" (the
+# Egypt workbook's taxonomy, default) or "ipcc" (ssp_indonesia 2026-12-04:
+# IPCC sectors, each subsector reconciled to the model's total)
+EMISSIONS_LAYOUT = countries.active().get("tableau_emissions", "sisepuede")
 BASE_STRATEGY_ID = 0
 YEAR_0 = 2015
 
@@ -343,7 +347,10 @@ def _run_columns(attr_strat: pd.DataFrame) -> pd.DataFrame:
 
 def emissions_table(df_wide: pd.DataFrame, attr_strat: pd.DataFrame) -> pd.DataFrame:
     """emissions_egypt.csv from the wide input+output frame of one baseline
-    (cost_benefit_service.build_wide_results)."""
+    (cost_benefit_service.build_wide_results). A country with
+    tableau_emissions: ipcc gets emissions_table_ipcc instead."""
+    if EMISSIONS_LAYOUT == "ipcc":
+        return emissions_table_ipcc(df_wide, attr_strat)
     region = str(df_wide["region"].iloc[0])
     fields = [
         c for c in df_wide.columns
@@ -397,6 +404,105 @@ def emissions_table(df_wide: pd.DataFrame, attr_strat: pd.DataFrame) -> pd.DataF
     out["Contry"] = out["Country"]
     out["value_hp"] = out["value"]
     return out
+
+
+# IPCC layout: ssp_indonesia tableau_postprocessing.build_emissions_table
+# (2026-12-04), no crosswalk. ssp subsector -> (sector, subsector)
+IPCC_SUBSECTORS: Dict[str, Tuple[str, str]] = {
+    "entc": ("1 - Energy", "1.A.1 - Energy Industries"),
+    "inen": ("1 - Energy", "1.A.2 - Manufacturing Industries and Construction"),
+    "trns": ("1 - Energy", "1.A.3 - Transport"),
+    "scoe": ("1 - Energy", "1.A.4 - Other Sectors (Buildings)"),
+    "fgtv": ("1 - Energy", "1.B - Fugitive emissions from fuels"),
+    "ippu": ("2 - IPPU", "2 - Industrial Processes and Product Use"),
+    "lvst": ("3 - AFOLU", "3.A.1 - Enteric Fermentation"),
+    "lsmm": ("3 - AFOLU", "3.A.2 - Manure Management"),
+    "agrc": ("3 - AFOLU", "3.C - Aggregate sources (Agriculture)"),
+    "soil": ("3 - AFOLU", "3.C - Managed Soils"),
+    "frst": ("3 - AFOLU", "3.B.1 - Forest land"),
+    "lndu": ("3 - AFOLU", "3.B - Land (Land-Use Change)"),
+    "waso": ("4 - Waste", "4.A - Solid Waste Disposal"),
+    "trww": ("4 - Waste", "4.D - Wastewater Treatment and Discharge"),
+    "ccsq": ("5 - CCSQ", "5 - Carbon Capture and Sequestration"),
+}
+_IPCC_UNMAPPED = ("? - Unmapped", "?")
+_IPCC_GASES = {"co2": "CO2", "ch4": "CH4", "n2o": "N2O"}
+# gas is everything before the subsector code (other_fcs has a "_"), detail after
+_IPCC_FIELD_RE = re.compile(r"^emission_co2e_(.+?)_(" + "|".join(IPCC_SUBSECTORS) + r")_(.+)$")
+IPCC_RECONCILIATION = "model-total reconciliation"
+IPCC_EMISSIONS_COLUMNS = [
+    "strategy_id", "primary_id", "ID", "sector", "subsector", "subsector_detail",
+    "value", "Year", "Gas", "design_id", "future_id", "strategy", "Code", "Contry", "source",
+]
+
+
+def _ipcc_parse(field: str) -> Optional[Tuple[str, str, str]]:
+    m = _IPCC_FIELD_RE.match(field)
+    return (_IPCC_GASES.get(m.group(1), "F-gases"), m.group(2), m.group(3)) if m else None
+
+
+def _ipcc_restates(field: str, parsed: Tuple[str, str, str]) -> bool:
+    """Fields left out so each subsector adds up to its total: land use by source
+    (`_away_`; kept by destination), electricity by fuel (`generation_for_`; kept
+    by power plant) and biomass CO2 (carbon-neutral, out of the totals)."""
+    sub, detail = parsed[1], parsed[2]
+    return (
+        (sub == "lndu" and "_away_" in field)
+        or (sub == "entc" and detail.startswith("generation_for"))
+        or (sub in ("entc", "inen", "scoe") and detail.startswith("bmass"))
+    )
+
+
+def emissions_table_ipcc(df_wide: pd.DataFrame, attr_strat: pd.DataFrame) -> pd.DataFrame:
+    """emissions_<country>.csv as ssp_indonesia's build_emissions_table: every
+    emission field by name, mapped to an IPCC sector and subsector, the field's
+    detail as subsector_detail; one "model-total reconciliation" row (Gas CO2e)
+    per subsector and year takes the difference to the model's
+    emission_co2e_subsector_total_<subsector>, so a run's rows add up to the sum
+    of the subsector totals (sisepuede's, IPPU F-gas groups included)."""
+    region = str(df_wide["region"].iloc[0])
+    idc = ["strategy_id", "time_period"]
+    prefix = "emission_co2e_subsector_total_"
+    totals = [c for c in df_wide.columns if c.startswith(prefix)]
+    parsed = {}
+    for c in df_wide.columns:
+        if not re.match(r"emission_co2e_[a-z0-9]+_[a-z]+_", c) or "subsector_total" in c or "emission_potential" in c:
+            continue
+        p = _ipcc_parse(c)
+        if p is not None and not _ipcc_restates(c, p):
+            parsed[c] = p
+    fields = list(parsed)
+
+    long_df = df_wide[idc + fields].melt(id_vars=idc, var_name="var", value_name="value")
+    long_df["Gas"] = long_df["var"].map(lambda v: parsed[v][0])
+    long_df["ssp"] = long_df["var"].map(lambda v: parsed[v][1])
+    long_df["subsector_detail"] = long_df["var"].map(lambda v: parsed[v][2].replace("_", " "))
+    long_df = long_df.groupby(idc + ["ssp", "subsector_detail", "Gas"], as_index=False)["value"].sum()
+
+    mapped = long_df.groupby(idc + ["ssp"], as_index=False)["value"].sum().rename(columns={"value": "mapped"})
+    tot = df_wide[idc + totals].melt(id_vars=idc, var_name="var", value_name="total")
+    tot["ssp"] = tot["var"].str.replace(prefix, "", regex=False)
+    rec = mapped.merge(tot[idc + ["ssp", "total"]], on=idc + ["ssp"], how="outer").fillna({"mapped": 0.0, "total": 0.0})
+    rec["value"] = rec["total"] - rec["mapped"]
+    rec = rec[rec["value"].abs() > 1e-9][idc + ["ssp", "value"]].copy()
+    rec["subsector_detail"] = IPCC_RECONCILIATION
+    rec["Gas"] = "CO2e"
+    data = pd.concat([long_df, rec[idc + ["ssp", "subsector_detail", "Gas", "value"]]], ignore_index=True)
+
+    data["sector"] = data["ssp"].map(lambda x: IPCC_SUBSECTORS.get(x, _IPCC_UNMAPPED)[0])
+    data["subsector"] = data["ssp"].map(lambda x: IPCC_SUBSECTORS.get(x, _IPCC_UNMAPPED)[1])
+    data["Year"] = data["time_period"] + YEAR_0
+    data = data.merge(_run_columns(attr_strat), on="strategy_id", how="left")
+    data = data.drop(columns=["time_period", "ssp"])
+    data["Code"] = ISO_CODE3
+    data["Contry"] = region  # (sic), as the workbook
+    data["source"] = "SISEPUEDE"
+    data["ID"] = data["subsector"].astype(str) + ":" + data["Gas"].astype(str)
+    return (
+        data[IPCC_EMISSIONS_COLUMNS]
+        .sort_values(["strategy_id", "sector", "subsector", "subsector_detail", "Gas", "Year"], na_position="last")
+        .reset_index(drop=True)
+    )
 
 
 # ---------------------------------------------------------------------------

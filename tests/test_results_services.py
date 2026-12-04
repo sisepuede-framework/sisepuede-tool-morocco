@@ -620,3 +620,21 @@ def test_cb_table_flow_type_when_keeping_savings(cb_shifted):
     assert (kept.loc[kept["value"] < 0, "flow_type"] == "Cost").all()
     assert list(kept.columns[-1:]) == ["flow_type"] and "flow_type" not in dropped.columns
     assert not (dropped["variable"] == "cb:entc:technical_cost:capex:coal").any()
+
+
+def test_ipcc_emissions_table_adds_up_to_subsector_totals(tableau_tables):
+    from sisepuede_tool.services import tableau_export_service as tes
+
+    wide = tableau_tables["wide"]
+    attr = tableau_tables["emissions"][["strategy_id", "strategy"]].drop_duplicates()
+    e = tes.emissions_table_ipcc(wide, attr)
+    assert list(e.columns) == tes.IPCC_EMISSIONS_COLUMNS
+    assert set(e["Gas"]) <= {"CO2", "CH4", "N2O", "F-gases", "CO2e"}
+    assert set(e.loc[e["Gas"] == "CO2e", "subsector_detail"]) <= {tes.IPCC_RECONCILIATION}
+    assert set(e["Code"]) == {tes.ISO_CODE3} and set(e["source"]) == {"SISEPUEDE"}
+    assert (e["ID"] == e["subsector"] + ":" + e["Gas"]).all()
+    assert not e["subsector_detail"].str.startswith(("generation for", "conversion away")).any()
+    totals = [c for c in wide.columns if c.startswith("emission_co2e_subsector_total_")]
+    want = wide.assign(Year=wide["time_period"] + 2015).groupby(["strategy_id", "Year"])[totals].sum().sum(axis=1)
+    got = e.groupby(["strategy_id", "Year"])["value"].sum()
+    assert (want - got.reindex(want.index)).abs().max() < 1e-6
