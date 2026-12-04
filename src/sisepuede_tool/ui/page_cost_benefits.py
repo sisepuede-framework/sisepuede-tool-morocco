@@ -15,6 +15,9 @@ in the results bar (one or several, side by side):
 - totals not discounted (a discount rate is an advanced option): net,
   benefit/cost ratio, the first year the net turns positive, and the net by
   category.
+- in advanced mode, costs & benefits by item per year: one row per item 1 /
+  item 2 of a sector (Electricity by default) and CB type (technical costs by
+  default), one column per pathway, as the Tableau workbooks' "Cost ENTC" sheet.
 
 Totals cover the years shown on the charts (the results bar's slider), from
 2025 at the earliest: 2025-2050 for Egypt and 2025-2070 for Morocco by default.
@@ -126,6 +129,29 @@ def page_cost_benefits_ui():
                 ),
                 class_="cb-grid",
             ),
+        ),
+        ui.div(
+            ui.div(
+                ui.div(
+                    ui.span(i18n.t("cost_benefits.item_rows_title"), class_="section-label"),
+                    info_tip(i18n.t("cost_benefits.item_rows_tip")),
+                    ui.span(i18n.t("results.advanced"), class_="adv-tag"),
+                ),
+                export_button("item_rows_chart", i18n.t("cost_benefits.item_rows_title")),
+                class_="box-head",
+            ),
+            ui.div(
+                ui.input_select("rows_sector", i18n.t("cost_benefits.filter_sector"), {}, width="280px"),
+                ui.input_select("rows_cb_type", i18n.t("cost_benefits.filter_cb_type"), {}, width="280px"),
+                ui.input_selectize("rows_item_1", i18n.t("cost_benefits.filter_item_1"), {}, multiple=True, width="260px",
+                                   options={"placeholder": i18n.t("cost_benefits.all_items"), "plugins": ["remove_button"]}),
+                ui.input_selectize("rows_item_2", i18n.t("cost_benefits.filter_item_2"), {}, multiple=True, width="260px",
+                                   options={"placeholder": i18n.t("cost_benefits.all_items"), "plugins": ["remove_button"]}),
+                class_="res-controls cb-filters cb-item-filters",
+            ),
+            output_widget("item_rows_chart"),
+            ui.output_ui("item_rows_note"),
+            class_="box adv-only",
         ),
         ui.div(
             ui.div(
@@ -430,6 +456,97 @@ def page_cost_benefits_server(input, output, session, state: AppState):
         items = items[items["display_name"].isin(top)]
         items = items.assign(rank=items["display_name"].map({n: i for i, n in enumerate(top)})).sort_values("rank")
         return rc.item_bars_by_pathway(items, _pw_colors(), unit, lang=state.lang())
+
+    # costs & benefits by item, per year (advanced)
+    ROWS_DEFAULT_SECTOR, ROWS_DEFAULT_TYPE = "entc", "technical_cost"
+    _rows_last_sector = {"value": None}
+
+    @reactive.effect
+    def _item_rows_sectors():
+        d, lang = long(), state.lang()
+        if d is None or not _advanced():
+            return
+        with reactive.isolate():
+            current = input.rows_sector()
+        pairs = d[["sector", "sector_label"]].drop_duplicates("sector")
+        choices = {r.sector: rc.series_label(r.sector_label, lang) for r in pairs.itertuples()}
+        choices = dict(sorted(choices.items(), key=lambda kv: kv[1]))
+        default = ROWS_DEFAULT_SECTOR if ROWS_DEFAULT_SECTOR in choices else next(iter(choices), None)
+        ui.update_select("rows_sector", choices=choices, selected=current if current in choices else default)
+
+    @reactive.effect
+    def _item_rows_types():
+        d, lang, sector = long(), state.lang(), input.rows_sector()
+        if d is None or not sector or not _advanced():
+            return
+        types = cbs.cb_type_order(d.loc[d["sector"] == sector, "cb_type"].dropna().unique())
+        choices = {"": _t("all_cb_types"), **{t: cbs.cb_type_name(t, lang) for t in types}}
+        with reactive.isolate():
+            current = input.rows_cb_type()
+        if sector != _rows_last_sector["value"] or current not in choices:
+            current = ROWS_DEFAULT_TYPE if ROWS_DEFAULT_TYPE in types else ""  # a new sector: its default
+        _rows_last_sector["value"] = sector
+        ui.update_select("rows_cb_type", choices=choices, selected=current)
+
+    @reactive.effect
+    def _item_rows_items():
+        """Item 1 / item 2 choices of the sector and CB type picked (item 2: also
+        among the items 1 picked); a pick no longer there is dropped."""
+        d, sector = long(), input.rows_sector()
+        if d is None or not sector or not _advanced():
+            return
+        d = d[d["sector"] == sector]
+        if input.rows_cb_type():
+            d = d[d["cb_type"] == input.rows_cb_type()]
+        with reactive.isolate():
+            cur_1, cur_2 = list(input.rows_item_1() or ()), list(input.rows_item_2() or ())
+        items_1 = sorted(d["item_1"].dropna().unique(), key=cbs.item_label)
+        ui.update_selectize("rows_item_1", choices={i: cbs.item_label(i) for i in items_1}, selected=[i for i in cur_1 if i in items_1])
+        d2 = cbs.filter_by(d, item_1=[i for i in (input.rows_item_1() or ()) if i in items_1])
+        items_2 = sorted(d2["item_2"].dropna().unique(), key=cbs.item_label)
+        ui.update_selectize("rows_item_2", choices={i: cbs.item_label(i) for i in items_2}, selected=[i for i in cur_2 if i in items_2])
+
+    @reactive.calc
+    def item_rows():
+        """({pathway name: year x (item_1, item_2)}, items shown, items 0 in every
+        year) for the sector and CB type picked, with the page's filters."""
+        d, pws = charted(), pathways()
+        sector = input.rows_sector()
+        if d is None or not pws or not sector:
+            return None
+        cb_type = input.rows_cb_type() or None
+        frames = {results_bar.pathway_name(state, sid): cbs.by_item(d, sid, sector, cb_type, years=window()) for sid in pws}
+        pick_1, pick_2 = set(input.rows_item_1() or ()), set(input.rows_item_2() or ())
+        frames = {k: w[[c for c in w.columns if (not pick_1 or c[0] in pick_1) and (not pick_2 or c[1] in pick_2)]] for k, w in frames.items()}
+        items = list(dict.fromkeys(c for w in frames.values() for c in w.columns))
+        keep = [c for c in items if any(c in w.columns and (w[c].abs() > 1e-9).any() for w in frames.values())]
+        frames = {k: w.reindex(columns=keep, fill_value=0.0) for k, w in frames.items()}
+        return frames, keep, [c for c in items if c not in keep]
+
+    @render_plotly
+    @rc.bidi_for(state.lang)
+    def item_rows_chart():
+        rows = item_rows()
+        if rows is None:
+            return rc.empty_figure(_t("empty_no_cb") if long() is None else _t("empty_pick"), height=200)
+        frames, keep, _ = rows
+        if not keep:
+            return rc.empty_figure(_t("empty_filter"), height=200)
+        lang = state.lang()
+        labels = {t: cbs.item_label(t) for c in keep for t in c}
+        return rc.cb_item_rows(frames, _unit(i18n.t("results.billion_usd", lang)), labels, lang=lang, years=state.results_years.get(),
+                               item_headers=(_t("filter_item_1"), _t("filter_item_2")), flipped=_flipped())
+
+    @render.ui
+    def item_rows_note():
+        rows = item_rows()
+        if rows is None or not rows[1]:
+            return None
+        hidden = rows[2]
+        if not hidden:
+            return ui.div(_t("item_rows_note"), class_="small muted")
+        names = ", ".join(" / ".join(cbs.item_label(t) for t in c) for c in hidden)
+        return ui.div(_t("item_rows_note_hidden", items=names), class_="small muted")
 
     @render.ui
     def side_title():

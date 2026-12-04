@@ -638,3 +638,24 @@ def test_ipcc_emissions_table_adds_up_to_subsector_totals(tableau_tables):
     want = wide.assign(Year=wide["time_period"] + 2015).groupby(["strategy_id", "Year"])[totals].sum().sum(axis=1)
     got = e.groupby(["strategy_id", "Year"])["value"].sum()
     assert (want - got.reindex(want.index)).abs().max() < 1e-6
+
+
+def test_by_item_rows(cb_long, egypt_runs):
+    """Costs & benefits by item (advanced box): one column per (item_1, item_2)
+    of a sector, summing to the sector's total; the chart has a row per item and
+    a column per pathway."""
+    from sisepuede_tool.ui.components import result_charts as rc
+
+    sid = egypt_runs["ndc_id"]
+    d = cb_long[cb_long["strategy_id"] == sid]
+    sector = d.groupby("sector")["value_busd"].apply(lambda v: v.abs().sum()).idxmax()
+    w = cb_summary_service.by_item(cb_long, sid, sector, years=(2025, 2050))
+    assert list(w.columns) == sorted(w.columns) and w.index.min() >= 2025 and w.index.max() <= 2050
+    want = d[(d["sector"] == sector) & d["year"].between(2025, 2050)].groupby("year")["value_busd"].sum()
+    assert (w.sum(axis=1) - want).abs().max() < 1e-9
+    cb_type = d.loc[d["sector"] == sector, "cb_type"].iloc[0]
+    one = cb_summary_service.by_item(cb_long, sid, sector, cb_type)
+    assert set(one.columns) <= set(w.columns)
+    assert cb_summary_service.by_item(cb_long, sid, "no_such_sector").empty
+    fig = rc.cb_item_rows({"A": w, "B": w}, "Billion USD", flipped=True)
+    assert len(fig.data) == 2 * 2 * len(w.columns)  # bars + line, per row and pathway
